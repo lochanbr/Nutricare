@@ -158,6 +158,17 @@ export function Navbar() {
             />
           </Link>
 
+          <Link
+            to="/dashboard"
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
+          >
+            <span>{t.nav.dashboard || 'Progress Dashboard'}</span>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-lime"
+            />
+          </Link>
+
           <AnimatePresence>
             {toolsOpen && <ToolsDropdown onClose={() => setToolsOpen(false)} />}
           </AnimatePresence>

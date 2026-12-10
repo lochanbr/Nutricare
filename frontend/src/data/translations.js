@@ -30,6 +30,7 @@ export function buildHomeBundleProxy(langCode) {
       infoCentre: fixedT('common:nav.infoCentre'),
       dietPlanner: fixedT('common:nav.dietPlanner'),
       fitness: fixedT('common:nav.fitness'),
+      dashboard: fixedT('common:nav.dashboard'),
       liveBadge: fixedT('common:nav.liveBadge'),
       toolsHeading: fixedT('home:tools.heading'),
       toolsSubheading: fixedT('home:tools.subheading'),

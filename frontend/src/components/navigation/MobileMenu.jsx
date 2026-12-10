@@ -88,6 +88,17 @@ export function MobileMenu({ isOpen, onClose }) {
                 </span>
               </Link>
 
+              <Link
+                to="/dashboard"
+                onClick={onClose}
+                className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
+              >
+                <span>{t.nav.dashboard || 'Progress Dashboard'}</span>
+                <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
+                  {t.nav.liveBadge || 'Live'}
+                </span>
+              </Link>
+
               <button
                 type="button"
                 onClick={() => handleNavigateSection('journey')}

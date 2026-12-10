@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { GlobalUserProvider } from './context/GlobalUserContext'
 import { HealthJourneyProvider } from './context/HealthJourneyContext'
 import { BodySignalsPage } from './pages/BodySignalsPage'
+import { DashboardPage } from './pages/DashboardPage'
 import { DietPlannerPage } from './pages/DietPlannerPage'
 import { FitnessPage } from './pages/FitnessPage'
 import { HomePage } from './pages/HomePage'
@@ -24,6 +25,7 @@ export default function App() {
               <Route path="/information-centre" element={<InformationCentrePage />} />
               <Route path="/diet-planner" element={<DietPlannerPage />} />
               <Route path="/fitness" element={<FitnessPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>

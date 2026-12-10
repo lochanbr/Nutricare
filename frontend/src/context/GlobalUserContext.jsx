@@ -12,6 +12,8 @@ import {
   roundTo,
 } from '../utils/unitConversions'
 import {
+  DASHBOARD_STORAGE_KEY,
+  DEFAULT_DASHBOARD_TRACKING,
   DEFAULT_FITNESS_PREFERENCES,
   DEFAULT_GLOBAL_PROFILE,
   FITNESS_PROGRESS_STORAGE_KEY,
@@ -61,14 +63,35 @@ function loadOptedInFitnessProgress() {
   return null
 }
 
+function loadOptedInDashboardTracking() {
+  try {
+    const raw = window.localStorage.getItem(DASHBOARD_STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (parsed?.optIn === true && parsed.tracking) {
+      return {
+        optIn: true,
+        tracking: {
+          ...DEFAULT_DASHBOARD_TRACKING,
+          ...parsed.tracking,
+        },
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null
+}
+
 /**
  * Shared Global User Profile, CountryContext, MeasurementPreferences,
- * RegionalFoodPreferences, and RecommendationContext across all NutriCare features.
+ * RegionalFoodPreferences, Fitness Preferences, and Dashboard Tracking across all NutriCare features.
  * Never persists sensitive health information without explicit opt-in consent.
  */
 export function GlobalUserProvider({ children }) {
   const initialSaved = useMemo(() => loadOptedInGlobalState(), [])
   const initialFitnessProgress = useMemo(() => loadOptedInFitnessProgress(), [])
+  const initialDashboard = useMemo(() => loadOptedInDashboardTracking(), [])
 
   const [rememberOnDevice, setRememberOnDevice] = useState(
     Boolean(initialSaved?.rememberOnDevice),
@@ -88,6 +111,30 @@ export function GlobalUserProvider({ children }) {
   const [workoutHistory, setWorkoutHistory] = useState(
     () => initialFitnessProgress?.history || [],
   )
+  const [dashboardOptIn, setDashboardOptIn] = useState(
+    Boolean(initialDashboard?.optIn),
+  )
+  const [dashboardTracking, setDashboardTracking] = useState(
+    () => initialDashboard?.tracking || DEFAULT_DASHBOARD_TRACKING,
+  )
+
+  useEffect(() => {
+    try {
+      if (dashboardOptIn) {
+        window.localStorage.setItem(
+          DASHBOARD_STORAGE_KEY,
+          JSON.stringify({
+            optIn: true,
+            tracking: dashboardTracking,
+          }),
+        )
+      } else {
+        window.localStorage.removeItem(DASHBOARD_STORAGE_KEY)
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [dashboardOptIn, dashboardTracking])
 
   useEffect(() => {
     try {
@@ -264,6 +311,163 @@ export function GlobalUserProvider({ children }) {
     }
   }, [])
 
+  const toggleCompletedMealLog = useCallback(({ dateKey, slotId, meal }) => {
+    if (!dateKey || !slotId || !meal) return
+    setDashboardTracking((prev) => {
+      const exists = prev.mealEntries.some(
+        (m) => m.dateKey === dateKey && m.slotId === slotId && m.mealId === meal.id,
+      )
+      if (exists) {
+        return {
+          ...prev,
+          mealEntries: prev.mealEntries.filter(
+            (m) => !(m.dateKey === dateKey && m.slotId === slotId && m.mealId === meal.id),
+          ),
+        }
+      }
+      const nextEntry = {
+        id: `meal-${Date.now()}-${slotId}`,
+        dateKey,
+        slotId,
+        mealId: meal.id,
+        name: meal.name,
+        calories: Number(meal.calories || 0),
+        protein: Number(meal.protein || 0),
+        carbs: Number(meal.carbs || 0),
+        fat: Number(meal.fat || 0),
+        fibre: Number(meal.fibre || 0),
+        timestamp: new Date().toISOString(),
+      }
+      return {
+        ...prev,
+        mealEntries: [nextEntry, ...prev.mealEntries],
+      }
+    })
+  }, [])
+
+  const addMealLogEntry = useCallback((entry) => {
+    if (!entry) return
+    setDashboardTracking((prev) => ({
+      ...prev,
+      mealEntries: [
+        {
+          id: `meal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          timestamp: new Date().toISOString(),
+          ...entry,
+        },
+        ...prev.mealEntries,
+      ],
+    }))
+  }, [])
+
+  const removeMealLogEntry = useCallback((id) => {
+    setDashboardTracking((prev) => ({
+      ...prev,
+      mealEntries: prev.mealEntries.filter((m) => m.id !== id),
+    }))
+  }, [])
+
+  const setWaterGoalMl = useCallback((ml) => {
+    const val = Number(ml)
+    if (!Number.isFinite(val) || val < 250 || val > 8000) return
+    setDashboardTracking((prev) => ({ ...prev, waterGoalMl: Math.round(val) }))
+  }, [])
+
+  const addWaterEntry = useCallback((amountMl, dateKey) => {
+    const val = Number(amountMl)
+    if (!Number.isFinite(val) || val <= 0) return
+    setDashboardTracking((prev) => ({
+      ...prev,
+      waterEntries: [
+        {
+          id: `water-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          dateKey,
+          amountMl: Math.round(val),
+          timestamp: new Date().toISOString(),
+        },
+        ...prev.waterEntries,
+      ],
+    }))
+  }, [])
+
+  const removeWaterEntry = useCallback((id) => {
+    setDashboardTracking((prev) => ({
+      ...prev,
+      waterEntries: prev.waterEntries.filter((w) => w.id !== id),
+    }))
+  }, [])
+
+  const saveSleepEntry = useCallback((entry) => {
+    if (!entry || !entry.dateKey) return
+    setDashboardTracking((prev) => {
+      const remaining = prev.sleepEntries.filter((s) => s.dateKey !== entry.dateKey)
+      return {
+        ...prev,
+        sleepEntries: [
+          {
+            id: entry.id || `sleep-${Date.now()}`,
+            timestamp: new Date().toISOString(),
+            ...entry,
+          },
+          ...remaining,
+        ],
+      }
+    })
+  }, [])
+
+  const removeSleepEntry = useCallback((id) => {
+    setDashboardTracking((prev) => ({
+      ...prev,
+      sleepEntries: prev.sleepEntries.filter((s) => s.id !== id),
+    }))
+  }, [])
+
+  const addWeightEntry = useCallback((entry) => {
+    if (!entry || !Number.isFinite(Number(entry.weightKg))) return
+    setDashboardTracking((prev) => ({
+      ...prev,
+      weightEntries: [
+        {
+          id: `weight-${Date.now()}`,
+          timestamp: new Date().toISOString(),
+          ...entry,
+          weightKg: Math.round(Number(entry.weightKg) * 10) / 10,
+        },
+        ...prev.weightEntries,
+      ],
+    }))
+  }, [])
+
+  const updateWeightEntry = useCallback((id, patch) => {
+    setDashboardTracking((prev) => ({
+      ...prev,
+      weightEntries: prev.weightEntries.map((w) =>
+        w.id === id ? { ...w, ...patch } : w,
+      ),
+    }))
+  }, [])
+
+  const removeWeightEntry = useCallback((id) => {
+    setDashboardTracking((prev) => ({
+      ...prev,
+      weightEntries: prev.weightEntries.filter((w) => w.id !== id),
+    }))
+  }, [])
+
+  const setShowWeightTracker = useCallback((visible) => {
+    setDashboardTracking((prev) => ({ ...prev, showWeightTracker: Boolean(visible) }))
+  }, [])
+
+  const resetDashboardTracking = useCallback(() => {
+    setDashboardTracking(DEFAULT_DASHBOARD_TRACKING)
+    setDashboardOptIn(false)
+    try {
+      window.localStorage.removeItem(DASHBOARD_STORAGE_KEY)
+    } catch {
+      // Ignore storage errors
+    }
+  }, [])
+
   const resetGlobalProfile = useCallback(() => {
     setRememberOnDevice(false)
     setGlobalUserProfile(DEFAULT_GLOBAL_PROFILE)
@@ -383,6 +587,22 @@ export function GlobalUserProvider({ children }) {
       workoutHistory,
       logCompletedWorkout,
       resetFitnessProgress,
+      dashboardOptIn,
+      setDashboardOptIn,
+      dashboardTracking,
+      toggleCompletedMealLog,
+      addMealLogEntry,
+      removeMealLogEntry,
+      setWaterGoalMl,
+      addWaterEntry,
+      removeWaterEntry,
+      saveSleepEntry,
+      removeSleepEntry,
+      addWeightEntry,
+      updateWeightEntry,
+      removeWeightEntry,
+      setShowWeightTracker,
+      resetDashboardTracking,
       recommendationContext,
       rememberOnDevice,
       setRememberOnDevice,
@@ -399,6 +619,21 @@ export function GlobalUserProvider({ children }) {
       workoutHistory,
       logCompletedWorkout,
       resetFitnessProgress,
+      dashboardOptIn,
+      dashboardTracking,
+      toggleCompletedMealLog,
+      addMealLogEntry,
+      removeMealLogEntry,
+      setWaterGoalMl,
+      addWaterEntry,
+      removeWaterEntry,
+      saveSleepEntry,
+      removeSleepEntry,
+      addWeightEntry,
+      updateWeightEntry,
+      removeWeightEntry,
+      setShowWeightTracker,
+      resetDashboardTracking,
       recommendationContext,
       rememberOnDevice,
       resetGlobalProfile,
