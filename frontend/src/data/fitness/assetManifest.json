@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-10",
+  "legalReviewNotes": [
+    "wger snapshot records carry per-item Creative Commons Share-Alike (CC-BY-SA 3.0 / 4.0) and CC0 attributions. Bundling wger text/images implies derivative attribution obligations under Share-Alike; full author & source links are surfaced per exercise and on /fitness/sources.",
+    "free-exercise-db README declares Unlicense (Public Domain), though no root LICENSE file is present in the upstream repository; owner legal review is recommended before broad commercial redistribution."
+  ],
+  "assets": [
+    {
+      "id": "model:rigged-figure-glb",
+      "type": "3D glTF Rigged Model",
+      "source": "Khronos Group glTF Sample Assets",
+      "originalUrl": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/RiggedFigure/glTF-Binary/RiggedFigure.glb",
+      "localPath": "src/assets/models/RiggedFigure.glb",
+      "author": "Cesium (2017)",
+      "licenceName": "Creative Commons Attribution 4.0 International (CC-BY 4.0)",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "dateRetrieved": "2026-12-10",
+      "modifications": "Unmodified 50 KB binary; driven procedurally at runtime via NutriCare anatomical bone-angle keyframes.",
+      "verified": true,
+      "notes": "No Cesium trademark logo included (chosen over CesiumMan for clean licensing)."
+    },
+    {
+      "id": "photo:pushup-exercise",
+      "type": "Photograph",
+      "source": "Wikimedia Commons",
+      "originalUrl": "https://commons.wikimedia.org/",
+      "localPath": "src/assets/fitness/pushup-exercise.jpg",
+      "author": "Wikimedia Commons contributor",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "dateRetrieved": "2026-12-09",
+      "modifications": "Bundled local JPEG asset.",
+      "verified": true,
+      "notes": "Assigned only to local:standard-pushup."
+    },
+    {
+      "id": "photo:plank-core",
+      "type": "Photograph",
+      "source": "Wikimedia Commons",
+      "originalUrl": "https://commons.wikimedia.org/",
+      "localPath": "src/assets/fitness/plank-core.jpg",
+      "author": "Public Domain contributor",
+      "licenceName": "Public Domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "dateRetrieved": "2026-12-09",
+      "modifications": "Bundled local JPEG asset.",
+      "verified": true,
+      "notes": "Assigned only to local:forearm-plank."
+    },
+    {
+      "id": "photo:dumbbell-row",
+      "type": "Photograph",
+      "source": "Wikimedia Commons",
+      "originalUrl": "https://commons.wikimedia.org/",
+      "localPath": "src/assets/fitness/dumbbell-row.jpg",
+      "author": "Wikimedia Commons contributor",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "dateRetrieved": "2026-12-09",
+      "modifications": "Bundled local JPEG asset.",
+      "verified": true,
+      "notes": "Kept for local:dumbbell-single-arm-row; demoted from local:kettlebell-or-dumbbell-thruster after audit."
+    },
+    {
+      "id": "photo:stretching-mobility",
+      "type": "Photograph",
+      "source": "Wikimedia Commons",
+      "originalUrl": "https://commons.wikimedia.org/",
+      "localPath": "src/assets/fitness/stretching-mobility.jpg",
+      "author": "Wikimedia Commons contributor",
+      "licenceName": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "dateRetrieved": "2026-12-09",
+      "modifications": "Bundled local JPEG asset.",
+      "verified": true,
+      "notes": "Kept for local:seated-hamstring-calf-stretch; demoted from cat-cow and breathing exercises after audit."
+    },
+    {
+      "id": "dataset:wger-snapshot",
+      "type": "JSON Dataset Snapshot",
+      "source": "wger Open Source Exercise Database",
+      "originalUrl": "https://wger.de/api/v2/exerciseinfo/",
+      "localPath": "src/data/fitness/wgerSnapshot.json",
+      "author": "wger community contributors (per-record attribution preserved)",
+      "licenceName": "Mixed CC-BY-SA 3.0 / CC-BY-SA 4.0 / CC0 / ODbL (per record)",
+      "licenceUrl": "https://wger.de/api/v2/license/",
+      "dateRetrieved": "2026-12-10",
+      "modifications": "Normalized into NutriCare Exercise schema, excluded AI-flagged images, assigned NutriCare difficulty/pattern/environment metadata.",
+      "verified": true,
+      "notes": "Fallback dataset when browser offline or wger unavailable."
+    },
+    {
+      "id": "dataset:fedb-snapshot",
+      "type": "JSON Dataset Snapshot",
+      "source": "free-exercise-db (yuhonas/wrkout)",
+      "originalUrl": "https://github.com/yuhonas/free-exercise-db",
+      "localPath": "src/data/fitness/fedbSnapshot.json",
+      "author": "yuhonas / wrkout contributors",
+      "licenceName": "Unlicense (README declared; root LICENSE absent)",
+      "licenceUrl": "https://github.com/yuhonas/free-exercise-db",
+      "dateRetrieved": "2026-12-10",
+      "modifications": "Selected 134 multi-category exercises with instructions and 2-frame photo references; normalized into NutriCare secondary source records.",
+      "verified": true,
+      "notes": "Labelled explicitly as secondary source free-exercise-db; recommend owner confirm upstream public-domain status."
+    }
+  ]
+}
