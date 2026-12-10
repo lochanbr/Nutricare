@@ -1,20 +1,21 @@
 import { motion } from 'framer-motion'
 import { Check } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { ORGANIC_EASE } from '../animations/motionTokens'
-
-const JOURNEY_STEPS = [
-  { id: 1, code: '01', title: 'About You' },
-  { id: 2, code: '02', title: 'Your Lifestyle' },
-  { id: 3, code: '03', title: 'Your Goals' },
-  { id: 4, code: '04', title: 'Your Energy' },
-]
 
 export function JourneyProgress({
   currentStep,
   maxReachableStep,
   onSelectStep,
 }) {
+  const { t } = useTranslation('journey')
+  const JOURNEY_STEPS = [
+    { id: 1, code: '01', title: t('steps.aboutYou').replace(/^01\s*—\s*/, '') },
+    { id: 2, code: '02', title: t('steps.lifestyle').replace(/^02\s*—\s*/, '') },
+    { id: 3, code: '03', title: t('steps.goals').replace(/^03\s*—\s*/, '') },
+    { id: 4, code: '04', title: t('steps.energy').replace(/^04\s*—\s*/, '') },
+  ]
   const prefersReduced = useReducedMotionPreference()
   const totalSteps = JOURNEY_STEPS.length
   const remaining = totalSteps - currentStep

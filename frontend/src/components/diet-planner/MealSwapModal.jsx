@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeftRight, Check, X } from 'lucide-react'
 import { MEAL_IMAGES } from '../../data/mealImages'
+import { useGlobalUser } from '../../hooks/useGlobalUser'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
+import { formatIllustrativeMealCost } from '../../utils/globalFormatting'
 import { calculateSwapDiff } from '../../utils/mealNutritionCalculations'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 
@@ -18,6 +20,7 @@ export function MealSwapModal({
   onClose,
 }) {
   const prefersReduced = useReducedMotionPreference()
+  const { countryContext } = useGlobalUser()
   const [selectedReplacementId, setSelectedReplacementId] = useState(null)
 
   useEffect(() => {
@@ -69,10 +72,10 @@ export function MealSwapModal({
                 id="swap-modal-title"
                 className="mt-1 font-display text-2xl font-medium text-clinical-white"
               >
-                Swap {originalMeal.name}
+                Replace {originalMeal.name}
               </h2>
-              <p className="mt-1 text-xs text-clinical-white/65">
-                Current: {originalMeal.calories} kcal · {originalMeal.protein}g protein · ~₹{originalMeal.estimatedCostInr}
+              <p className="mt-1 font-mono text-xs text-clinical-white/70">
+                Original: {originalMeal.calories} kcal · {originalMeal.protein}g P · {originalMeal.carbs}g C · {originalMeal.fat}g F · {formatIllustrativeMealCost(originalMeal, countryContext.countryCode)}
               </p>
             </div>
 
@@ -116,14 +119,17 @@ export function MealSwapModal({
                           <span className="font-display text-base font-medium text-clinical-white">
                             {meal.name}
                           </span>
+                          <span className="rounded-full bg-forest-night/75 px-2 py-0.5 font-mono text-[10px] text-lime">
+                            {meal.cuisineLabel || meal.globalCuisine || meal.cuisine}
+                          </span>
                           {!matchesAllPreferences && (
                             <span className="rounded-full bg-clinical-white/10 px-2 py-0.5 font-mono text-[10px] text-clinical-white/70">
-                              Broader match (safe for diet &amp; allergies)
+                              Broader safe match
                             </span>
                           )}
                         </div>
                         <p className="mt-0.5 font-mono text-[11px] text-clinical-white/70">
-                          {meal.calories} kcal ({formatDiff(itemDiff.calories, ' kcal')}) · Protein {meal.protein}g ({formatDiff(itemDiff.protein, 'g')}) · {meal.prepTimeMinutes} min · ~₹{meal.estimatedCostInr}
+                          {meal.calories} kcal ({formatDiff(itemDiff.calories, ' kcal')}) · Protein {meal.protein}g ({formatDiff(itemDiff.protein, 'g')}) · {meal.prepTimeMinutes} min
                         </p>
                       </div>
 
@@ -144,30 +150,35 @@ export function MealSwapModal({
 
               {/* Comparison Diff Preview before confirming */}
               {activeCandidate && diff && (
-                <div className="rounded-2xl border border-lime/30 bg-dark-surface p-4 space-y-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-lime">
-                    Difference After Swap
-                  </span>
-                  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 font-mono text-xs">
+                <div className="rounded-2xl border border-lime/30 bg-dark-surface p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                    <span className="uppercase tracking-wider text-lime">
+                      Nutritional Difference Before Confirming
+                    </span>
+                    <span className="text-clinical-white/75">
+                      {originalMeal.calories} kcal → {activeCandidate.calories} kcal
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-xs">
                     <div>
                       <span className="block text-[10px] text-clinical-white/55">Calories</span>
                       <span className="text-lime">{formatDiff(diff.calories, ' kcal')}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-clinical-white/55">Protein</span>
+                      <span className="block text-[10px] text-clinical-white/55">Protein diff</span>
                       <span className="text-clinical-white">{formatDiff(diff.protein, 'g')}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-clinical-white/55">Carbs</span>
+                      <span className="block text-[10px] text-clinical-white/55">Carbs diff</span>
                       <span className="text-clinical-white">{formatDiff(diff.carbs, 'g')}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-clinical-white/55">Fat</span>
+                      <span className="block text-[10px] text-clinical-white/55">Fat diff</span>
                       <span className="text-clinical-white">{formatDiff(diff.fat, 'g')}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-clinical-white/55">Est. Cost</span>
-                      <span className="text-clinical-white">{formatDiff(diff.costInr, ' ₹')}</span>
+                      <span className="block text-[10px] text-clinical-white/55">Fibre diff</span>
+                      <span className="text-clinical-white">{formatDiff(diff.fibre, 'g')}</span>
                     </div>
                   </div>
                 </div>
@@ -187,13 +198,13 @@ export function MealSwapModal({
                   onClick={() => activeCandidate && onConfirmSwap(activeCandidate)}
                   className="nc-focus-ring-dark min-h-[46px] rounded-full bg-lime px-6 py-2.5 text-sm font-semibold text-forest-night hover:bg-clinical-white transition-colors cursor-pointer"
                 >
-                  Confirm Swap
+                  Confirm Replacement
                 </button>
               </div>
             </>
           ) : (
             <div className="rounded-2xl border border-clinical-white/12 bg-dark-surface p-5 text-sm text-clinical-white/75">
-              No other meals in this category match your current dietary and allergy restrictions.
+              No other meals in this category match your current dietary, religious, or allergy restrictions.
             </div>
           )}
         </motion.div>

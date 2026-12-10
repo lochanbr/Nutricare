@@ -1,0 +1,95 @@
+{
+  "eyebrow": "EXERCISE PLANNER & PERSONAL GYM TRAINER",
+  "titlePrefix": "Move with purpose.",
+  "titleHighlight": "Get stronger every day.",
+  "subtitle": "Build a fitness routine that fits your body, your goals, and your lifestyle.",
+  "dashboard": {
+    "objective": "Fitness Objective",
+    "todaySession": "Today's Session",
+    "completionStatus": "Completion Status",
+    "ready": "Ready to begin",
+    "startToday": "Start Today's Workout",
+    "customizeProfile": "Customize Fitness Profile",
+    "hidePreferences": "Hide Fitness Preferences",
+    "weeklyOverview": "Weekly Overview",
+    "activeDays": "Active Days",
+    "experience": "Fitness Experience",
+    "equipment": "Available Equipment",
+    "location": "Preferred Workout Location",
+    "duration": "Available Workout Duration",
+    "daysPerWeek": "Gym Schedule Days / Week",
+    "youthWarning": "Youth Safety Mode Active: Ages under 18 display beginner-friendly, joint-safe movement habits without heavy barbell lifting or calorie-burn estimates."
+  },
+  "categories": {
+    "all": "All",
+    "fullBody": "Full Body",
+    "upperBody": "Upper Body",
+    "lowerBody": "Lower Body",
+    "core": "Core",
+    "cardio": "Cardio",
+    "flexibility": "Flexibility",
+    "mobility": "Mobility",
+    "recovery": "Recovery"
+  },
+  "planner": {
+    "eyebrow": "Smart Exercise Planner · Active Routine Builder",
+    "defaultTitle": "Custom Smart Exercise Routine",
+    "autoBuild": "Auto-Build",
+    "saveRoutine": "Save Routine",
+    "startWorkout": "Start Workout",
+    "instructionsSafety": "Instructions & Safety",
+    "replace": "Replace"
+  },
+  "library": {
+    "eyebrow": "Smart Exercise Library",
+    "heading": "Browse movements tailored to your setup.",
+    "formGuide": "Form Guide",
+    "substitutes": "Substitutes",
+    "addToRoutine": "Add to Routine",
+    "inRoutine": "In Routine ✓"
+  },
+  "trainer": {
+    "eyebrow": "Personal Gym Trainer · Adaptive Weekly Split",
+    "heading": "Your structured training week.",
+    "rebuildSplit": "Rebuild Split",
+    "markRest": "Mark as Rest Day",
+    "convertTrain": "Convert to Training Day",
+    "warmup": "Warm-Up Guide",
+    "cooldown": "Cool-Down Guide",
+    "substitute": "Substitute",
+    "instructions": "Instructions"
+  },
+  "session": {
+    "activeTitle": "Active Workout Session",
+    "elapsed": "Elapsed",
+    "completeSet": "Complete Set",
+    "allSetsDone": "All Sets Completed",
+    "previous": "Previous Exercise",
+    "next": "Next Exercise",
+    "finish": "Finish Workout",
+    "startRest": "Start Rest",
+    "skipRest": "Skip Rest",
+    "restCountdown": "Active Rest Countdown",
+    "recoveryInterval": "Recovery Interval",
+    "completeHeading": "Workout Complete",
+    "returnHub": "Return to Fitness Hub",
+    "repeatSession": "Repeat Session"
+  },
+  "recovery": {
+    "eyebrow": "Recovery, Mobility & Rest",
+    "heading": "Strength grows when you recover well.",
+    "startFlow": "Start Guided 12-Min Mobility Flow",
+    "warmupTitle": "Recommended 4-Min Warm-Up",
+    "cooldownTitle": "Recommended 5-Min Cool-Down"
+  },
+  "progress": {
+    "eyebrow": "Fitness Progress · Optional Local History",
+    "heading": "Your movement consistency.",
+    "optInLabel": "Save completed workouts on this device",
+    "resetProgress": "Reset Progress",
+    "weeklyWorkouts": "Weekly Workouts",
+    "completedSessions": "Completed Sessions",
+    "totalTime": "Total Workout Time",
+    "consistency": "Weekly Consistency"
+  }
+}

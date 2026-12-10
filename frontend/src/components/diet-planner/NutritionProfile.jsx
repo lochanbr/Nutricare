@@ -7,6 +7,7 @@ import {
   FORMULA_REFERENCE_OPTIONS,
 } from '../../data/energyCalculatorData'
 import { useGlobalUser } from '../../hooks/useGlobalUser'
+import { cmToFeetInches, kgToLbs } from '../../utils/unitConversions'
 import { CountrySelector } from '../common/CountrySelector'
 
 export function NutritionProfile({
@@ -83,7 +84,14 @@ export function NutritionProfile({
               Body Metrics
             </span>
             <span className="mt-1 block font-mono text-xs text-clinical-white">
-              {validation.normalized.age} yrs · {Math.round(validation.normalized.heightCm)} cm · {Math.round(validation.normalized.weightKg)} kg
+              {validation.normalized.age} yrs ·{' '}
+              {measurementPreferences.system === 'imperial'
+                ? (() => {
+                    const ftIn = cmToFeetInches(validation.normalized.heightCm)
+                    const lbs = Math.round(kgToLbs(validation.normalized.weightKg))
+                    return `${ftIn.feet}ft ${ftIn.inches}in · ${lbs} lbs`
+                  })()
+                : `${Math.round(validation.normalized.heightCm)} cm · ${Math.round(validation.normalized.weightKg)} kg`}
             </span>
           </div>
 

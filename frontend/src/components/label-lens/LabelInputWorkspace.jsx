@@ -1,4 +1,5 @@
 import { ScanSearch } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { ImageUploadPanel } from './ImageUploadPanel'
 import { IngredientExplorer } from './IngredientExplorer'
 import { LabelComparison } from './LabelComparison'
@@ -8,12 +9,6 @@ import { NutritionBreakdown } from './NutritionBreakdown'
 import { NutritionInsights } from './NutritionInsights'
 import { SampleLabelPanel } from './SampleLabelPanel'
 import { ServingSizeExplorer } from './ServingSizeExplorer'
-
-const INPUT_TABS = [
-  { id: 'upload', label: 'Upload Label Image' },
-  { id: 'sample', label: 'Use Sample Label' },
-  { id: 'manual', label: 'Enter Manually' },
-]
 
 export function LabelInputWorkspace({
   activeTab,
@@ -33,6 +28,12 @@ export function LabelInputWorkspace({
   onClearManual,
   onResetAnalysis,
 }) {
+  const { t } = useTranslation('health')
+  const translatedTabs = [
+    { id: 'upload', label: t('labelLens.tabs.upload') },
+    { id: 'sample', label: t('labelLens.tabs.sample') },
+    { id: 'manual', label: t('labelLens.tabs.manual') },
+  ]
   return (
     <section
       id="label-workspace"
@@ -57,7 +58,7 @@ export function LabelInputWorkspace({
               aria-label="Label input method"
               className="grid grid-cols-1 gap-1.5 rounded-2xl border border-clinical-white/12 bg-forest-night/80 p-1.5 sm:grid-cols-3"
             >
-              {INPUT_TABS.map((tab) => {
+              {translatedTabs.map((tab) => {
                 const isSelected = activeTab === tab.id
                 return (
                   <button

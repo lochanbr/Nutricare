@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, ChevronDown, Clock, Search, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import {
   KNOWLEDGE_ARTICLES,
   KNOWLEDGE_CATEGORIES,
   READING_TIME_FILTERS,
 } from '../../data/infoCentreData'
+import { translateInfoCategory } from '../../i18n/contentTranslator'
 import { filterKnowledgeArticles } from '../../utils/infoCentreSearch'
 
 export function KnowledgeLibrarySection({
@@ -14,6 +16,7 @@ export function KnowledgeLibrarySection({
   onSelectCategory,
   onOpenArticle,
 }) {
+  const { t } = useTranslation(['health', 'common'])
   const [readingTimeFilter, setReadingTimeFilter] = useState('all')
   const [mobileCatsOpen, setMobileCatsOpen] = useState(false)
 
@@ -52,13 +55,13 @@ export function KnowledgeLibrarySection({
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-leaf">
-              Health Knowledge Library
+              {t('health:infoCentre.eyebrow')}
             </p>
             <h2
               id="ic-library-heading"
               className="mt-2 font-display text-3xl font-medium tracking-tight text-forest-night sm:text-4xl"
             >
-              Read across eight everyday pillars.
+              {t('health:infoCentre.title')}
             </h2>
           </div>
 
@@ -153,7 +156,7 @@ export function KnowledgeLibrarySection({
                       : 'border-forest-night/14 bg-clinical-white text-forest-night/80 hover:border-leaf/45'
                   }`}
                 >
-                  {cat}
+                  {translateInfoCategory(cat, t)}
                 </button>
               )
             })}

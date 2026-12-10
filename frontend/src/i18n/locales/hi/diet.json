@@ -1,0 +1,124 @@
+{
+  "eyebrow": "ग्लोबल स्मार्ट डाइट प्लानर · व्यक्तिगत आहार साथी",
+  "titlePrefix": "बेहतर खाएं. बेहतर जिएं.",
+  "titleHighlight": "एक थाली से शुरुआत।",
+  "subtitle": "अपने लक्ष्य, जीवनशैली और पसंदीदा खाद्य संस्कृति से मेल खाने वाले भोजन खोजें।",
+  "profileSync": {
+    "syncedPrefix": "मेरी स्वास्थ्य यात्रा से सिंक किया गया",
+    "defaultTitle": "व्यक्तिगत ग्लोबल प्रोफ़ाइल",
+    "heading": "आपकी दैनिक ऊर्जा और क्षेत्रीय विवरण",
+    "bodyMetrics": "शरीर के माप",
+    "activityGoal": "गतिविधि और लक्ष्य",
+    "maintenance": "रखरखाव (TDEE)",
+    "goalTarget": "लक्ष्य ऊर्जा सीमा"
+  },
+  "prefs": {
+    "eyebrow": "अपनी थाली सजाएं · ग्लोबल प्राथमिकताएं",
+    "heading": "आहार, सांस्कृतिक और जीवनशैली प्राथमिकताएं",
+    "resetPlanner": "प्लानर रीसेट करें",
+    "dietLabel": "आहार वरीयता",
+    "diets": {
+      "vegetarian": "शाकाहारी",
+      "vegan": "वीगन",
+      "pescatarian": "मछली-शाकाहारी",
+      "eggetarian": "एगेटेरियन (अंडा सहित)",
+      "non_vegetarian": "मांसाहारी",
+      "other": "अन्य"
+    },
+    "allergiesLabel": "फ़ूड एलर्जी और वर्जित सामग्री",
+    "intolerancesLabel": "खाद्य असहिष्णुता",
+    "customAllergiesLabel": "अन्य एलर्जी या वर्जित सामग्री",
+    "allergyNotice": "घोषित एलर्जी वाली रेसिपी सख़्ती से हटाई जाती हैं। खाने से पहले पैकेट लेबल की जांच अवश्य करें।",
+    "cuisineLabel": "व्यंजन शैली की पसंद",
+    "cuisines": {
+      "local": "स्थानीय व्यंजन",
+      "international": "अंतर्राष्ट्रीय व्यंजन",
+      "mediterranean": "मेडिटेरेनियन",
+      "asian": "एशियन",
+      "european": "यूरोपियन",
+      "american": "अमेरिकन",
+      "middle_eastern": "मध्य पूर्वी",
+      "african": "अफ़्रीकी",
+      "latin_american": "लैटिन अमेरिकन",
+      "custom": "कस्टम चयन"
+    },
+    "religiousLabel": "धार्मिक / व्यक्तिगत फ़िल्टर (वैकल्पिक)",
+    "budgetLabel": "बजट स्तर",
+    "cookTimeLabel": "खाना पकाने का समय",
+    "mealsPerDayLabel": "प्रतिदिन भोजन",
+    "lifestyleLabel": "दैनिक दिनचर्या"
+  },
+  "dailyPlate": {
+    "eyebrow": "मेरी दैनिक थाली",
+    "completedSuffix": "पूर्ण",
+    "heading": "आज की थाली, आपके लिए तैयार।",
+    "slots": {
+      "breakfast": "नाश्ता",
+      "lunch": "दोपहर का भोजन",
+      "snack": "शाम का नाश्ता",
+      "dinner": "रात का भोजन"
+    },
+    "totalKcal": "कुल कैलोरी",
+    "estKcal": "अनुमानित कैलोरी",
+    "protein": "प्रोटीन",
+    "carbs": "कार्ब्स",
+    "fat": "वसा",
+    "fibre": "फ़ाइबर",
+    "progressLabel": "अनुमानित लक्ष्य की प्रगति"
+  },
+  "mealActions": {
+    "viewRecipe": "रेसिपी देखें",
+    "replaceMeal": "भोजन बदलें",
+    "addToGrocery": "किराना सूची में जोड़ें",
+    "inGroceryList": "सूची में जुड़ा",
+    "markCompleted": "पूर्ण चिह्नित करें",
+    "completed": "पूर्ण ✓"
+  },
+  "weekly": {
+    "eyebrow": "7-दिन का साप्ताहिक आहार प्लानर",
+    "heading": "सोमवार से रविवार की योजना।",
+    "regenerate": "फिर बनाएं",
+    "overview": "साप्ताहिक अवलोकन",
+    "manage": "प्रबंधित करें →",
+    "copy": "कॉपी करें",
+    "replace": "बदलें",
+    "recipe": "रेसिपी"
+  },
+  "budget": {
+    "eyebrow": "ग्लोबल बजट मोड",
+    "heading": "अपने स्थानीय बजट में पौष्टिक भोजन लें।",
+    "low": "कम बजट",
+    "moderate": "मध्यम बजट",
+    "flexible": "लचीला बजट",
+    "manualTitle": "मैनुअल मूल्य समायोजन",
+    "clearPrices": "मूल्य साफ़ करें"
+  },
+  "cuisineExplorer": {
+    "eyebrow": "ग्लोबल व्यंजन इंजन",
+    "heading": "दुनिया भर की खाद्य संस्कृतियां देखें।",
+    "useInPlan": "योजना में लागू करें"
+  },
+  "grocery": {
+    "eyebrow": "साप्ताहिक किराना बास्केट",
+    "heading": "आपकी साप्ताहिक किराना सूची।",
+    "resetChecklist": "सूची रीसेट करें",
+    "uniqueSuffix": "विशिष्ट सामग्री",
+    "purchasedSuffix": "ख़रीदी चिह्नित",
+    "addPlaceholder": "कस्टम आइटम जोड़ें (जैसे ओट्स, हरा धनिया)"
+  },
+  "groceryCategories": {
+    "vegetables": "सब्ज़ियां",
+    "fruits": "फल",
+    "grains": "अनाज",
+    "proteinSources": "प्रोटीन स्रोत",
+    "dairyAndAlternatives": "डेयरी और विकल्प",
+    "herbsAndSpices": "मसाले और जड़ी-बूटियां",
+    "otherIngredients": "अन्य सामग्री"
+  },
+  "recipe": {
+    "ingredients": "सामग्री",
+    "steps": "बनाने की विधि",
+    "serving": "मात्रा",
+    "source": "डेटा स्रोत"
+  }
+}

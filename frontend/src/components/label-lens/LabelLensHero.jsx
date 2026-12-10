@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Edit3, ScanSearch } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 import { Button } from '../common/Button'
 
 export function LabelLensHero({ onExploreSample, onEnterManually }) {
+  const { t } = useTranslation('health')
   const prefersReduced = useReducedMotionPreference()
 
   return (
@@ -14,14 +16,13 @@ export function LabelLensHero({ onExploreSample, onEnterManually }) {
           {/* Left: Editorial Copy & CTAs */}
           <div className="lg:col-span-6">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
-              LABEL LENS · NUTRITION INTELLIGENCE
+              {t('labelLens.eyebrow')}
             </p>
             <h1 className="mt-4 font-display text-[2.45rem] leading-[1.08] font-semibold tracking-[-0.025em] text-clinical-white sm:text-[3.3rem] lg:text-[3.75rem]">
-              Look beyond the{' '}
-              <span className="italic font-medium text-lime">label.</span>
+              {t('labelLens.title')}
             </h1>
             <p className="mt-5 max-w-xl font-sans text-base leading-relaxed text-clinical-white/78 sm:text-lg">
-              Understand what&apos;s inside your food. Discover the nutrients, ingredients and information behind every package.
+              {t('labelLens.subtitle')}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
@@ -32,7 +33,7 @@ export function LabelLensHero({ onExploreSample, onEnterManually }) {
                 onClick={onExploreSample}
               >
                 <ScanSearch className="h-4 w-4" />
-                <span>Explore a Food Label</span>
+                <span>{t('labelLens.primaryCta')}</span>
                 <ArrowDownRight className="h-4 w-4" />
               </Button>
 
@@ -42,7 +43,7 @@ export function LabelLensHero({ onExploreSample, onEnterManually }) {
                 className="nc-focus-ring-dark inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-clinical-white/22 bg-dark-surface/80 px-6 py-3.5 text-base font-semibold text-clinical-white transition-colors hover:border-lime/55 hover:text-lime cursor-pointer"
               >
                 <Edit3 className="h-4 w-4" />
-                <span>Enter Nutrition Manually</span>
+                <span>{t('labelLens.secondaryCta')}</span>
               </button>
             </div>
 

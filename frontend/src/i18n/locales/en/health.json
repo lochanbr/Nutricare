@@ -1,0 +1,93 @@
+{
+  "labelLens": {
+    "eyebrow": "LABEL LENS · SMART PRODUCT LABEL READER",
+    "title": "Look beyond the label.",
+    "subtitle": "Understand what's inside your food. Discover the nutrients, ingredients and information behind every package.",
+    "primaryCta": "Explore a Food Label",
+    "secondaryCta": "Enter Nutrition Manually",
+    "tabs": {
+      "upload": "Upload Label Image",
+      "sample": "Use Sample Label",
+      "manual": "Enter Manually"
+    },
+    "uploadNotice": "Automatic label recognition is coming in a future update. For now, enter the values from your package or explore our sample label.",
+    "breakdownTitle": "What's inside your food?",
+    "servingExplorer": "Serving Size Explorer",
+    "ingredientExplorer": "Understand what's in the ingredient list.",
+    "ingredientUnavailable": "Additional information is not available for this ingredient.",
+    "insightsTitle": "Things worth noticing.",
+    "compareTitle": "Compare two labels.",
+    "summaryTitle": "Your label, understood.",
+    "nutrients": {
+      "energy": "Energy",
+      "protein": "Protein",
+      "carbs": "Carbohydrates",
+      "totalSugars": "Total sugars",
+      "addedSugars": "Added sugars",
+      "fibre": "Dietary fibre",
+      "totalFat": "Total fat",
+      "saturatedFat": "Saturated fat",
+      "transFat": "Trans fat",
+      "sodium": "Sodium"
+    }
+  },
+  "bodySignals": {
+    "eyebrow": "BODY SIGNALS · NUTRITION EXPLORER",
+    "title": "Your body has a way of communicating.",
+    "subtitle": "Explore the connection between nutrition and your body. Discover important nutrients, their food sources and the roles they play in everyday health.",
+    "modeBody": "Explore by Body Area",
+    "modeNutrient": "Explore by Nutrient",
+    "sections": {
+      "function": "Body Function",
+      "nutrients": "Important Nutrients",
+      "foods": "Food Sources",
+      "signs": "Possible Signs",
+      "seekHelp": "When to Seek Help",
+      "connection": "Understand the connection."
+    },
+    "filters": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "budget": "Budget-friendly",
+      "indian": "Common Indian foods",
+      "accessible": "Easily available"
+    },
+    "areas": {
+      "hairScalp": "Hair and scalp",
+      "eyes": "Eyes",
+      "mouthGums": "Mouth and gums",
+      "skin": "Skin",
+      "nails": "Nails",
+      "bonesJoints": "Bones and joints",
+      "muscles": "Muscles",
+      "energyWellbeing": "Energy and general wellbeing",
+      "bloodCirculation": "Blood and circulation",
+      "digestiveSystem": "Digestive system"
+    },
+    "disclaimer": "Educational nutrition explorer only. Signs listed are nonspecific and do not diagnose any vitamin or mineral deficiency."
+  },
+  "infoCentre": {
+    "eyebrow": "INFORMATION CENTRE · HEALTH KNOWLEDGE LIBRARY",
+    "title": "Small discoveries. Healthier decisions.",
+    "subtitle": "Explore the science behind everyday health. Learn about nutrition, movement, sleep and the habits that shape your wellbeing.",
+    "searchPlaceholder": "Search articles, nutrients, conditions, or habits...",
+    "mythVsFact": "Myth vs Fact",
+    "mythBtn": "Myth",
+    "factBtn": "Fact",
+    "goodVsBad": "Good Habits vs Bad Habits",
+    "knowNutrients": "Know Your Nutrients",
+    "commonConditions": "Understanding Common Health Conditions",
+    "dailyInsights": "Daily Health Insights",
+    "categories": {
+      "all": "All Topics",
+      "nutrition": "Nutrition and Diet",
+      "fitness": "Physical Fitness",
+      "sleep": "Sleep and Recovery",
+      "hydration": "Hydration",
+      "mental": "Mental Wellbeing",
+      "lifestyle": "Healthy Lifestyle",
+      "vitamins": "Vitamins and Minerals",
+      "preventive": "Preventive Healthcare"
+    }
+  }
+}

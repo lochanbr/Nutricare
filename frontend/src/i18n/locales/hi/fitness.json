@@ -1,0 +1,95 @@
+{
+  "eyebrow": "व्यायाम योजनाकार और व्यक्तिगत जिम ट्रेनर",
+  "titlePrefix": "उद्देश्य के साथ बढ़ें.",
+  "titleHighlight": "हर दिन अधिक मज़बूत बनें।",
+  "subtitle": "अपने शरीर, लक्ष्यों और जीवनशैली के अनुकूल फ़िटनेस दिनचर्या बनाएं।",
+  "dashboard": {
+    "objective": "फ़िटनेस उद्देश्य",
+    "todaySession": "आज का सत्र",
+    "completionStatus": "पूर्णता स्थिति",
+    "ready": "शुरू करने के लिए तैयार",
+    "startToday": "आज का वर्कआउट शुरू करें",
+    "customizeProfile": "फ़िटनेस प्रोफ़ाइल बदलें",
+    "hidePreferences": "प्राथमिकताएं छिपाएं",
+    "weeklyOverview": "साप्ताहिक अवलोकन",
+    "activeDays": "सक्रिय दिन",
+    "experience": "व्यायाम अनुभव",
+    "equipment": "उपलब्ध उपकरण",
+    "location": "पसंदीदा स्थान",
+    "duration": "उपलब्ध समय",
+    "daysPerWeek": "सप्ताह में प्रशिक्षण दिन",
+    "youthWarning": "युवा सुरक्षा मोड: 18 वर्ष से कम आयु के लिए केवल सुरक्षित शुरुआती व्यायाम दिखाए जाते हैं।"
+  },
+  "categories": {
+    "all": "सभी",
+    "fullBody": "पूरा शरीर",
+    "upperBody": "ऊपरी शरीर",
+    "lowerBody": "निचला शरीर",
+    "core": "कोर (पेट)",
+    "cardio": "कार्डियो",
+    "flexibility": "लचीलापन",
+    "mobility": "गतिशीलता",
+    "recovery": "रिकवरी और विश्राम"
+  },
+  "planner": {
+    "eyebrow": "स्मार्ट व्यायाम योजनाकार",
+    "defaultTitle": "कस्टम स्मार्ट व्यायाम दिनचर्या",
+    "autoBuild": "ऑटो-बिल्ड",
+    "saveRoutine": "दिनचर्या सहेजें",
+    "startWorkout": "वर्कआउट शुरू करें",
+    "instructionsSafety": "निर्देश और सुरक्षा",
+    "replace": "बदलें"
+  },
+  "library": {
+    "eyebrow": "स्मार्ट व्यायाम लाइब्रेरी",
+    "heading": "अपनी सुविधा के अनुसार व्यायाम चुनें।",
+    "formGuide": "तरीका गाइड",
+    "substitutes": "विकल्प",
+    "addToRoutine": "दिनचर्या में जोड़ें",
+    "inRoutine": "दिनचर्या में ✓"
+  },
+  "trainer": {
+    "eyebrow": "पर्सनल जिम ट्रेनर · साप्ताहिक शेड्यूल",
+    "heading": "आपका संरचित साप्ताहिक प्रशिक्षण।",
+    "rebuildSplit": "शेड्यूल फिर बनाएं",
+    "markRest": "विश्राम दिवस चिह्नित करें",
+    "convertTrain": "प्रशिक्षण दिवस बनाएं",
+    "warmup": "वॉर्म-अप गाइड",
+    "cooldown": "कूल-डाउन गाइड",
+    "substitute": "विकल्प चुनें",
+    "instructions": "निर्देश"
+  },
+  "session": {
+    "activeTitle": "सक्रिय वर्कआउट सत्र",
+    "elapsed": "बीता समय",
+    "completeSet": "सेट पूरा करें",
+    "allSetsDone": "सभी सेट पूरे हुए",
+    "previous": "पिछला व्यायाम",
+    "next": "अगला व्यायाम",
+    "finish": "वर्कआउट समाप्त करें",
+    "startRest": "विश्राम शुरू करें",
+    "skipRest": "विश्राम छोड़ें",
+    "restCountdown": "सक्रिय विश्राम टाइमर",
+    "recoveryInterval": "विश्राम अंतराल",
+    "completeHeading": "वर्कआउट पूरा हुआ",
+    "returnHub": "फ़िटनेस हब पर लौटें",
+    "repeatSession": "सत्र दोहराएं"
+  },
+  "recovery": {
+    "eyebrow": "रिकवरी, मोबिलिटी और विश्राम",
+    "heading": "सही विश्राम से ताक़त बढ़ती है।",
+    "startFlow": "12-मिनट मोबिलिटी फ़्लो शुरू करें",
+    "warmupTitle": "सुझाया गया 4-मिनट वॉर्म-अप",
+    "cooldownTitle": "सुझाया गया 5-मिनट कूल-डाउन"
+  },
+  "progress": {
+    "eyebrow": "फ़िटनेस प्रगति · वैकल्पिक स्थानीय इतिहास",
+    "heading": "आपकी नियमितता।",
+    "optInLabel": "पूर्ण वर्कआउट इस डिवाइस पर सहेजें",
+    "resetProgress": "प्रगति रीसेट करें",
+    "weeklyWorkouts": "साप्ताहिक वर्कआउट",
+    "completedSessions": "पूर्ण सत्र",
+    "totalTime": "कुल वर्कआउट समय",
+    "consistency": "साप्ताहिक निरंतरता"
+  }
+}

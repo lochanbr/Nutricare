@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { AlertTriangle, Check, Compass, Leaf, Sprout } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 
@@ -31,6 +32,7 @@ const GOAL_CARDS = [
 ]
 
 export function GoalsStep({ value, onChange, isUnderweight }) {
+  const { t } = useTranslation('journey')
   const prefersReduced = useReducedMotionPreference()
 
   return (
@@ -38,13 +40,13 @@ export function GoalsStep({ value, onChange, isUnderweight }) {
       <div className="lg:col-span-7 space-y-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-lime">
-            Step 03 · Your Goals
+            {t('steps.goals')}
           </p>
           <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-clinical-white sm:text-4xl">
-            What would you like to achieve?
+            {t('goals.heading')}
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-clinical-white/75">
-            Choose a pace that supports your everyday energy without extreme restriction.
+            {t(`goals.options.${value || 'maintain'}.desc`, { defaultValue: 'Choose a pace that supports your everyday energy without extreme restriction.' })}
           </p>
         </div>
 
@@ -58,7 +60,7 @@ export function GoalsStep({ value, onChange, isUnderweight }) {
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-turmeric" />
               <div>
                 <h2 className="font-display text-base font-medium">
-                  Weight-loss estimates are paused for your protection
+                  {t('goals.underweightBlock')}
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-clinical-white/80">
                   Based on the height and weight you entered, a calorie-deficit target is not appropriate right now. This is a supportive safety check rather than a medical diagnosis—we recommend consulting a qualified healthcare professional for tailored guidance.
@@ -113,7 +115,7 @@ export function GoalsStep({ value, onChange, isUnderweight }) {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-display text-lg font-medium">
-                        {goal.label}
+                        {t(`goals.options.${goal.id}.label`, { defaultValue: goal.label })}
                       </span>
                       <span
                         className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${

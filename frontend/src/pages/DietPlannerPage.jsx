@@ -4,40 +4,49 @@ import {
   ArrowLeft,
   BookOpen,
   Compass,
+  Dumbbell,
   Menu,
   ScanSearch,
   ShieldAlert,
   X,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { EnglishFallbackNotice } from '../components/common/EnglishFallbackNotice'
 import { Logo } from '../components/common/Logo'
+import { BudgetSelector } from '../components/diet-planner/BudgetSelector'
 import { DailyMealPlan } from '../components/diet-planner/DailyMealPlan'
 import { DietaryPreferenceSelector } from '../components/diet-planner/DietaryPreferenceSelector'
+import { GlobalCuisineExplorer } from '../components/diet-planner/GlobalCuisineExplorer'
 import { GroceryChecklist } from '../components/diet-planner/GroceryChecklist'
 import { MealSwapModal } from '../components/diet-planner/MealSwapModal'
 import { NutritionProfile } from '../components/diet-planner/NutritionProfile'
 import { NutritionSummary } from '../components/diet-planner/NutritionSummary'
 import { RecipeDetail } from '../components/diet-planner/RecipeDetail'
-import { RegionalFoodExplorer } from '../components/diet-planner/RegionalFoodExplorer'
-import { StudentBudgetMode } from '../components/diet-planner/StudentBudgetMode'
 import { WeeklyMealPlanner } from '../components/diet-planner/WeeklyMealPlanner'
 import { LanguageSelector } from '../components/navigation/LanguageSelector'
-import { INDIAN_MEALS } from '../data/indianMeals'
+import { GLOBAL_MEALS } from '../data/globalMeals'
 import {
   DAYS_OF_WEEK,
   DEFAULT_DIET_PREFERENCES,
   MEAL_SLOTS,
 } from '../data/mealIngredients'
 import { useGlobalUser } from '../hooks/useGlobalUser'
-import { generateGroceryList } from '../utils/groceryListGenerator'
 import {
+  addMealIngredientsToGroceryList,
+  generateGroceryList,
+} from '../utils/groceryListGenerator'
+import {
+  copyMealToDay,
   generateWeeklyPlan,
+  getActiveSlotIds,
   getSmartSwapAlternatives,
+  regenerateDayPlan,
 } from '../utils/mealFiltering'
-import { calculateDailyTotals } from '../utils/mealNutritionCalculations'
+import { calculateWeeklyNutritionSummary } from '../utils/mealNutritionCalculations'
 
-function mergeGroceryWithCustomAndChecks(nextPlan, previousGroceryItems) {
-  const generated = generateGroceryList(nextPlan)
+function mergeGroceryWithCustomAndChecks(nextPlan, previousGroceryItems, activeSlotIds) {
+  const generated = generateGroceryList(nextPlan, activeSlotIds)
   const prevById = new Map(previousGroceryItems.map((i) => [i.id, i]))
   const customItems = previousGroceryItems.filter((i) => i.isCustom)
 
@@ -50,9 +59,11 @@ function mergeGroceryWithCustomAndChecks(nextPlan, previousGroceryItems) {
 }
 
 export function DietPlannerPage() {
+  const { t } = useTranslation(['diet', 'common'])
   const {
     globalUserProfile,
     updateGlobalProfile,
+    countryContext,
     regionalFoodPreferences,
     setRegionalFoodPreferences,
     recommendationContext,
@@ -69,13 +80,18 @@ export function DietPlannerPage() {
 
   const [activeDay, setActiveDay] = useState(DAYS_OF_WEEK[0])
   const [weeklyPlan, setWeeklyPlan] = useState(() =>
-    generateWeeklyPlan(INDIAN_MEALS, regionalFoodPreferences),
+    generateWeeklyPlan(GLOBAL_MEALS, regionalFoodPreferences, countryContext),
   )
   const [groceryItems, setGroceryItems] = useState(() =>
     generateGroceryList(
-      generateWeeklyPlan(INDIAN_MEALS, regionalFoodPreferences),
+      generateWeeklyPlan(GLOBAL_MEALS, regionalFoodPreferences, countryContext),
+      getActiveSlotIds(regionalFoodPreferences),
     ),
   )
+
+  const [completedSlots, setCompletedSlots] = useState({})
+  const [recentlyAddedMeals, setRecentlyAddedMeals] = useState({})
+  const [customMealPrices, setCustomMealPrices] = useState({})
 
   const [swapContext, setSwapContext] = useState(null)
   const [recipeMeal, setRecipeMeal] = useState(null)
@@ -84,11 +100,12 @@ export function DietPlannerPage() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
-  const applyNewPreferences = (nextPrefs) => {
+  const applyNewPreferences = (nextPrefs, nextCountryCtx = countryContext) => {
     setRegionalFoodPreferences(nextPrefs)
-    const nextPlan = generateWeeklyPlan(INDIAN_MEALS, nextPrefs)
+    const nextPlan = generateWeeklyPlan(GLOBAL_MEALS, nextPrefs, nextCountryCtx)
+    const nextSlots = getActiveSlotIds(nextPrefs)
     setWeeklyPlan(nextPlan)
-    setGroceryItems((prev) => mergeGroceryWithCustomAndChecks(nextPlan, prev))
+    setGroceryItems((prev) => mergeGroceryWithCustomAndChecks(nextPlan, prev, nextSlots))
   }
 
   const handleChangePref = (field, value) => {
@@ -96,18 +113,54 @@ export function DietPlannerPage() {
   }
 
   const handleToggleRestriction = (restrictionId) => {
-    const exists = regionalFoodPreferences.restrictions.includes(restrictionId)
-    const nextRestrictions = exists
-      ? regionalFoodPreferences.restrictions.filter((id) => id !== restrictionId)
-      : [...regionalFoodPreferences.restrictions, restrictionId]
+    const existing = regionalFoodPreferences.restrictions || []
+    const nextRestrictions = existing.includes(restrictionId)
+      ? existing.filter((id) => id !== restrictionId)
+      : [...existing, restrictionId]
     applyNewPreferences({
       ...regionalFoodPreferences,
       restrictions: nextRestrictions,
     })
   }
 
+  const handleToggleIntolerance = (intoleranceId) => {
+    const existing = regionalFoodPreferences.intolerances || []
+    const nextIntolerances = existing.includes(intoleranceId)
+      ? existing.filter((id) => id !== intoleranceId)
+      : [...existing, intoleranceId]
+    applyNewPreferences({
+      ...regionalFoodPreferences,
+      intolerances: nextIntolerances,
+    })
+  }
+
+  const handleToggleCustomCuisine = (cuisineId) => {
+    const existing = regionalFoodPreferences.customCuisines || []
+    const nextCuisines = existing.includes(cuisineId)
+      ? existing.filter((id) => id !== cuisineId)
+      : [...existing, cuisineId]
+    applyNewPreferences({
+      ...regionalFoodPreferences,
+      customCuisines: nextCuisines,
+    })
+  }
+
   const handleUpdateProfileInputs = (patch) => {
     updateGlobalProfile(patch)
+    if (patch.countryCode) {
+      const nextPlan = generateWeeklyPlan(GLOBAL_MEALS, regionalFoodPreferences, {
+        ...countryContext,
+        countryCode: patch.countryCode,
+      })
+      setWeeklyPlan(nextPlan)
+      setGroceryItems((prev) =>
+        mergeGroceryWithCustomAndChecks(
+          nextPlan,
+          prev,
+          getActiveSlotIds(regionalFoodPreferences),
+        ),
+      )
+    }
   }
 
   const handleOpenSwapModal = (day, slotId, meal) => {
@@ -124,10 +177,11 @@ export function DietPlannerPage() {
     if (!swapContext?.originalMeal) return []
     return getSmartSwapAlternatives(
       swapContext.originalMeal,
-      INDIAN_MEALS,
+      GLOBAL_MEALS,
       regionalFoodPreferences,
+      countryContext,
     )
-  }, [swapContext, regionalFoodPreferences])
+  }, [swapContext, regionalFoodPreferences, countryContext])
 
   const handleConfirmSwap = (replacementMeal) => {
     if (!swapContext || !replacementMeal) return
@@ -140,19 +194,79 @@ export function DietPlannerPage() {
       },
     }
     setWeeklyPlan(nextPlan)
-    setGroceryItems((prev) => mergeGroceryWithCustomAndChecks(nextPlan, prev))
+    setGroceryItems((prev) =>
+      mergeGroceryWithCustomAndChecks(
+        nextPlan,
+        prev,
+        getActiveSlotIds(regionalFoodPreferences),
+      ),
+    )
     setSwapContext(null)
+  }
+
+  const handleRegenerateDay = (dayName) => {
+    const refreshedDay = regenerateDayPlan(
+      GLOBAL_MEALS,
+      regionalFoodPreferences,
+      weeklyPlan,
+      dayName,
+      countryContext,
+    )
+    const nextPlan = {
+      ...weeklyPlan,
+      [dayName]: refreshedDay,
+    }
+    setWeeklyPlan(nextPlan)
+    setGroceryItems((prev) =>
+      mergeGroceryWithCustomAndChecks(
+        nextPlan,
+        prev,
+        getActiveSlotIds(regionalFoodPreferences),
+      ),
+    )
+  }
+
+  const handleCopyMealToDay = (meal, targetDay, slotId) => {
+    const nextPlan = copyMealToDay(weeklyPlan, meal, targetDay, slotId)
+    setWeeklyPlan(nextPlan)
+    setGroceryItems((prev) =>
+      mergeGroceryWithCustomAndChecks(
+        nextPlan,
+        prev,
+        getActiveSlotIds(regionalFoodPreferences),
+      ),
+    )
+  }
+
+  const handleToggleCompleted = (day, slotId) => {
+    const key = `${day}__${slotId}`
+    setCompletedSlots((prev) => ({ ...prev, [key]: !prev[key] }))
+  }
+
+  const handleAddMealToGrocery = (meal) => {
+    if (!meal) return
+    setGroceryItems((prev) => addMealIngredientsToGroceryList(prev, meal))
+    setRecentlyAddedMeals((prev) => ({ ...prev, [meal.id]: true }))
   }
 
   const handleResetAll = () => {
     resetGlobalProfile()
-    const freshPlan = generateWeeklyPlan(INDIAN_MEALS, DEFAULT_DIET_PREFERENCES)
+    const freshPlan = generateWeeklyPlan(GLOBAL_MEALS, DEFAULT_DIET_PREFERENCES, null)
     setWeeklyPlan(freshPlan)
-    setGroceryItems(generateGroceryList(freshPlan))
+    setGroceryItems(
+      generateGroceryList(freshPlan, getActiveSlotIds(DEFAULT_DIET_PREFERENCES)),
+    )
+    setCompletedSlots({})
+    setRecentlyAddedMeals({})
+    setCustomMealPrices({})
     setActiveDay(DAYS_OF_WEEK[0])
   }
 
-  const activeDayTotals = calculateDailyTotals(weeklyPlan[activeDay])
+  const activeSlotIds = getActiveSlotIds(regionalFoodPreferences)
+  const weeklySummary = calculateWeeklyNutritionSummary(weeklyPlan, {
+    activeSlotIds,
+    customMealPrices,
+  })
 
   return (
     <div className="min-h-screen bg-paper text-forest-night">
@@ -173,8 +287,8 @@ export function DietPlannerPage() {
               className="nc-focus-ring-dark inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/14 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white/85 hover:border-lime/50 hover:text-lime transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Back to Home</span>
-              <span className="sm:hidden">Home</span>
+              <span className="hidden sm:inline">{t('common:nav.backToHome')}</span>
+              <span className="sm:hidden">{t('common:nav.home')}</span>
             </Link>
           </div>
 
@@ -186,7 +300,7 @@ export function DietPlannerPage() {
               className="nc-focus-ring-dark hidden xl:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
             >
               <BookOpen className="h-3.5 w-3.5" />
-              <span>Info Centre</span>
+              <span>{t('common:nav.infoCentre')}</span>
             </Link>
 
             <Link
@@ -194,7 +308,7 @@ export function DietPlannerPage() {
               className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
             >
               <Activity className="h-3.5 w-3.5" />
-              <span>Body Signals</span>
+              <span>{t('common:nav.bodySignals')}</span>
             </Link>
 
             <Link
@@ -202,7 +316,15 @@ export function DietPlannerPage() {
               className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
             >
               <ScanSearch className="h-3.5 w-3.5" />
-              <span>Label Lens</span>
+              <span>{t('common:nav.labelLens')}</span>
+            </Link>
+
+            <Link
+              to="/fitness"
+              className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
+            >
+              <Dumbbell className="h-3.5 w-3.5" />
+              <span>{t('common:nav.fitness')}</span>
             </Link>
 
             <Link
@@ -210,7 +332,7 @@ export function DietPlannerPage() {
               className="nc-focus-ring-dark hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lime px-4 py-2 text-xs font-semibold text-forest-night hover:bg-clinical-white transition-colors"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>My Health Journey</span>
+              <span>{t('common:nav.journey')}</span>
             </Link>
 
             <button
@@ -242,6 +364,9 @@ export function DietPlannerPage() {
             <Link to="/information-centre" onClick={() => setMobileNavOpen(false)} className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium text-clinical-white hover:bg-forest-night">
               Info Centre
             </Link>
+            <Link to="/fitness" onClick={() => setMobileNavOpen(false)} className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium text-clinical-white hover:bg-forest-night">
+              Fitness &amp; Gym Trainer
+            </Link>
           </div>
         )}
       </header>
@@ -252,18 +377,19 @@ export function DietPlannerPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="max-w-3xl">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
-                SMART DIET PLANNER · PERSONALIZED MEAL COMPANION
+                {t('diet:eyebrow')}
               </p>
               <h1 className="mt-3 font-display text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.025em] text-clinical-white sm:text-[3.3rem]">
-                Eat better. Live better.{' '}
+                {t('diet:titlePrefix')}{' '}
                 <span className="italic font-medium text-lime">
-                  One plate at a time.
+                  {t('diet:titleHighlight')}
                 </span>
               </h1>
               <p className="mt-4 text-base leading-relaxed text-clinical-white/78 sm:text-lg">
-                Discover meals that work with your goals, preferences and everyday lifestyle.
+                {t('diet:subtitle')}
               </p>
             </div>
+            <EnglishFallbackNotice darkSurface />
 
             <NutritionProfile
               profileInputs={globalUserProfile}
@@ -283,21 +409,30 @@ export function DietPlannerPage() {
             onToggleRemember={setRememberOnDevice}
             onChangePref={handleChangePref}
             onToggleRestriction={handleToggleRestriction}
+            onToggleIntolerance={handleToggleIntolerance}
+            onToggleCustomCuisine={handleToggleCustomCuisine}
             onResetAll={handleResetAll}
           />
 
           <DailyMealPlan
             activeDay={activeDay}
             dayMeals={weeklyPlan[activeDay]}
+            preferences={regionalFoodPreferences}
             energyProfile={energyProfile}
             canShowTarget={profileValidation.canCalculate}
+            completedSlots={completedSlots}
+            recentlyAddedMeals={recentlyAddedMeals}
+            customMealPrices={customMealPrices}
             onSwapMeal={handleOpenSwapModal}
             onOpenRecipe={(meal) => setRecipeMeal(meal)}
+            onToggleCompleted={handleToggleCompleted}
+            onAddToGrocery={handleAddMealToGrocery}
           />
 
           <NutritionSummary
             activeDay={activeDay}
             dayMeals={weeklyPlan[activeDay]}
+            preferences={regionalFoodPreferences}
             energyProfile={energyProfile}
             canShowTarget={profileValidation.canCalculate}
           />
@@ -305,41 +440,38 @@ export function DietPlannerPage() {
           <WeeklyMealPlanner
             weeklyPlan={weeklyPlan}
             activeDay={activeDay}
+            preferences={regionalFoodPreferences}
+            customMealPrices={customMealPrices}
             onSelectDay={setActiveDay}
             onSwapMeal={handleOpenSwapModal}
             onOpenRecipe={(meal) => setRecipeMeal(meal)}
+            onRegenerateDay={handleRegenerateDay}
+            onCopyMealToDay={handleCopyMealToDay}
           />
 
-          <StudentBudgetMode
-            studentMode={regionalFoodPreferences.studentMode}
-            dailyBudgetInr={regionalFoodPreferences.dailyBudgetInr}
+          <BudgetSelector
             preferences={regionalFoodPreferences}
-            currentDayCostInr={activeDayTotals.estimatedCostInr}
-            onToggleStudentMode={() =>
-              handleChangePref(
-                'studentMode',
-                !regionalFoodPreferences.studentMode,
-              )
+            dayMeals={weeklyPlan[activeDay]}
+            customMealPrices={customMealPrices}
+            onChangeBudget={(tier) => handleChangePref('budget', tier)}
+            onChangeCustomMealPrice={(mealId, value) =>
+              setCustomMealPrices((prev) => ({ ...prev, [mealId]: value }))
             }
-            onChangeDailyBudget={(val) =>
-              setRegionalFoodPreferences((prev) => ({
-                ...prev,
-                dailyBudgetInr: val,
-              }))
-            }
+            onResetCustomPrices={() => setCustomMealPrices({})}
             onOpenRecipe={(meal) => setRecipeMeal(meal)}
           />
 
-          <RegionalFoodExplorer
+          <GlobalCuisineExplorer
             preferences={regionalFoodPreferences}
-            onSelectRegionForPlan={(region) =>
-              handleChangePref('mealPreference', region)
+            onSelectCuisineForPlan={(cuisineId) =>
+              handleChangePref('mealPreference', cuisineId)
             }
             onOpenRecipe={(meal) => setRecipeMeal(meal)}
           />
 
           <GroceryChecklist
             items={groceryItems}
+            weeklySummary={weeklySummary}
             onTogglePurchased={(id) =>
               setGroceryItems((prev) =>
                 prev.map((item) =>
@@ -369,7 +501,7 @@ export function DietPlannerPage() {
               ])
             }
             onResetChecklist={() =>
-              setGroceryItems(generateGroceryList(weeklyPlan))
+              setGroceryItems(generateGroceryList(weeklyPlan, activeSlotIds))
             }
           />
 
@@ -378,10 +510,10 @@ export function DietPlannerPage() {
             <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-leaf" />
             <div className="space-y-1">
               <p className="font-semibold text-forest-night">
-                Nutrition Estimates &amp; Health Safety Notice
+                Global Nutrition Estimates &amp; Health Safety Notice
               </p>
               <p>
-                Meal nutrition figures are calculated estimates based on ICMR-NIN Indian Food Composition Tables and USDA FoodData Central standard ingredient values; real values vary with serving size and cooking methods. This meal planner is educational and not a substitute for professional dietetic care—especially during pregnancy, breastfeeding, adolescence (under 18), or medical conditions requiring individualized nutrition plans.
+                Meal nutrition figures are calculated estimates derived from USDA FoodData Central and ICMR-NIN Indian Food Composition Tables; real values vary with serving sizes, local ingredients, and cooking methods. Illustrative costs are never converted via invented exchange rates. This meal planner is educational and not a substitute for individualized dietetic care—especially during pregnancy, breastfeeding, eating disorders, adolescence (under 18), underweight BMI, or medical conditions.
               </p>
             </div>
           </footer>
@@ -399,6 +531,7 @@ export function DietPlannerPage() {
 
       <RecipeDetail
         meal={recipeMeal}
+        customLocalPrice={recipeMeal ? customMealPrices[recipeMeal.id] : undefined}
         onClose={() => setRecipeMeal(null)}
       />
     </div>

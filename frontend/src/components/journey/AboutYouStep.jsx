@@ -1,4 +1,5 @@
 import { ShieldAlert } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { FORMULA_REFERENCE_OPTIONS } from '../../data/energyCalculatorData'
 import { useGlobalUser } from '../../hooks/useGlobalUser'
 import {
@@ -19,6 +20,7 @@ export function AboutYouStep({
   onChangeField,
   onUpdateFields,
 }) {
+  const { t } = useTranslation(['journey', 'common'])
   const { countryContext, measurementPreferences } = useGlobalUser()
   const { errors, isUnderAge, normalized } = validation
 
@@ -101,13 +103,13 @@ export function AboutYouStep({
       <div className="lg:col-span-7 space-y-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-lime">
-            Step 01 · About You
+            {t('journey:steps.aboutYou')}
           </p>
           <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-clinical-white sm:text-4xl">
-            Let&apos;s start with you.
+            {t('journey:aboutYou.heading')}
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-clinical-white/75">
-            Your health journey starts with understanding your body and where you live—no account needed.
+            {t('journey:aboutYou.body')}
           </p>
         </div>
 
@@ -118,12 +120,12 @@ export function AboutYouStep({
               htmlFor="journey-name"
               className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
             >
-              Name <span className="text-clinical-white/40">(optional)</span>
+              {t('journey:aboutYou.nameLabel')}
             </label>
             <input
               id="journey-name"
               type="text"
-              placeholder="e.g. Aarav, Maya, Kenji"
+              placeholder={t('journey:aboutYou.namePlaceholder')}
               value={inputs.name || ''}
               onChange={(e) => onChangeField('name', e.target.value)}
               className={`${inputBaseClass} font-sans mt-2 border-clinical-white/15 focus:border-lime/75`}
@@ -135,7 +137,7 @@ export function AboutYouStep({
               htmlFor="journey-age"
               className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
             >
-              Age (years) <span className="text-lime">*</span>
+              {t('journey:aboutYou.ageLabel')} <span className="text-lime">*</span>
             </label>
             <div className="relative mt-2">
               <input
@@ -144,18 +146,18 @@ export function AboutYouStep({
                 inputMode="numeric"
                 min="1"
                 max="120"
-                placeholder="e.g. 28"
+                placeholder={t('journey:aboutYou.agePlaceholder')}
                 value={inputs.age}
                 onChange={(e) => onChangeField('age', e.target.value)}
                 aria-invalid={Boolean(shouldShowAgeError || isUnderAge)}
-                className={`${inputBaseClass} pr-16 ${
+                className={`${inputBaseClass} pr-20 ${
                   shouldShowAgeError || isUnderAge
                     ? 'border-chilli/80'
                     : 'border-clinical-white/15 focus:border-lime/75'
                 }`}
               />
               <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-clinical-white/45">
-                years
+                {t('common:units.yrs')}
               </span>
             </div>
             {shouldShowAgeError && (
@@ -176,10 +178,10 @@ export function AboutYouStep({
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-turmeric" />
               <div>
                 <h2 className="font-display text-base font-medium">
-                  Adult calorie calculations are not available under 18
+                  {t('journey:safety.under18Title')}
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-clinical-white/80">
-                  Growing bodies have changing nutritional needs that adult equations cannot estimate safely. Please speak with a qualified healthcare professional or paediatric dietitian for age-appropriate guidance.
+                  {t('journey:safety.under18Body')}
                 </p>
               </div>
             </div>
@@ -193,7 +195,7 @@ export function AboutYouStep({
               htmlFor="journey-country-selector"
               className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70 mb-2"
             >
-              Country <span className="text-lime">*</span>
+              {t('journey:aboutYou.countryLabel')} <span className="text-lime">*</span>
             </label>
             <CountrySelector
               id="journey-country-selector"
@@ -213,12 +215,12 @@ export function AboutYouStep({
               htmlFor="journey-state-region"
               className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
             >
-              State / Region <span className="text-clinical-white/40">(optional)</span>
+              {t('journey:aboutYou.regionLabel')}
             </label>
             <input
               id="journey-state-region"
               type="text"
-              placeholder="e.g. California, Tokyo, Karnataka"
+              placeholder={t('journey:aboutYou.regionPlaceholder')}
               value={inputs.stateRegion || ''}
               onChange={(e) => onChangeField('stateRegion', e.target.value)}
               className={`${inputBaseClass} font-sans mt-2 border-clinical-white/15 focus:border-lime/75`}
@@ -230,23 +232,23 @@ export function AboutYouStep({
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-clinical-white/12 bg-dark-surface/65 px-4 py-3">
           <div>
             <span className="block font-mono text-[11px] uppercase tracking-wider text-lime">
-              Measurement System
+              {t('journey:aboutYou.unitPreferenceLabel')}
             </span>
             <span className="text-xs text-clinical-white/65">
               {measurementPreferences.system === 'imperial'
-                ? 'Imperial (ft/in, lbs, fl oz)'
-                : 'Metric (cm, kg, litres)'}
+                ? `${t('common:units.imperial')} (ft/in, ${t('common:units.lbs')}, ${t('common:units.flOz')})`
+                : `${t('common:units.metric')} (${t('common:units.cm')}, ${t('common:units.kg')}, L)`}
             </span>
           </div>
 
           <div
             role="group"
-            aria-label="Measurement system"
+            aria-label={t('journey:aboutYou.unitPreferenceLabel')}
             className="inline-flex rounded-full border border-clinical-white/16 bg-night/70 p-0.5"
           >
             {[
-              { id: 'metric', label: 'Metric' },
-              { id: 'imperial', label: 'Imperial' },
+              { id: 'metric', label: t('common:units.metric') },
+              { id: 'imperial', label: t('common:units.imperial') },
             ].map((sys) => (
               <button
                 key={sys.id}

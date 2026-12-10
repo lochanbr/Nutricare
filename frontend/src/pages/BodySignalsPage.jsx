@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Compass, Menu, ScanSearch, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { BodyAreaSelectorList } from '../components/body-signals/BodyAreaSelectorList'
 import { BodyMapIllustration } from '../components/body-signals/BodyMapIllustration'
@@ -8,6 +9,7 @@ import { ExploreByNutrientView } from '../components/body-signals/ExploreByNutri
 import { NutrientDetailModal } from '../components/body-signals/NutrientDetailModal'
 import { NutrientExplorationPanel } from '../components/body-signals/NutrientExplorationPanel'
 import { UnderstandConnectionSection } from '../components/body-signals/UnderstandConnectionSection'
+import { EnglishFallbackNotice } from '../components/common/EnglishFallbackNotice'
 import { GlobalContextStrip } from '../components/common/GlobalContextStrip'
 import { Logo } from '../components/common/Logo'
 import { LanguageSelector } from '../components/navigation/LanguageSelector'
@@ -16,6 +18,7 @@ import { useGlobalUser } from '../hooks/useGlobalUser'
 import { getBodyAreasForNutrient } from '../utils/bodySignalsFilters'
 
 export function BodySignalsPage() {
+  const { t } = useTranslation(['health', 'common'])
   const { countryContext } = useGlobalUser()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [mode, setMode] = useState('area') // 'area' | 'nutrient'
@@ -75,8 +78,8 @@ export function BodySignalsPage() {
               className="nc-focus-ring-dark inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/14 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white/85 hover:border-lime/50 hover:text-lime transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Back to Home</span>
-              <span className="sm:hidden">Home</span>
+              <span className="hidden sm:inline">{t('common:nav.backToHome')}</span>
+              <span className="sm:hidden">{t('common:nav.home')}</span>
             </Link>
           </div>
 
@@ -88,7 +91,7 @@ export function BodySignalsPage() {
               className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3.5 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
             >
               <ScanSearch className="h-3.5 w-3.5" />
-              <span>Label Lens</span>
+              <span>{t('common:nav.labelLens')}</span>
             </Link>
 
             <Link
@@ -96,7 +99,7 @@ export function BodySignalsPage() {
               className="nc-focus-ring-dark hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lime px-4 py-2 text-xs font-semibold text-forest-night hover:bg-clinical-white transition-colors"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>My Health Journey</span>
+              <span>{t('common:nav.journey')}</span>
             </Link>
 
             <button
@@ -149,23 +152,21 @@ export function BodySignalsPage() {
         {/* Hero Header + Interactive Body Map Explorer */}
         <section className="pt-8 pb-14 sm:pt-12 sm:pb-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+            <EnglishFallbackNotice darkSurface />
             {/* Editorial Intro & Mode Switch */}
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
-                  BODY SIGNALS · NUTRITION EXPLORER
+                  {t('health:bodySignals.eyebrow')}
                 </p>
                 <h1 className="mt-3 font-display text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.025em] text-clinical-white sm:text-[3.2rem]">
-                  Your body has a way of{' '}
-                  <span className="italic font-medium text-lime">
-                    communicating.
-                  </span>
+                  {t('health:bodySignals.title')}
                 </h1>
                 <p className="mt-4 text-base leading-relaxed text-clinical-white/78 sm:text-lg">
-                  Explore the connection between nutrition and your body. Discover important nutrients, their food sources and the roles they play in everyday health.
+                  {t('health:bodySignals.subtitle')}
                 </p>
                 <p className="mt-2.5 font-mono text-[11px] text-clinical-white/55">
-                  Educational nutrition guide · Not a medical diagnostic tool
+                  {t('health:bodySignals.disclaimer')}
                 </p>
               </div>
 
@@ -186,7 +187,7 @@ export function BodySignalsPage() {
                       : 'text-clinical-white/80 hover:text-clinical-white'
                   }`}
                 >
-                  Explore by Body Area
+                  {t('health:bodySignals.modeBody')}
                 </button>
                 <button
                   type="button"
@@ -199,7 +200,7 @@ export function BodySignalsPage() {
                       : 'text-clinical-white/80 hover:text-clinical-white'
                   }`}
                 >
-                  Explore by Nutrient
+                  {t('health:bodySignals.modeNutrient')}
                 </button>
               </div>
             </div>

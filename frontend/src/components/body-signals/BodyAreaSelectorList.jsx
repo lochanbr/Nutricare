@@ -1,4 +1,6 @@
+import { useTranslation } from 'react-i18next'
 import { BODY_AREAS } from '../../data/bodySignalsData'
+import { translateBodyAreaName } from '../../i18n/contentTranslator'
 
 /**
  * Accessible list-based alternative to the interactive body silhouette.
@@ -10,6 +12,7 @@ export function BodyAreaSelectorList({
   mode,
   onSelectArea,
 }) {
+  const { t } = useTranslation(['health', 'common'])
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
@@ -53,7 +56,7 @@ export function BodyAreaSelectorList({
                   isActive ? 'bg-lime' : 'bg-clinical-white/35'
                 }`}
               />
-              <span>{area.name}</span>
+              <span>{translateBodyAreaName(area.id, area.name, t)}</span>
             </button>
           )
         })}

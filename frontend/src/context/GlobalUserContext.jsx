@@ -12,7 +12,9 @@ import {
   roundTo,
 } from '../utils/unitConversions'
 import {
+  DEFAULT_FITNESS_PREFERENCES,
   DEFAULT_GLOBAL_PROFILE,
+  FITNESS_PROGRESS_STORAGE_KEY,
   GLOBAL_PROFILE_STORAGE_KEY,
   GlobalUserContext,
 } from './globalUserStore'
@@ -30,6 +32,27 @@ function loadOptedInGlobalState() {
           ...DEFAULT_DIET_PREFERENCES,
           ...(parsed.foodPreferences || {}),
         },
+        fitnessPreferences: {
+          ...DEFAULT_FITNESS_PREFERENCES,
+          ...(parsed.fitnessPreferences || {}),
+        },
+      }
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null
+}
+
+function loadOptedInFitnessProgress() {
+  try {
+    const raw = window.localStorage.getItem(FITNESS_PROGRESS_STORAGE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (parsed?.optIn === true && Array.isArray(parsed.history)) {
+      return {
+        optIn: true,
+        history: parsed.history,
       }
     }
   } catch {
@@ -45,6 +68,7 @@ function loadOptedInGlobalState() {
  */
 export function GlobalUserProvider({ children }) {
   const initialSaved = useMemo(() => loadOptedInGlobalState(), [])
+  const initialFitnessProgress = useMemo(() => loadOptedInFitnessProgress(), [])
 
   const [rememberOnDevice, setRememberOnDevice] = useState(
     Boolean(initialSaved?.rememberOnDevice),
@@ -54,6 +78,15 @@ export function GlobalUserProvider({ children }) {
   )
   const [regionalFoodPreferences, setRegionalFoodPreferences] = useState(
     () => initialSaved?.foodPreferences || DEFAULT_DIET_PREFERENCES,
+  )
+  const [fitnessPreferences, setFitnessPreferences] = useState(
+    () => initialSaved?.fitnessPreferences || DEFAULT_FITNESS_PREFERENCES,
+  )
+  const [fitnessProgressOptIn, setFitnessProgressOptIn] = useState(
+    Boolean(initialFitnessProgress?.optIn),
+  )
+  const [workoutHistory, setWorkoutHistory] = useState(
+    () => initialFitnessProgress?.history || [],
   )
 
   useEffect(() => {
@@ -65,6 +98,7 @@ export function GlobalUserProvider({ children }) {
             rememberOnDevice: true,
             profile: globalUserProfile,
             foodPreferences: regionalFoodPreferences,
+            fitnessPreferences,
           }),
         )
       } else {
@@ -73,7 +107,25 @@ export function GlobalUserProvider({ children }) {
     } catch {
       // Ignore storage errors
     }
-  }, [rememberOnDevice, globalUserProfile, regionalFoodPreferences])
+  }, [rememberOnDevice, globalUserProfile, regionalFoodPreferences, fitnessPreferences])
+
+  useEffect(() => {
+    try {
+      if (fitnessProgressOptIn) {
+        window.localStorage.setItem(
+          FITNESS_PROGRESS_STORAGE_KEY,
+          JSON.stringify({
+            optIn: true,
+            history: workoutHistory,
+          }),
+        )
+      } else {
+        window.localStorage.removeItem(FITNESS_PROGRESS_STORAGE_KEY)
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [fitnessProgressOptIn, workoutHistory])
 
   const updateGlobalProfile = useCallback((patch) => {
     setGlobalUserProfile((prev) => ({ ...prev, ...patch }))
@@ -197,10 +249,26 @@ export function GlobalUserProvider({ children }) {
     }
   }, [])
 
+  const logCompletedWorkout = useCallback((summary) => {
+    if (!summary) return
+    setWorkoutHistory((prev) => [summary, ...prev].slice(0, 50))
+  }, [])
+
+  const resetFitnessProgress = useCallback(() => {
+    setWorkoutHistory([])
+    setFitnessProgressOptIn(false)
+    try {
+      window.localStorage.removeItem(FITNESS_PROGRESS_STORAGE_KEY)
+    } catch {
+      // Ignore storage errors
+    }
+  }, [])
+
   const resetGlobalProfile = useCallback(() => {
     setRememberOnDevice(false)
     setGlobalUserProfile(DEFAULT_GLOBAL_PROFILE)
     setRegionalFoodPreferences(DEFAULT_DIET_PREFERENCES)
+    setFitnessPreferences(DEFAULT_FITNESS_PREFERENCES)
     try {
       window.localStorage.removeItem(GLOBAL_PROFILE_STORAGE_KEY)
     } catch {
@@ -286,6 +354,7 @@ export function GlobalUserProvider({ children }) {
       countryContext,
       measurementPreferences,
       regionalFoodPreferences,
+      fitnessPreferences,
     }),
     [
       profileValidation,
@@ -294,6 +363,7 @@ export function GlobalUserProvider({ children }) {
       countryContext,
       measurementPreferences,
       regionalFoodPreferences,
+      fitnessPreferences,
     ],
   )
 
@@ -306,6 +376,13 @@ export function GlobalUserProvider({ children }) {
       measurementPreferences,
       regionalFoodPreferences,
       setRegionalFoodPreferences,
+      fitnessPreferences,
+      setFitnessPreferences,
+      fitnessProgressOptIn,
+      setFitnessProgressOptIn,
+      workoutHistory,
+      logCompletedWorkout,
+      resetFitnessProgress,
       recommendationContext,
       rememberOnDevice,
       setRememberOnDevice,
@@ -317,6 +394,11 @@ export function GlobalUserProvider({ children }) {
       countryContext,
       measurementPreferences,
       regionalFoodPreferences,
+      fitnessPreferences,
+      fitnessProgressOptIn,
+      workoutHistory,
+      logCompletedWorkout,
+      resetFitnessProgress,
       recommendationContext,
       rememberOnDevice,
       resetGlobalProfile,

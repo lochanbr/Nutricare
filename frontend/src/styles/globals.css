@@ -43,6 +43,14 @@
     overflow-x: clip;
   }
 
+  html[lang="kn"] body,
+  html[lang="hi"] body,
+  html[lang="ta"] body,
+  html[lang="te"] body,
+  html[lang="ml"] body {
+    line-height: 1.65;
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--nc-font-display);
     color: inherit;

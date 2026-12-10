@@ -7,8 +7,10 @@ import {
   Stethoscope,
   Utensils,
 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { NUTRIENTS } from '../../data/bodySignalsData'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
+import { translateBodyAreaName } from '../../i18n/contentTranslator'
 import { getBodyAreaFoodSources } from '../../utils/bodySignalsFilters'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 
@@ -18,6 +20,7 @@ export function NutrientExplorationPanel({
   onClearFilters,
   onSelectNutrient,
 }) {
+  const { t } = useTranslation(['health', 'common'])
   const prefersReduced = useReducedMotionPreference()
   const [signsExpanded, setSignsExpanded] = useState(true)
   const [helpExpanded, setHelpExpanded] = useState(true)
@@ -44,7 +47,7 @@ export function NutrientExplorationPanel({
           {bodyArea.regionLabel}
         </span>
         <h2 className="mt-1.5 font-display text-2xl font-medium tracking-tight text-clinical-white sm:text-3xl">
-          {bodyArea.name}
+          {translateBodyAreaName(bodyArea.id, bodyArea.name, t)}
         </h2>
       </div>
 
@@ -54,7 +57,7 @@ export function NutrientExplorationPanel({
           id="bs-function-heading"
           className="font-mono text-[11px] uppercase tracking-[0.12em] text-lime"
         >
-          A. Body Function
+          A. {t('health:bodySignals.sections.function')}
         </h3>
         <p className="text-sm leading-relaxed text-clinical-white/82">
           {bodyArea.bodyFunction}
@@ -68,7 +71,7 @@ export function NutrientExplorationPanel({
             id="bs-nutrients-heading"
             className="font-mono text-[11px] uppercase tracking-[0.12em] text-lime"
           >
-            B. Important Nutrients
+            B. {t('health:bodySignals.sections.nutrients')}
           </h3>
           <span className="font-mono text-[11px] text-clinical-white/55">
             Tap any nutrient for details

@@ -1,7 +1,17 @@
 import { Filter, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { DIETARY_FILTERS } from '../../data/bodySignalsData'
 
+const FILTER_I18N_KEY = {
+  vegetarian: 'vegetarian',
+  vegan: 'vegan',
+  budget: 'budget',
+  indian: 'indian',
+  accessible: 'accessible',
+}
+
 export function DietaryFilterBar({ activeFilters, onToggleFilter, onClearFilters }) {
+  const { t } = useTranslation(['health', 'common'])
   return (
     <div className="rounded-2xl border border-clinical-white/12 bg-dark-surface/65 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -41,7 +51,11 @@ export function DietaryFilterBar({ activeFilters, onToggleFilter, onClearFilters
                   : 'border-clinical-white/14 bg-forest-night/70 text-clinical-white/82 hover:border-lime/45'
               }`}
             >
-              <span>{filter.label}</span>
+              <span>
+                {t(`health:bodySignals.filters.${FILTER_I18N_KEY[filter.id] || filter.id}`, {
+                  defaultValue: filter.label,
+                })}
+              </span>
             </button>
           )
         })}

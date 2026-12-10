@@ -4,6 +4,7 @@ import { GlobalUserProvider } from './context/GlobalUserContext'
 import { HealthJourneyProvider } from './context/HealthJourneyContext'
 import { BodySignalsPage } from './pages/BodySignalsPage'
 import { DietPlannerPage } from './pages/DietPlannerPage'
+import { FitnessPage } from './pages/FitnessPage'
 import { HomePage } from './pages/HomePage'
 import { InformationCentrePage } from './pages/InformationCentrePage'
 import { JourneyPage } from './pages/JourneyPage'
@@ -22,6 +23,7 @@ export default function App() {
               <Route path="/body-signals" element={<BodySignalsPage />} />
               <Route path="/information-centre" element={<InformationCentrePage />} />
               <Route path="/diet-planner" element={<DietPlannerPage />} />
+              <Route path="/fitness" element={<FitnessPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>

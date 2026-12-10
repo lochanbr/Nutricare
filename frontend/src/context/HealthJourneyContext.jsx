@@ -1,25 +1,35 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { mapHeroGoalToEnergyGoal } from '../data/energyCalculatorData'
-import { TRANSLATIONS } from '../data/translations'
+import { buildHomeBundleProxy } from '../data/translations'
 import { useGlobalUser } from '../hooks/useGlobalUser'
+import i18n, { getSavedLanguage, persistLanguage } from '../i18n'
 import { HealthJourneyContext } from './healthJourneyStore'
 
 /**
- * Provides Hero-to-Energy goal sync and active UI language,
- * backed directly by GlobalUserContext for unified profile sharing.
+ * Provides Hero-to-Energy goal sync and persisted multi-language state
+ * synchronized across i18next, GlobalUserContext, and document <html lang>.
  */
 export function HealthJourneyProvider({ children }) {
   const { globalUserProfile, updateGlobalProfile } = useGlobalUser()
   const [selectedGoal, setSelectedGoal] = useState(null)
-  const [language, setLanguage] = useState('en')
+  const [language, setLanguageState] = useState(() => getSavedLanguage())
 
   useEffect(() => {
-    document.documentElement.lang = language
+    persistLanguage(language)
+    if (i18n.language !== language) {
+      i18n.changeLanguage(language)
+    }
   }, [language])
 
-  const t = useMemo(() => {
-    return TRANSLATIONS[language] || TRANSLATIONS.en
-  }, [language])
+  const setLanguage = useCallback((nextCode) => {
+    const clean = persistLanguage(nextCode)
+    setLanguageState(clean)
+    if (i18n.language !== clean) {
+      i18n.changeLanguage(clean)
+    }
+  }, [])
+
+  const t = useMemo(() => buildHomeBundleProxy(language), [language])
 
   const setEnergyGoal = useCallback(
     (goal) => {
@@ -74,6 +84,7 @@ export function HealthJourneyProvider({ children }) {
       setEnergyGoal,
       updateGlobalProfile,
       language,
+      setLanguage,
       t,
     ],
   )

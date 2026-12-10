@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { getActiveSlotIds } from '../../utils/mealFiltering'
 import {
   calculateDailyTotals,
   calculatePlannedMacroShares,
@@ -43,12 +44,14 @@ const RING_C = 2 * Math.PI * RING_R
 export function NutritionSummary({
   activeDay,
   dayMeals,
+  preferences,
   energyProfile,
   canShowTarget,
 }) {
   const [selectedNutrientId, setSelectedNutrientId] = useState('protein')
 
-  const totals = calculateDailyTotals(dayMeals)
+  const activeSlotIds = getActiveSlotIds(preferences)
+  const totals = calculateDailyTotals(dayMeals, { activeSlotIds })
   const shares = calculatePlannedMacroShares(totals)
   const targetKcal =
     canShowTarget && energyProfile ? energyProfile.goalTarget.midpoint : null

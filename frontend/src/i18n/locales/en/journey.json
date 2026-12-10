@@ -1,0 +1,73 @@
+{
+  "header": {
+    "eyebrow": "MY HEALTH JOURNEY · GLOBAL PROFILE",
+    "reset": "Reset Journey"
+  },
+  "steps": {
+    "aboutYou": "01 — About You",
+    "lifestyle": "02 — Your Lifestyle",
+    "goals": "03 — Your Goals",
+    "energy": "04 — Your Energy"
+  },
+  "aboutYou": {
+    "heading": "Let's start with you.",
+    "body": "Your health journey starts with understanding your body and global location.",
+    "nameLabel": "Name (optional)",
+    "namePlaceholder": "Enter your first name",
+    "ageLabel": "Age (years)",
+    "agePlaceholder": "e.g. 28",
+    "countryLabel": "Country (required)",
+    "countrySearchPlaceholder": "Search by country name...",
+    "regionLabel": "State / Region (optional)",
+    "regionPlaceholder": "e.g. Karnataka, California, Tokyo",
+    "formulaLabel": "Formula Reference",
+    "formulaNote": "These are statistical metabolic formula references, not statements about gender identity.",
+    "formulas": {
+      "female": "Female formula",
+      "male": "Male formula",
+      "average": "Average of both"
+    },
+    "heightLabel": "Height",
+    "weightLabel": "Weight",
+    "unitPreferenceLabel": "Preferred Units"
+  },
+  "lifestyle": {
+    "heading": "Tell us about your daily rhythm.",
+    "body": "Your activity level helps us estimate your daily energy requirements.",
+    "options": {
+      "sedentary": { "label": "Sedentary", "desc": "Little or no exercise." },
+      "light": { "label": "Lightly Active", "desc": "Light exercise 1–3 days per week." },
+      "moderate": { "label": "Moderately Active", "desc": "Moderate exercise 3–5 days per week." },
+      "very": { "label": "Very Active", "desc": "Hard exercise 6–7 days per week." },
+      "extra": { "label": "Extra Active", "desc": "Very intense physical activity or demanding work." }
+    }
+  },
+  "goals": {
+    "heading": "What would you like to achieve?",
+    "options": {
+      "lose": { "label": "Lose Weight", "desc": "Build healthier habits and work toward a sustainable weight goal." },
+      "maintain": { "label": "Maintain Weight", "desc": "Understand and maintain your estimated daily energy needs." },
+      "gain": { "label": "Gain Weight", "desc": "Support gradual weight gain and strength development." }
+    },
+    "underweightBlock": "Weight-loss targets are paused when BMI is below 18.5. Consider Maintain Weight or consult a qualified healthcare professional."
+  },
+  "energy": {
+    "heading": "Your personal energy blueprint.",
+    "bmrLabel": "Resting Energy (BMR)",
+    "tdeeLabel": "Estimated Maintenance (TDEE)",
+    "targetLabel": "Goal Daily Energy Target",
+    "macroTitle": "How your energy is distributed",
+    "protein": "Protein",
+    "carbs": "Carbohydrates",
+    "fat": "Fats",
+    "explainHeading": "Understand your calculations",
+    "restart": "Restart Journey",
+    "nextDiet": "Open Smart Diet Planner",
+    "nextFitness": "Open Exercise & Gym Trainer"
+  },
+  "safety": {
+    "under18Title": "Adult calculator guidance",
+    "under18Body": "This calculator is designed for adults aged 18 and above. Younger users should seek age-appropriate guidance from a qualified healthcare professional.",
+    "generalCaution": "Estimates do not replace personalized medical nutrition advice during pregnancy, breastfeeding, eating disorders, or medical conditions."
+  }
+}

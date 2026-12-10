@@ -107,7 +107,7 @@ export function Navbar() {
             to="/label-lens"
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${linkClass}`}
           >
-            <span>Label Lens</span>
+            <span>{t.nav.labelLens || 'Label Lens'}</span>
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-lime"
@@ -118,7 +118,7 @@ export function Navbar() {
             to="/body-signals"
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${linkClass}`}
           >
-            <span>Body Signals</span>
+            <span>{t.nav.bodySignals || 'Body Signals'}</span>
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-lime"
@@ -129,7 +129,7 @@ export function Navbar() {
             to="/information-centre"
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
           >
-            <span>Info Centre</span>
+            <span>{t.nav.infoCentre || 'Info Centre'}</span>
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-lime"
@@ -140,7 +140,18 @@ export function Navbar() {
             to="/diet-planner"
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
           >
-            <span>Diet Planner</span>
+            <span>{t.nav.dietPlanner || 'Diet Planner'}</span>
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-lime"
+            />
+          </Link>
+
+          <Link
+            to="/fitness"
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
+          >
+            <span>{t.nav.fitness || 'Fitness'}</span>
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-lime"

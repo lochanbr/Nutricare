@@ -1,0 +1,78 @@
+{
+  "hero": {
+    "eyebrow": "NUTRITION · FITNESS · PROGRESS",
+    "headlinePrefix": "Your health journey,",
+    "headlineMade": "made",
+    "headlineHighlight": "personal.",
+    "body": "Understand your nutrition, discover better food choices, build healthier routines and track your progress — all in one place.",
+    "goalPrompt": "Choose a focus for this session (not saved)",
+    "goals": {
+      "loseWeight": "Lose weight",
+      "gainWeight": "Gain weight",
+      "eatHealthier": "Eat healthier",
+      "buildStrength": "Build strength"
+    },
+    "primaryCta": "Start My Health Journey",
+    "secondaryCta": "Explore Features",
+    "trustLine": "No sign-up · Works on your phone · Six languages",
+    "plateAlt": "Overhead view of a wholesome homemade meal plate with dal, curd, sprouts, leafy greens, and whole-grain rotis",
+    "plateHint": "Tap a marker on the plate to inspect food notes"
+  },
+  "annotations": {
+    "protein": {
+      "label": "Protein source",
+      "item": "Yellow dal",
+      "note": "Plant-based protein & everyday amino acids from slow-simmered lentils."
+    },
+    "iron": {
+      "label": "Iron-rich foods",
+      "item": "Leafy greens",
+      "note": "Sautéed dark greens that naturally support iron & micronutrient intake."
+    },
+    "fibre": {
+      "label": "Fibre source",
+      "item": "Whole sprouts",
+      "note": "Sprouted legumes offering dietary fibre and steady satiety."
+    },
+    "explore": {
+      "label": "Explore nutrition",
+      "item": "Roti & curd",
+      "note": "Whole-grain flatbread paired with probiotic curd for balanced meals."
+    }
+  },
+  "tools": {
+    "heading": "NutriCare Ecosystem",
+    "subheading": "Interactive health, nutrition, and movement tools across four stages of care.",
+    "roadmapNote": "All NutriCare modules run locally with zero sign-up barriers.",
+    "groups": {
+      "understand": {
+        "title": "Understand",
+        "summary": "Decode your daily baseline and packaged food labels."
+      },
+      "improve": {
+        "title": "Improve",
+        "summary": "Plan nourishing meals adapted to your country and food culture."
+      },
+      "train": {
+        "title": "Train",
+        "summary": "Build sustainable strength and read recovery signals."
+      },
+      "track": {
+        "title": "Track",
+        "summary": "See steady patterns without obsessive numbers."
+      }
+    }
+  },
+  "handoff": {
+    "energyEyebrow": "DAILY BASELINE · ENERGY RING",
+    "energyTitle": "Let's understand your daily energy.",
+    "energyBody": "Share a few basic details to estimate how much energy your body needs throughout the day.",
+    "selectedFocusLabel": "Session focus selected:",
+    "noFocusLabel": "Select a goal chip above to carry your temporary focus here.",
+    "clearFocus": "Clear selection",
+    "journeyEyebrow": "FOUR-STAGE ARCHITECTURE",
+    "journeyTitle": "Built to understand, improve, train, and track.",
+    "journeyBody": "Each stage connects along the continuous green thread without sign-up walls or clutter.",
+    "phaseStatus": "Global Wellness Platform · Six languages supported"
+  }
+}

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { TOOLS_GROUPS } from '../../data/navigation'
 import { useHealthJourney } from '../../hooks/useHealthJourney'
@@ -7,6 +8,7 @@ import { ORGANIC_EASE } from '../animations/motionTokens'
 
 export function ToolsDropdown({ onClose }) {
   const { t } = useHealthJourney()
+  const { t: ti18n } = useTranslation(['home', 'common'])
   const prefersReduced = useReducedMotionPreference()
 
   return (
@@ -46,10 +48,10 @@ export function ToolsDropdown({ onClose }) {
               </span>
             </div>
             <h3 className="mt-1 font-display text-base font-medium text-forest-night">
-              {group.title}
+              {ti18n(`home:tools.groups.${group.id}.title`, { defaultValue: group.title })}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-forest-night/68">
-              {group.summary}
+              {ti18n(`home:tools.groups.${group.id}.summary`, { defaultValue: group.summary })}
             </p>
 
             <ul className="mt-3 space-y-2 border-t border-forest-night/8 pt-2.5">

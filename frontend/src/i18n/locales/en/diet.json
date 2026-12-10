@@ -1,0 +1,124 @@
+{
+  "eyebrow": "GLOBAL SMART DIET PLANNER · PERSONALIZED MEAL COMPANION",
+  "titlePrefix": "Eat better. Live better.",
+  "titleHighlight": "One plate at a time.",
+  "subtitle": "Discover meals that match your goals, your lifestyle, and the food culture you love.",
+  "profileSync": {
+    "syncedPrefix": "Synced from My Health Journey",
+    "defaultTitle": "Personal Global Profile",
+    "heading": "Your daily energy & regional context",
+    "bodyMetrics": "Body Metrics",
+    "activityGoal": "Activity & Goal",
+    "maintenance": "Maintenance (TDEE)",
+    "goalTarget": "Goal Target Range"
+  },
+  "prefs": {
+    "eyebrow": "Tailor Your Plate · Global Preferences",
+    "heading": "Dietary, Cultural & Lifestyle Preferences",
+    "resetPlanner": "Reset Planner",
+    "dietLabel": "Dietary Preference",
+    "diets": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "pescatarian": "Pescatarian",
+      "eggetarian": "Eggetarian",
+      "non_vegetarian": "Non-vegetarian",
+      "other": "Other"
+    },
+    "allergiesLabel": "Food Allergies & Excluded Ingredients",
+    "intolerancesLabel": "Food Intolerances",
+    "customAllergiesLabel": "Additional allergies or avoided ingredients",
+    "allergyNotice": "Declared allergies and intolerances strictly exclude matching recipes. Always double-check packaged labels and kitchen cross-contact before eating.",
+    "cuisineLabel": "Cuisine Preference",
+    "cuisines": {
+      "local": "Local cuisine",
+      "international": "International cuisine",
+      "mediterranean": "Mediterranean",
+      "asian": "Asian",
+      "european": "European",
+      "american": "American",
+      "middle_eastern": "Middle Eastern",
+      "african": "African",
+      "latin_american": "Latin American",
+      "custom": "Custom selection"
+    },
+    "religiousLabel": "Religious / Personal Filter (Optional)",
+    "budgetLabel": "Budget Tier",
+    "cookTimeLabel": "Available Cooking Time",
+    "mealsPerDayLabel": "Meals Per Day",
+    "lifestyleLabel": "Daily Rhythm"
+  },
+  "dailyPlate": {
+    "eyebrow": "My Daily Plate",
+    "completedSuffix": "completed",
+    "heading": "Today's plate, planned for you.",
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Afternoon/Evening Snacks",
+      "dinner": "Dinner"
+    },
+    "totalKcal": "Total kcal",
+    "estKcal": "Est. kcal",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "fibre": "Fibre",
+    "progressLabel": "Progress toward estimated goal"
+  },
+  "mealActions": {
+    "viewRecipe": "View Recipe",
+    "replaceMeal": "Replace Meal",
+    "addToGrocery": "Add to Grocery List",
+    "inGroceryList": "In Grocery List",
+    "markCompleted": "Mark as Completed",
+    "completed": "Completed ✓"
+  },
+  "weekly": {
+    "eyebrow": "7-Day Weekly Meal Planner",
+    "heading": "Your Monday to Sunday rhythm.",
+    "regenerate": "Regenerate",
+    "overview": "Weekly Overview",
+    "manage": "Manage →",
+    "copy": "Copy",
+    "replace": "Replace",
+    "recipe": "Recipe"
+  },
+  "budget": {
+    "eyebrow": "Global Budget Mode",
+    "heading": "Eat well within your local food budget.",
+    "low": "Low budget",
+    "moderate": "Moderate budget",
+    "flexible": "Flexible budget",
+    "manualTitle": "Manual Price Adjustment",
+    "clearPrices": "Clear Prices"
+  },
+  "cuisineExplorer": {
+    "eyebrow": "Global Cuisine Engine",
+    "heading": "Explore food cultures around the world.",
+    "useInPlan": "Apply Cuisine to Plan"
+  },
+  "grocery": {
+    "eyebrow": "Weekly Grocery Basket",
+    "heading": "Your weekly grocery basket.",
+    "resetChecklist": "Reset Checklist",
+    "uniqueSuffix": "unique ingredients",
+    "purchasedSuffix": "marked purchased",
+    "addPlaceholder": "Add custom item (e.g. Fresh basil, Oats)"
+  },
+  "groceryCategories": {
+    "vegetables": "Vegetables",
+    "fruits": "Fruits",
+    "grains": "Grains",
+    "proteinSources": "Protein Sources",
+    "dairyAndAlternatives": "Dairy and Alternatives",
+    "herbsAndSpices": "Herbs and Spices",
+    "otherIngredients": "Other Ingredients"
+  },
+  "recipe": {
+    "ingredients": "Ingredients",
+    "steps": "Preparation Steps",
+    "serving": "Serving",
+    "source": "Source classification"
+  }
+}

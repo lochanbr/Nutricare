@@ -1,21 +1,23 @@
 import { ArrowDownRight, BookOpen, Search, Sparkles, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { DAILY_HEALTH_INSIGHTS } from '../../data/infoCentreData'
 import { scrollToSection } from '../../utils/scrollToSection'
-
-const FEATURED_TOPICS = [
-  { label: 'Nutrition & Diet', target: 'knowledge-library', category: 'Nutrition and Diet' },
-  { label: 'Myth vs Fact', target: 'myth-vs-fact' },
-  { label: 'Daily Habits', target: 'habits-comparison' },
-  { label: 'Know Your Nutrients', target: 'know-your-nutrients' },
-  { label: 'Common Conditions', target: 'common-conditions' },
-]
 
 export function InfoCentreHero({
   searchQuery,
   onSearchChange,
   onSelectCategory,
 }) {
+  const { t } = useTranslation(['health', 'common'])
   const featuredInsight = DAILY_HEALTH_INSIGHTS[0]
+
+  const FEATURED_TOPICS = [
+    { label: t('health:infoCentre.categories.nutrition'), target: 'knowledge-library', category: 'Nutrition and Diet' },
+    { label: t('health:infoCentre.mythVsFact'), target: 'myth-vs-fact' },
+    { label: t('health:infoCentre.goodVsBad'), target: 'habits-comparison' },
+    { label: t('health:infoCentre.knowNutrients'), target: 'know-your-nutrients' },
+    { label: t('health:infoCentre.commonConditions'), target: 'common-conditions' },
+  ]
 
   const handleSearchSubmit = (e) => {
     e.preventDefault()
@@ -30,23 +32,20 @@ export function InfoCentreHero({
           <div className="lg:col-span-7 space-y-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-lime">
-                INFORMATION CENTRE · HEALTH KNOWLEDGE LIBRARY
+                {t('health:infoCentre.eyebrow')}
               </p>
               <h1 className="mt-3 font-display text-[2.4rem] leading-[1.07] font-semibold tracking-[-0.025em] text-clinical-white sm:text-[3.25rem] lg:text-[3.65rem]">
-                Small discoveries.{' '}
-                <span className="italic font-medium text-lime">
-                  Healthier decisions.
-                </span>
+                {t('health:infoCentre.title')}
               </h1>
               <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-clinical-white/78 sm:text-lg">
-                Explore the science behind everyday health. Learn about nutrition, movement, sleep and the habits that shape your wellbeing.
+                {t('health:infoCentre.subtitle')}
               </p>
             </div>
 
             {/* Prominent Search Bar */}
             <form onSubmit={handleSearchSubmit} className="relative max-w-xl">
               <label htmlFor="ic-hero-search" className="sr-only">
-                Search health articles and topics
+                {t('health:infoCentre.searchPlaceholder')}
               </label>
               <Search
                 aria-hidden="true"
@@ -57,7 +56,7 @@ export function InfoCentreHero({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search articles, e.g. iron, sleep, hydration, diabetes..."
+                placeholder={t('health:infoCentre.searchPlaceholder')}
                 className="nc-focus-ring-dark min-h-[54px] w-full rounded-full border border-clinical-white/18 bg-dark-surface/90 pl-12 pr-28 text-sm text-clinical-white placeholder:text-clinical-white/42 focus:border-lime/75"
               />
               {searchQuery && (

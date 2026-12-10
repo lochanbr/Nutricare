@@ -101,3 +101,36 @@ export function flOzToMl(flOz) {
   if (!Number.isFinite(numericOz)) return NaN
   return numericOz * ML_PER_FL_OZ
 }
+
+const GRAMS_PER_OZ = 28.349523125
+
+/**
+ * Converts grams to ounces.
+ */
+export function gramsToOz(grams) {
+  const numericG = Number(grams)
+  if (!Number.isFinite(numericG)) return NaN
+  return numericG / GRAMS_PER_OZ
+}
+
+/**
+ * Formats recipe or grocery quantities in Metric (g / ml) or Imperial (oz / fl oz).
+ * Count-based units (pc, pcs, slice, slices) stay unchanged across systems.
+ */
+export function formatRecipeMeasurement(quantity, unit, unitSystem = 'metric') {
+  const num = Number(quantity)
+  const cleanUnit = String(unit || '').trim().toLowerCase()
+  if (!Number.isFinite(num)) {
+    return { quantity: 0, unit: unit || '' }
+  }
+  if (unitSystem !== 'imperial') {
+    return { quantity: Math.round(num * 10) / 10, unit: unit || '' }
+  }
+  if (cleanUnit === 'g') {
+    return { quantity: Math.round(gramsToOz(num) * 10) / 10, unit: 'oz' }
+  }
+  if (cleanUnit === 'ml') {
+    return { quantity: Math.round(mlToFlOz(num) * 10) / 10, unit: 'fl oz' }
+  }
+  return { quantity: Math.round(num * 10) / 10, unit: unit || '' }
+}

@@ -1,11 +1,13 @@
+import { useTranslation } from 'react-i18next'
 import { EnergyRingVisualization } from '../../sections/EnergyRing/EnergyRingVisualization'
 import { EnergySafetyNotice } from '../../sections/EnergyRing/EnergySafetyNotice'
 import { FormulaExplanation } from '../../sections/EnergyRing/FormulaExplanation'
 import { MacroPlate } from '../../sections/EnergyRing/MacroPlate'
+import { formatHealthNumber } from '../../i18n/localeFormatting'
 
-function formatKcal(value) {
+function formatKcal(value, lang) {
   if (!Number.isFinite(value)) return '—'
-  return value.toLocaleString('en-US')
+  return formatHealthNumber(value, { lang, maximumFractionDigits: 0 })
 }
 
 export function EnergyResultsStep({
@@ -16,17 +18,19 @@ export function EnergyResultsStep({
   onToggleRemember,
   onSelectMaintain,
 }) {
+  const { t, i18n } = useTranslation(['journey', 'common'])
+  const lang = i18n.language || 'en'
   return (
     <div className="space-y-8">
       <div>
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-lime">
-          Step 04 · Your Energy
+          {t('journey:steps.energy')}
         </p>
         <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-clinical-white sm:text-4xl">
-          Your personal energy blueprint.
+          {t('journey:energy.heading')}
         </h1>
         <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-clinical-white/75">
-          Here is your estimated daily energy balance based on the Mifflin-St Jeor resting equation, your daily rhythm, and your selected goal.
+          {t('journey:safety.generalCaution')}
         </p>
       </div>
 
@@ -46,10 +50,10 @@ export function EnergyResultsStep({
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-clinical-white/12 bg-dark-surface/70 p-4">
                 <span className="block font-mono text-[11px] uppercase tracking-wider text-clinical-white/60">
-                  Resting Energy (BMR)
+                  {t('journey:energy.bmrLabel')}
                 </span>
                 <span className="mt-1 block font-display text-xl font-medium text-[#79D2A0]">
-                  {formatKcal(profile.bmr)} kcal
+                  {formatKcal(profile.bmr, lang)} {t('common:units.kcal')}
                 </span>
                 <span className="mt-1 block text-xs text-clinical-white/55">
                   Inner ring · At rest
@@ -58,10 +62,10 @@ export function EnergyResultsStep({
 
               <div className="rounded-2xl border border-clinical-white/12 bg-dark-surface/70 p-4">
                 <span className="block font-mono text-[11px] uppercase tracking-wider text-clinical-white/60">
-                  Daily Burn (TDEE)
+                  {t('journey:energy.tdeeLabel')}
                 </span>
                 <span className="mt-1 block font-display text-xl font-medium text-clinical-white">
-                  {formatKcal(profile.tdee)} kcal
+                  {formatKcal(profile.tdee, lang)} {t('common:units.kcal')}
                 </span>
                 <span className="mt-1 block text-xs text-clinical-white/55">
                   Outer ring · ×{profile.multiplier}
@@ -70,11 +74,11 @@ export function EnergyResultsStep({
 
               <div className="rounded-2xl border border-clinical-white/12 bg-dark-surface/70 p-4">
                 <span className="block font-mono text-[11px] uppercase tracking-wider text-clinical-white/60">
-                  Maintenance Range
+                  {t('journey:energy.tdeeLabel')} Range
                 </span>
                 <span className="mt-1 block font-mono text-sm font-medium text-clinical-white">
-                  {formatKcal(profile.maintenanceRange.min)}–
-                  {formatKcal(profile.maintenanceRange.max)} kcal
+                  {formatKcal(profile.maintenanceRange.min, lang)}–
+                  {formatKcal(profile.maintenanceRange.max, lang)} {t('common:units.kcal')}
                 </span>
                 <span className="mt-1 block text-xs text-clinical-white/55">
                   Steady baseline
@@ -83,11 +87,11 @@ export function EnergyResultsStep({
 
               <div className="rounded-2xl border border-lime/35 bg-leaf/25 p-4">
                 <span className="block font-mono text-[11px] uppercase tracking-wider text-lime">
-                  Goal Estimate
+                  {t('journey:energy.targetLabel')}
                 </span>
                 <span className="mt-1 block font-mono text-sm font-medium text-lime">
-                  {formatKcal(profile.goalTarget.min)}–
-                  {formatKcal(profile.goalTarget.max)} kcal
+                  {formatKcal(profile.goalTarget.min, lang)}–
+                  {formatKcal(profile.goalTarget.max, lang)} {t('common:units.kcal')}
                 </span>
                 <span className="mt-1 block text-xs text-clinical-white/75">
                   Conservative daily range

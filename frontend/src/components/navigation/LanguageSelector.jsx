@@ -1,18 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, ChevronDown, Globe } from 'lucide-react'
-import { LANGUAGES } from '../../data/translations'
+import { useTranslation } from 'react-i18next'
+import { SUPPORTED_LANGUAGES } from '../../i18n'
 import { useHealthJourney } from '../../hooks/useHealthJourney'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 
 export function LanguageSelector({ darkSurface = false }) {
-  const { language, setLanguage, t } = useHealthJourney()
+  const { language, setLanguage } = useHealthJourney()
+  const { t } = useTranslation('common')
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
   const prefersReduced = useReducedMotionPreference()
 
-  const activeLang = LANGUAGES.find((item) => item.code === language) || LANGUAGES[0]
+  const activeLang =
+    SUPPORTED_LANGUAGES.find((item) => item.code === language) ||
+    SUPPORTED_LANGUAGES[0]
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -37,7 +41,7 @@ export function LanguageSelector({ darkSurface = false }) {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={t.nav.languageLabel}
+        aria-label={`${t('nav.languageLabel')}: ${activeLang.nativeLabel}`}
         onClick={() => setOpen((prev) => !prev)}
         className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium transition-colors duration-200 cursor-pointer ${
           darkSurface
@@ -57,14 +61,14 @@ export function LanguageSelector({ darkSurface = false }) {
         {open && (
           <motion.ul
             role="listbox"
-            aria-label={t.nav.languageLabel}
+            aria-label={t('nav.languageLabel')}
             initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.18, ease: ORGANIC_EASE }}
-            className="absolute right-0 mt-2 w-48 origin-top-right rounded-2xl border border-forest-night/14 bg-clinical-white p-1.5 text-forest-night shadow-sm z-50"
+            className="absolute right-0 mt-2 w-52 origin-top-right rounded-2xl border border-forest-night/14 bg-clinical-white p-1.5 text-forest-night shadow-sm z-50"
           >
-            {LANGUAGES.map((item) => {
+            {SUPPORTED_LANGUAGES.map((item) => {
               const isSelected = item.code === language
               return (
                 <li key={item.code}>
@@ -83,7 +87,7 @@ export function LanguageSelector({ darkSurface = false }) {
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] uppercase text-forest-night/55 w-5">
+                      <span className="font-mono text-[11px] uppercase text-forest-night/55 w-6">
                         {item.shortCode}
                       </span>
                       <span>{item.nativeLabel}</span>

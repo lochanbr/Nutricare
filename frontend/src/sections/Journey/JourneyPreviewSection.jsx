@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { TOOLS_GROUPS } from '../../data/navigation'
 import { useHealthJourney } from '../../hooks/useHealthJourney'
 import { FadeUp } from '../../components/animations/MotionPrimitives'
@@ -6,6 +7,7 @@ import { Logo } from '../../components/common/Logo'
 
 export function JourneyPreviewSection() {
   const { t } = useHealthJourney()
+  const { t: ti18n } = useTranslation(['home', 'common'])
 
   return (
     <section
@@ -47,10 +49,10 @@ export function JourneyPreviewSection() {
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-xl font-medium text-forest-night">
-                    {stage.title}
+                    {ti18n(`home:tools.groups.${stage.id}.title`, { defaultValue: stage.title })}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-forest-night/74">
-                    {stage.summary}
+                    {ti18n(`home:tools.groups.${stage.id}.summary`, { defaultValue: stage.summary })}
                   </p>
                 </div>
 

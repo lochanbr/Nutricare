@@ -25,9 +25,9 @@
   --nc-border-strong: rgba(31, 92, 63, 0.28);
 
   /* Typography */
-  --nc-font-display: 'Fraunces', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Bengali', Georgia, serif;
-  --nc-font-body: 'Manrope', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
-  --nc-font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --nc-font-display: 'Fraunces', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', Georgia, serif;
+  --nc-font-body: 'Manrope', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+  --nc-font-mono: 'DM Mono', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii & Motion */
   --nc-radius-sm: 0.625rem;

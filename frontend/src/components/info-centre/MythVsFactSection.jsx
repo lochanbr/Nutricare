@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { MYTH_VS_FACT_ITEMS } from '../../data/infoCentreData'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 
 export function MythVsFactSection() {
+  const { t } = useTranslation(['health', 'common'])
   const prefersReduced = useReducedMotionPreference()
   const [activeIndex, setActiveIndex] = useState(0)
   const [guesses, setGuesses] = useState({})
@@ -29,13 +31,13 @@ export function MythVsFactSection() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-lime">
-              Interactive Check · Myth vs Fact
+              {t('health:infoCentre.mythVsFact')}
             </p>
             <h2
               id="ic-myth-heading"
               className="mt-2 font-display text-3xl font-medium tracking-tight text-clinical-white sm:text-4xl"
             >
-              Test common everyday health beliefs.
+              {t('health:infoCentre.mythVsFact')}
             </h2>
           </div>
 
@@ -45,7 +47,7 @@ export function MythVsFactSection() {
             className="nc-focus-ring-dark inline-flex w-fit min-h-[40px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface px-3.5 py-1.5 font-mono text-xs text-clinical-white/80 hover:border-lime/55 hover:text-lime cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span>Reset Answers</span>
+            <span>{t('common:actions.reset')}</span>
           </button>
         </div>
 

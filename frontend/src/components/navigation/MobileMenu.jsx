@@ -38,9 +38,9 @@ export function MobileMenu({ isOpen, onClose }) {
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
               >
-                <span>Label Lens</span>
+                <span>{t.nav.labelLens || 'Label Lens'}</span>
                 <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  Live
+                  {t.nav.liveBadge || 'Live'}
                 </span>
               </Link>
 
@@ -49,9 +49,9 @@ export function MobileMenu({ isOpen, onClose }) {
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
               >
-                <span>Body Signals</span>
+                <span>{t.nav.bodySignals || 'Body Signals'}</span>
                 <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  Live
+                  {t.nav.liveBadge || 'Live'}
                 </span>
               </Link>
 
@@ -60,9 +60,9 @@ export function MobileMenu({ isOpen, onClose }) {
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
               >
-                <span>Info Centre</span>
+                <span>{t.nav.infoCentre || 'Info Centre'}</span>
                 <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  Live
+                  {t.nav.liveBadge || 'Live'}
                 </span>
               </Link>
 
@@ -71,9 +71,20 @@ export function MobileMenu({ isOpen, onClose }) {
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
               >
-                <span>Diet Planner</span>
+                <span>{t.nav.dietPlanner || 'Diet Planner'}</span>
                 <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  Live
+                  {t.nav.liveBadge || 'Live'}
+                </span>
+              </Link>
+
+              <Link
+                to="/fitness"
+                onClick={onClose}
+                className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
+              >
+                <span>{t.nav.fitness || 'Fitness & Gym Trainer'}</span>
+                <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
+                  {t.nav.liveBadge || 'Live'}
                 </span>
               </Link>
 

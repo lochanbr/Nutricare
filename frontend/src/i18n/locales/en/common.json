@@ -1,0 +1,78 @@
+{
+  "brand": "NutriCare",
+  "nav": {
+    "tools": "Tools",
+    "learn": "Learn",
+    "yourSpace": "Your Space",
+    "startJourney": "Start My Health Journey",
+    "backToHome": "Back to Home",
+    "home": "Home",
+    "languageLabel": "Select language",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "labelLens": "Label Lens",
+    "bodySignals": "Body Signals",
+    "infoCentre": "Info Centre",
+    "dietPlanner": "Diet Planner",
+    "fitness": "Fitness & Gym Trainer",
+    "journey": "My Health Journey",
+    "noSignup": "No sign-up",
+    "liveBadge": "Live",
+    "upcomingBadge": "Upcoming"
+  },
+  "actions": {
+    "back": "Back",
+    "continue": "Continue",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "reset": "Reset",
+    "clear": "Clear",
+    "search": "Search",
+    "apply": "Apply",
+    "add": "Add",
+    "remove": "Remove",
+    "skip": "Skip",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "doneEditing": "Done Editing",
+    "editProfile": "Edit Profile"
+  },
+  "units": {
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "cm": "cm",
+    "kg": "kg",
+    "lbs": "lbs",
+    "oz": "oz",
+    "flOz": "fl oz",
+    "ml": "ml",
+    "g": "g",
+    "kcal": "kcal",
+    "min": "min",
+    "yrs": "yrs",
+    "perDay": "/ day"
+  },
+  "days": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "privacy": {
+    "rememberOnDevice": "Remember my global profile & preferences on this device",
+    "optInSaved": "Opt-in saved locally",
+    "sessionOnly": "Session only",
+    "englishContentBadge": "Reference details in English",
+    "englishNotice": "Educational reference datasets (long-form recipes, detailed clinical articles, and exercise breakdowns) remain in English while interface labels, categories, and guidance translate automatically."
+  },
+  "states": {
+    "loading": "Loading...",
+    "noResults": "No matching items found. Try adjusting or clearing your filters."
+  }
+}

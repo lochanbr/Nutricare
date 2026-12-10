@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Activity, ArrowLeft, Compass, Menu, ScanSearch, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { EnglishFallbackNotice } from '../components/common/EnglishFallbackNotice'
 import { GlobalContextStrip } from '../components/common/GlobalContextStrip'
 import { Logo } from '../components/common/Logo'
 import { ArticleDetailModal } from '../components/info-centre/ArticleDetailModal'
@@ -15,6 +17,7 @@ import { LanguageSelector } from '../components/navigation/LanguageSelector'
 import { useGlobalUser } from '../hooks/useGlobalUser'
 
 export function InformationCentrePage() {
+  const { t } = useTranslation('common')
   const { countryContext } = useGlobalUser()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -44,8 +47,8 @@ export function InformationCentrePage() {
               className="nc-focus-ring-dark inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/14 bg-dark-surface/75 px-3 py-2 text-xs font-medium text-clinical-white/85 hover:border-lime/50 hover:text-lime transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Back to Home</span>
-              <span className="sm:hidden">Home</span>
+              <span className="hidden sm:inline">{t('nav.backToHome')}</span>
+              <span className="sm:hidden">{t('nav.home')}</span>
             </Link>
           </div>
 
@@ -57,7 +60,7 @@ export function InformationCentrePage() {
               className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3.5 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
             >
               <Activity className="h-3.5 w-3.5" />
-              <span>Body Signals</span>
+              <span>{t('nav.bodySignals')}</span>
             </Link>
 
             <Link
@@ -65,7 +68,7 @@ export function InformationCentrePage() {
               className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3.5 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
             >
               <ScanSearch className="h-3.5 w-3.5" />
-              <span>Label Lens</span>
+              <span>{t('nav.labelLens')}</span>
             </Link>
 
             <Link
@@ -73,7 +76,7 @@ export function InformationCentrePage() {
               className="nc-focus-ring-dark hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lime px-4 py-2 text-xs font-semibold text-forest-night hover:bg-clinical-white transition-colors"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>My Health Journey</span>
+              <span>{t('nav.journey')}</span>
             </Link>
 
             <button
@@ -130,6 +133,9 @@ export function InformationCentrePage() {
               : 'Global Health Library · Evidence-based educational resources'
           }
         />
+        <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+          <EnglishFallbackNotice darkSurface />
+        </div>
         <InfoCentreHero
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}

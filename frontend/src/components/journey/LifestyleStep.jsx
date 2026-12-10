@@ -1,9 +1,18 @@
 import { motion } from 'framer-motion'
 import { Armchair, Bike, Check, Flame, Footprints, Zap } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { ACTIVITY_LEVEL_OPTIONS } from '../../data/energyCalculatorData'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { calculateBmr, calculateTdee, roundCalories } from '../../utils/calorieCalculations'
 import { ORGANIC_EASE } from '../animations/motionTokens'
+
+const ACTIVITY_I18N_KEY = {
+  sedentary: 'sedentary',
+  lightly_active: 'light',
+  moderately_active: 'moderate',
+  very_active: 'very',
+  extra_active: 'extra',
+}
 
 const ACTIVITY_ICONS = {
   sedentary: Armchair,
@@ -14,6 +23,7 @@ const ACTIVITY_ICONS = {
 }
 
 export function LifestyleStep({ value, onChange, normalized, formulaRef }) {
+  const { t } = useTranslation('journey')
   const prefersReduced = useReducedMotionPreference()
 
   const activeOption =
@@ -37,13 +47,13 @@ export function LifestyleStep({ value, onChange, normalized, formulaRef }) {
       <div className="lg:col-span-7 space-y-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-lime">
-            Step 02 · Your Lifestyle
+            {t('steps.lifestyle')}
           </p>
           <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-clinical-white sm:text-4xl">
-            Tell us about your daily rhythm.
+            {t('lifestyle.heading')}
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-clinical-white/75">
-            Your activity level helps us estimate your daily energy requirements.
+            {t('lifestyle.body')}
           </p>
         </div>
 
@@ -85,7 +95,7 @@ export function LifestyleStep({ value, onChange, normalized, formulaRef }) {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-semibold">
-                        {option.label}
+                        {t(`lifestyle.options.${ACTIVITY_I18N_KEY[option.id] || 'moderate'}.label`, { defaultValue: option.label })}
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 font-mono text-[11px] ${
