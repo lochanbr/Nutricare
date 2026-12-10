@@ -1,0 +1,38 @@
+/* NutriCare Hybrid Experience Design Tokens */
+
+:root {
+  /* Palette */
+  --nc-paper: #F7F2E8;
+  --nc-sage-mist: #E4EBDC;
+  --nc-clinical-white: #FBFDFB;
+  --nc-mint: #E6F4EC;
+  --nc-leaf: #1F5C3F;
+  --nc-forest-night: #0D2218;
+  --nc-night: #0A0F0C;
+  --nc-dark-surface: #121A15;
+  --nc-lime: #B7F34A;
+  --nc-turmeric: #E9A93B;
+  --nc-chilli: #D65A3A;
+
+  /* Semantic surfaces & inks */
+  --nc-bg-primary: var(--nc-paper);
+  --nc-bg-secondary: var(--nc-sage-mist);
+  --nc-bg-elevated: var(--nc-clinical-white);
+  --nc-ink-primary: var(--nc-forest-night);
+  --nc-ink-secondary: rgba(13, 34, 24, 0.76);
+  --nc-ink-muted: rgba(13, 34, 24, 0.58);
+  --nc-border-subtle: rgba(13, 34, 24, 0.12);
+  --nc-border-strong: rgba(31, 92, 63, 0.28);
+
+  /* Typography */
+  --nc-font-display: 'Fraunces', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Bengali', Georgia, serif;
+  --nc-font-body: 'Manrope', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  --nc-font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Motion */
+  --nc-radius-sm: 0.625rem;
+  --nc-radius-md: 1rem;
+  --nc-radius-lg: 1.5rem;
+  --nc-radius-pill: 9999px;
+  --nc-ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}

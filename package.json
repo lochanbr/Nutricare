@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "axios": "^1.22.0",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-paper: #F7F2E8;
+  --color-sage-mist: #E4EBDC;
+  --color-clinical-white: #FBFDFB;
+  --color-mint: #E6F4EC;
+  --color-leaf: #1F5C3F;
+  --color-forest-night: #0D2218;
+  --color-night: #0A0F0C;
+  --color-dark-surface: #121A15;
+  --color-lime: #B7F34A;
+  --color-turmeric: #E9A93B;
+  --color-chilli: #D65A3A;
+
+  --font-display: var(--nc-font-display);
+  --font-sans: var(--nc-font-body);
+  --font-mono: var(--nc-font-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--nc-paper);
+    color: var(--nc-forest-night);
+    font-family: var(--nc-font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--nc-paper);
+    color: var(--nc-forest-night);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--nc-font-display);
+    color: inherit;
+  }
+
+  ::selection {
+    background-color: rgba(183, 243, 74, 0.45);
+    color: var(--nc-forest-night);
+  }
+}
+
+/* Accessible focus ring across light and dark surfaces */
+.nc-focus-ring:focus-visible {
+  outline: 2px solid var(--nc-leaf);
+  outline-offset: 3px;
+}
+
+.nc-focus-ring-dark:focus-visible {
+  outline: 2px solid var(--nc-lime);
+  outline-offset: 3px;
+}
+
+/* Subtle paper grain texture without visual clutter */
+.nc-paper-surface {
+  background-color: var(--nc-paper);
+  background-image:
+    radial-gradient(at 15% 15%, rgba(228, 235, 220, 0.55) 0px, transparent 50%),
+    radial-gradient(at 88% 82%, rgba(230, 244, 236, 0.45) 0px, transparent 48%);
+}
