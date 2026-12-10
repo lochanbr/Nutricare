@@ -20,13 +20,8 @@ export function HeroSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Right on desktop, first on mobile: The Annotated Plate */}
-          <div className="order-1 lg:order-2 lg:col-span-6">
-            <AnnotatedPlate />
-          </div>
-
-          {/* Left on desktop, second on mobile: Editorial Headline & Actions */}
-          <div className="order-2 lg:order-1 lg:col-span-6">
+          {/* Left on desktop, first on mobile: Editorial Headline & Actions */}
+          <div className="order-1 lg:col-span-6">
             <FadeUp delay={0.02} y={8}>
               <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-leaf">
                 {t.hero.eyebrow}
@@ -103,6 +98,11 @@ export function HeroSection() {
                 {t.hero.trustLine}
               </p>
             </FadeUp>
+          </div>
+
+          {/* Right on desktop, second on mobile: The Annotated Plate */}
+          <div className="order-2 lg:col-span-6">
+            <AnnotatedPlate />
           </div>
         </div>
       </div>

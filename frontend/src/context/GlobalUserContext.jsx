@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { getCountryByCode } from '../data/countriesData'
 import { DEFAULT_DIET_PREFERENCES } from '../data/mealIngredients'
+import { getLocalDateKey } from '../utils/dashboardAnalytics'
+import { upsertUsdaFoodLogEntries } from '../utils/usdaDietIntegration'
 import { computeEnergyProfile } from '../utils/calorieCalculations'
 import { getCurrencySymbol } from '../utils/globalFormatting'
 import { validateEnergyInputs } from '../utils/healthValidation'
@@ -360,6 +362,25 @@ export function GlobalUserProvider({ children }) {
     }))
   }, [])
 
+  const addUsdaFoodLogEntry = useCallback((food, scaledResult, options = {}) => {
+    if (!food || !scaledResult) return null
+    const dateKey = options.dateKey || getLocalDateKey(new Date())
+    const slotId = options.slotId || 'usda_food'
+    let savedEntry = null
+    setDashboardTracking((prev) => {
+      const result = upsertUsdaFoodLogEntries(prev.mealEntries, food, scaledResult, {
+        dateKey,
+        slotId,
+      })
+      savedEntry = result.entry
+      return {
+        ...prev,
+        mealEntries: result.entries,
+      }
+    })
+    return savedEntry
+  }, [])
+
   const removeMealLogEntry = useCallback((id) => {
     setDashboardTracking((prev) => ({
       ...prev,
@@ -592,6 +613,7 @@ export function GlobalUserProvider({ children }) {
       dashboardTracking,
       toggleCompletedMealLog,
       addMealLogEntry,
+      addUsdaFoodLogEntry,
       removeMealLogEntry,
       setWaterGoalMl,
       addWaterEntry,
@@ -623,6 +645,7 @@ export function GlobalUserProvider({ children }) {
       dashboardTracking,
       toggleCompletedMealLog,
       addMealLogEntry,
+      addUsdaFoodLogEntry,
       removeMealLogEntry,
       setWaterGoalMl,
       addWaterEntry,

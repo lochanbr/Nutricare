@@ -3,7 +3,7 @@ export const TOOLS_GROUPS = [
     id: 'understand',
     stage: '01',
     title: 'Understand',
-    summary: 'Decode your daily baseline and packaged food labels.',
+    summary: 'Decode your daily calorie, macro, and metabolism baseline.',
     items: [
       {
         id: 'energy-ring',
@@ -11,13 +11,6 @@ export const TOOLS_GROUPS = [
         description: 'Personal calorie & rhythm calibration',
         status: 'Live',
         route: '/journey',
-      },
-      {
-        id: 'label-lens',
-        name: 'Label Lens',
-        description: 'Clear ingredient & nutrition label reading',
-        status: 'Live',
-        route: '/label-lens',
       },
     ],
   },

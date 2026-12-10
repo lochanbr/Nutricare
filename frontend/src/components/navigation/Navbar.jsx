@@ -63,29 +63,29 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:gap-3 lg:px-8"
       >
         {/* Left: Brand logo */}
         <Link
           to="/"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className={`inline-flex min-h-[44px] items-center rounded-full px-1 ${
+          className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-1 ${
             isOverDarkSurface ? 'nc-focus-ring-dark' : 'nc-focus-ring'
           }`}
         >
           <Logo darkSurface={isOverDarkSurface} />
         </Link>
 
-        {/* Centre: Desktop navigation */}
+        {/* Centre: Clean single-row desktop navigation */}
         <div
           ref={toolsRef}
-          className="relative hidden lg:flex items-center gap-2"
+          className="relative hidden lg:flex items-center gap-0.5 xl:gap-2"
         >
           <button
             type="button"
             aria-expanded={toolsOpen}
             onClick={() => setToolsOpen((prev) => !prev)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
           >
             <span>{t.nav.tools}</span>
             <ChevronDown
@@ -95,58 +95,9 @@ export function Navbar() {
             />
           </button>
 
-          <button
-            type="button"
-            onClick={() => navigate('/information-centre')}
-            className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
-          >
-            {t.nav.learn}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('/dashboard')}
-            className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
-          >
-            {t.nav.yourSpace}
-          </button>
-
-          <Link
-            to="/label-lens"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${linkClass}`}
-          >
-            <span>{t.nav.labelLens || 'Label Lens'}</span>
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-lime"
-            />
-          </Link>
-
-          <Link
-            to="/body-signals"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${linkClass}`}
-          >
-            <span>{t.nav.bodySignals || 'Body Signals'}</span>
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-lime"
-            />
-          </Link>
-
-          <Link
-            to="/information-centre"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
-          >
-            <span>{t.nav.infoCentre || 'Info Centre'}</span>
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-lime"
-            />
-          </Link>
-
           <Link
             to="/diet-planner"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors ${linkClass}`}
           >
             <span>{t.nav.dietPlanner || 'Diet Planner'}</span>
             <span
@@ -157,9 +108,9 @@ export function Navbar() {
 
           <Link
             to="/fitness"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors ${linkClass}`}
           >
-            <span>{t.nav.fitness || 'Fitness'}</span>
+            <span>{t.nav.fitnessShort || 'Fitness'}</span>
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-lime"
@@ -167,28 +118,45 @@ export function Navbar() {
           </Link>
 
           <Link
-            to="/dashboard"
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${linkClass}`}
+            to="/body-signals"
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors ${linkClass}`}
           >
-            <span>{t.nav.dashboard || 'Progress Dashboard'}</span>
+            <span>{t.nav.bodySignals || 'Body Signals'}</span>
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-lime"
             />
           </Link>
 
+          <button
+            type="button"
+            onClick={() => navigate('/information-centre')}
+            className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
+          >
+            {t.nav.learn}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard')}
+            className={`inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
+          >
+            {t.nav.yourSpace}
+          </button>
+
           <AnimatePresence>
             {toolsOpen && <ToolsDropdown onClose={() => setToolsOpen(false)} />}
           </AnimatePresence>
         </div>
 
-        {/* Right: Language selector (desktop & mobile) + Primary CTA (tablet/desktop) + Mobile toggle */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Right: Language selector + Primary CTA + Mobile toggle */}
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSelector darkSurface={isOverDarkSurface} />
 
           <div className="hidden md:block">
             <Button
               size="sm"
+              className="lg:px-3.5 lg:text-xs xl:px-4 xl:text-sm"
               variant={isOverDarkSurface ? 'primaryDark' : 'primary'}
               onClick={() => navigate('/journey')}
             >

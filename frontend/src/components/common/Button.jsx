@@ -39,7 +39,7 @@ export function Button({
       whileHover={prefersReduced || disabled ? undefined : { y: -1 }}
       whileTap={prefersReduced || disabled ? undefined : { scale: 0.985 }}
       transition={{ duration: 0.2, ease: ORGANIC_EASE }}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold tracking-[-0.01em] transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-semibold tracking-[-0.01em] transition-colors duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {children}

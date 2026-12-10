@@ -22,10 +22,10 @@ export function DesktopPlateAnnotation({
 
   // Anchor coordinates on the outer rim for clean horizontal leader extensions
   const labelPositions = {
-    protein: { elbowX: 162, elbowY: 42, endX: 78, endY: 42, cardClass: 'left-0 top-[2%]' },
-    fibre: { elbowX: 108, elbowY: 224, endX: 42, endY: 224, cardClass: '-left-4 top-[35%]' },
-    iron: { elbowX: 112, elbowY: 416, endX: 48, endY: 416, cardClass: '-left-2 bottom-[17%]' },
-    explore: { elbowX: 468, elbowY: 226, endX: 520, endY: 226, cardClass: '-right-4 top-[34%]' },
+    protein: { elbowX: 162, elbowY: 42, endX: 78, endY: 42, cardClass: '-left-4 top-[2%]' },
+    fibre: { elbowX: 108, elbowY: 224, endX: 42, endY: 224, cardClass: '-left-8 xl:-left-10 top-[35%]' },
+    iron: { elbowX: 112, elbowY: 416, endX: 48, endY: 416, cardClass: '-left-6 bottom-[17%]' },
+    explore: { elbowX: 472, elbowY: 226, endX: 526, endY: 226, cardClass: '-right-8 xl:-right-10 top-[34%]' },
   }
 
   const layout = labelPositions[annotation.id]
@@ -91,16 +91,16 @@ export function DesktopPlateAnnotation({
         initial={prefersReduced ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration: 0.45,
-          delay: 0.5 + index * 0.1,
+          duration: 0.35,
+          delay: 0.22 + index * 0.07,
           ease: ORGANIC_EASE,
         }}
         className={`nc-focus-ring absolute ${layout.cardClass} z-20 max-w-[152px] rounded-xl border px-3 py-2 text-left transition-colors duration-200 cursor-pointer ${
           isRight ? 'text-right' : 'text-left'
         } ${
           isActive
-            ? 'border-leaf bg-clinical-white'
-            : 'border-forest-night/14 bg-paper/92 backdrop-blur-xs hover:border-leaf/45 hover:bg-clinical-white'
+            ? 'border-leaf bg-clinical-white shadow-xs'
+            : 'border-forest-night/16 bg-clinical-white/95 backdrop-blur-xs hover:border-leaf/45 hover:bg-clinical-white'
         }`}
       >
         <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-leaf">

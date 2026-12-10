@@ -51,7 +51,7 @@ export function LanguageSelector({ darkSurface = false }) {
       >
         <Globe className="h-3.5 w-3.5 shrink-0 opacity-80" />
         <span className="font-mono uppercase tracking-wider">{activeLang.shortCode}</span>
-        <span className="hidden sm:inline">{activeLang.nativeLabel}</span>
+        <span className="hidden xl:inline whitespace-nowrap">{activeLang.nativeLabel}</span>
         <ChevronDown
           className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
         />

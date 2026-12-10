@@ -133,13 +133,6 @@ export function DashboardNavigation({
               {t('common:nav.fitness')}
             </Link>
             <Link
-              to="/label-lens"
-              onClick={() => setMobileNavOpen(false)}
-              className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium text-clinical-white hover:bg-forest-night"
-            >
-              {t('common:nav.labelLens')}
-            </Link>
-            <Link
               to="/body-signals"
               onClick={() => setMobileNavOpen(false)}
               className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium text-clinical-white hover:bg-forest-night"

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Activity, ArrowLeft, Compass, Menu, ScanSearch, X } from 'lucide-react'
+import { Activity, ArrowLeft, Compass, Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { EnglishFallbackNotice } from '../components/common/EnglishFallbackNotice'
@@ -64,14 +64,6 @@ export function InformationCentrePage() {
             </Link>
 
             <Link
-              to="/label-lens"
-              className="nc-focus-ring-dark hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-clinical-white/18 bg-dark-surface/75 px-3.5 py-2 text-xs font-medium text-clinical-white hover:border-lime/55 hover:text-lime transition-colors"
-            >
-              <ScanSearch className="h-3.5 w-3.5" />
-              <span>{t('nav.labelLens')}</span>
-            </Link>
-
-            <Link
               to="/journey"
               className="nc-focus-ring-dark hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-lime px-4 py-2 text-xs font-semibold text-forest-night hover:bg-clinical-white transition-colors"
             >
@@ -106,13 +98,6 @@ export function InformationCentrePage() {
               className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium text-clinical-white hover:bg-forest-night"
             >
               Body Signals
-            </Link>
-            <Link
-              to="/label-lens"
-              onClick={() => setMobileNavOpen(false)}
-              className="flex min-h-[44px] items-center rounded-xl px-3 py-2 text-sm font-medium text-clinical-white hover:bg-forest-night"
-            >
-              Label Lens
             </Link>
             <Link
               to="/journey"

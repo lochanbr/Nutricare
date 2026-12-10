@@ -31,39 +31,6 @@ export function MobileMenu({ isOpen, onClose }) {
             {/* Primary navigation links */}
             <div className="flex flex-col gap-1.5">
               <Link
-                to="/label-lens"
-                onClick={onClose}
-                className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
-              >
-                <span>{t.nav.labelLens || 'Label Lens'}</span>
-                <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  {t.nav.liveBadge || 'Live'}
-                </span>
-              </Link>
-
-              <Link
-                to="/body-signals"
-                onClick={onClose}
-                className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
-              >
-                <span>{t.nav.bodySignals || 'Body Signals'}</span>
-                <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  {t.nav.liveBadge || 'Live'}
-                </span>
-              </Link>
-
-              <Link
-                to="/information-centre"
-                onClick={onClose}
-                className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
-              >
-                <span>{t.nav.infoCentre || 'Info Centre'}</span>
-                <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
-                  {t.nav.liveBadge || 'Live'}
-                </span>
-              </Link>
-
-              <Link
                 to="/diet-planner"
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
@@ -79,18 +46,18 @@ export function MobileMenu({ isOpen, onClose }) {
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
               >
-                <span>{t.nav.fitness || 'Fitness & Gym Trainer'}</span>
+                <span>{t.nav.fitnessShort || t.nav.fitness || 'Fitness'}</span>
                 <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
                   {t.nav.liveBadge || 'Live'}
                 </span>
               </Link>
 
               <Link
-                to="/dashboard"
+                to="/body-signals"
                 onClick={onClose}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60"
               >
-                <span>{t.nav.dashboard || 'Progress Dashboard'}</span>
+                <span>{t.nav.bodySignals || 'Body Signals'}</span>
                 <span className="rounded-full bg-lime/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-forest-night">
                   {t.nav.liveBadge || 'Live'}
                 </span>

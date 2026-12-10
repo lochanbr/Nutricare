@@ -5,11 +5,38 @@ import { GlobalUserProvider } from './context/GlobalUserContext'
 import { HealthJourneyProvider } from './context/HealthJourneyContext'
 import { BodySignalsPage } from './pages/BodySignalsPage'
 import { DashboardPage } from './pages/DashboardPage'
-import { DietPlannerPage } from './pages/DietPlannerPage'
 import { HomePage } from './pages/HomePage'
+
+const DietPlannerPage = lazy(() =>
+  import('./pages/DietPlannerPage').then((m) => ({ default: m.DietPlannerPage })),
+)
+const DietOverviewTab = lazy(() =>
+  import('./components/diet-planner/redesign/tabs/OverviewTab').then((m) => ({
+    default: m.OverviewTab,
+  })),
+)
+const DietWeeklyPlanTab = lazy(() =>
+  import('./components/diet-planner/redesign/tabs/WeeklyPlanTab').then((m) => ({
+    default: m.WeeklyPlanTab,
+  })),
+)
+const DietRecipeExplorerTab = lazy(() =>
+  import('./components/diet-planner/redesign/tabs/RecipeExplorerTab').then((m) => ({
+    default: m.RecipeExplorerTab,
+  })),
+)
+const DietGroceryPlannerTab = lazy(() =>
+  import('./components/diet-planner/redesign/tabs/GroceryPlannerTab').then((m) => ({
+    default: m.GroceryPlannerTab,
+  })),
+)
+const DietExplorerTabWrapper = lazy(() =>
+  import('./components/diet-planner/redesign/tabs/ExplorerTabWrapper').then((m) => ({
+    default: m.ExplorerTabWrapper,
+  })),
+)
 import { InformationCentrePage } from './pages/InformationCentrePage'
 import { JourneyPage } from './pages/JourneyPage'
-import { LabelLensPage } from './pages/LabelLensPage'
 
 const FitnessRouteShell = lazy(() =>
   import('./components/fitness/FitnessRouteShell').then((m) => ({
@@ -50,10 +77,28 @@ export default function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/journey" element={<JourneyPage />} />
-              <Route path="/label-lens" element={<LabelLensPage />} />
               <Route path="/body-signals" element={<BodySignalsPage />} />
               <Route path="/information-centre" element={<InformationCentrePage />} />
-              <Route path="/diet-planner" element={<DietPlannerPage />} />
+              <Route
+                path="/diet-planner"
+                element={
+                  <Suspense
+                    fallback={
+                      <div className="flex min-h-screen items-center justify-center bg-paper font-mono text-xs text-forest-night">
+                        Loading NutriCare Planner…
+                      </div>
+                    }
+                  >
+                    <DietPlannerPage />
+                  </Suspense>
+                }
+              >
+                <Route index element={<DietOverviewTab />} />
+                <Route path="week" element={<DietWeeklyPlanTab />} />
+                <Route path="recipes" element={<DietRecipeExplorerTab />} />
+                <Route path="grocery" element={<DietGroceryPlannerTab />} />
+                <Route path="explorer" element={<DietExplorerTabWrapper />} />
+              </Route>
               <Route
                 path="/fitness"
                 element={
