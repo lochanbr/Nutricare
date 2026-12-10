@@ -1,5 +1,7 @@
-import { ArrowLeftRight, Clock, IndianRupee } from 'lucide-react'
+import { ArrowLeftRight, Clock } from 'lucide-react'
 import { MEAL_IMAGES } from '../../data/mealImages'
+import { useGlobalUser } from '../../hooks/useGlobalUser'
+import { formatIllustrativeMealCost } from '../../utils/globalFormatting'
 
 const DIET_BADGE = {
   vegan: { label: 'Vegan', dot: 'bg-leaf' },
@@ -14,6 +16,8 @@ export function MealCard({
   onSwapMeal,
   onOpenRecipe,
 }) {
+  const { countryContext } = useGlobalUser()
+
   if (!meal) {
     return (
       <article className="flex flex-col justify-center rounded-3xl border border-forest-night/12 bg-clinical-white p-5 text-center text-xs text-forest-night/65">
@@ -105,10 +109,7 @@ export function MealCard({
               <Clock className="h-3.5 w-3.5 text-leaf" />
               <span>{meal.prepTimeMinutes} min</span>
             </span>
-            <span className="inline-flex items-center gap-0.5">
-              <IndianRupee className="h-3 w-3 text-leaf" />
-              <span>~{meal.estimatedCostInr} est.</span>
-            </span>
+            <span>{formatIllustrativeMealCost(meal, countryContext.countryCode)}</span>
           </div>
         </div>
       </div>

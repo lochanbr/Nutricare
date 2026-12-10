@@ -22,40 +22,19 @@ import { RegionalFoodExplorer } from '../components/diet-planner/RegionalFoodExp
 import { StudentBudgetMode } from '../components/diet-planner/StudentBudgetMode'
 import { WeeklyMealPlanner } from '../components/diet-planner/WeeklyMealPlanner'
 import { LanguageSelector } from '../components/navigation/LanguageSelector'
-import { EMPTY_ENERGY_INPUTS } from '../data/energyCalculatorData'
 import { INDIAN_MEALS } from '../data/indianMeals'
 import {
   DAYS_OF_WEEK,
   DEFAULT_DIET_PREFERENCES,
   MEAL_SLOTS,
-  PLANNER_STORAGE_KEY,
 } from '../data/mealIngredients'
-import { useHealthJourney } from '../hooks/useHealthJourney'
-import { computeEnergyProfile } from '../utils/calorieCalculations'
+import { useGlobalUser } from '../hooks/useGlobalUser'
 import { generateGroceryList } from '../utils/groceryListGenerator'
-import { validateEnergyInputs } from '../utils/healthValidation'
 import {
   generateWeeklyPlan,
   getSmartSwapAlternatives,
 } from '../utils/mealFiltering'
 import { calculateDailyTotals } from '../utils/mealNutritionCalculations'
-
-function loadSavedPlannerPrefs() {
-  try {
-    const raw = window.localStorage.getItem(PLANNER_STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
-    if (parsed?.rememberOnDevice === true && parsed?.preferences) {
-      return {
-        rememberOnDevice: true,
-        preferences: { ...DEFAULT_DIET_PREFERENCES, ...parsed.preferences },
-      }
-    }
-  } catch {
-    // Ignore storage errors
-  }
-  return null
-}
 
 function mergeGroceryWithCustomAndChecks(nextPlan, previousGroceryItems) {
   const generated = generateGroceryList(nextPlan)
@@ -71,70 +50,30 @@ function mergeGroceryWithCustomAndChecks(nextPlan, previousGroceryItems) {
 }
 
 export function DietPlannerPage() {
-  const { energyGoal, setEnergyGoal, journeyInputs, setJourneyInputs } =
-    useHealthJourney()
+  const {
+    globalUserProfile,
+    updateGlobalProfile,
+    regionalFoodPreferences,
+    setRegionalFoodPreferences,
+    recommendationContext,
+    rememberOnDevice,
+    setRememberOnDevice,
+    resetGlobalProfile,
+  } = useGlobalUser()
 
-  const initialSavedPrefs = useMemo(() => loadSavedPlannerPrefs(), [])
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const [rememberOnDevice, setRememberOnDevice] = useState(
-    Boolean(initialSavedPrefs?.rememberOnDevice),
-  )
 
-  const [preferences, setPreferences] = useState(
-    () => initialSavedPrefs?.preferences || DEFAULT_DIET_PREFERENCES,
-  )
-
-  const [localProfileInputs, setLocalProfileInputs] = useState(
-    () => journeyInputs || { ...EMPTY_ENERGY_INPUTS, goal: energyGoal },
-  )
-
-  const activeProfileInputs = useMemo(
-    () => ({
-      ...(journeyInputs || localProfileInputs),
-      goal: energyGoal,
-    }),
-    [journeyInputs, localProfileInputs, energyGoal],
-  )
-
-  const profileValidation = useMemo(
-    () => validateEnergyInputs(activeProfileInputs),
-    [activeProfileInputs],
-  )
-
-  const energyProfile = useMemo(() => {
-    if (!profileValidation.canCalculate) return null
-    return computeEnergyProfile({
-      age: profileValidation.normalized.age,
-      heightCm: profileValidation.normalized.heightCm,
-      weightKg: profileValidation.normalized.weightKg,
-      formulaRef: activeProfileInputs.formulaRef,
-      activityLevel: activeProfileInputs.activityLevel,
-      goal: activeProfileInputs.goal,
-    })
-  }, [
-    profileValidation,
-    activeProfileInputs.formulaRef,
-    activeProfileInputs.activityLevel,
-    activeProfileInputs.goal,
-  ])
-
-  const hasJourneyData = Boolean(
-    journeyInputs && profileValidation.canCalculate,
-  )
+  const profileValidation = recommendationContext.profileValidation
+  const energyProfile = recommendationContext.energyProfile
+  const hasJourneyData = recommendationContext.canPersonalizeTargets
 
   const [activeDay, setActiveDay] = useState(DAYS_OF_WEEK[0])
   const [weeklyPlan, setWeeklyPlan] = useState(() =>
-    generateWeeklyPlan(
-      INDIAN_MEALS,
-      initialSavedPrefs?.preferences || DEFAULT_DIET_PREFERENCES,
-    ),
+    generateWeeklyPlan(INDIAN_MEALS, regionalFoodPreferences),
   )
   const [groceryItems, setGroceryItems] = useState(() =>
     generateGroceryList(
-      generateWeeklyPlan(
-        INDIAN_MEALS,
-        initialSavedPrefs?.preferences || DEFAULT_DIET_PREFERENCES,
-      ),
+      generateWeeklyPlan(INDIAN_MEALS, regionalFoodPreferences),
     ),
   )
 
@@ -145,48 +84,30 @@ export function DietPlannerPage() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
-  // Opt-in local persistence only
-  useEffect(() => {
-    try {
-      if (rememberOnDevice) {
-        window.localStorage.setItem(
-          PLANNER_STORAGE_KEY,
-          JSON.stringify({ rememberOnDevice: true, preferences }),
-        )
-      } else {
-        window.localStorage.removeItem(PLANNER_STORAGE_KEY)
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, [rememberOnDevice, preferences])
-
   const applyNewPreferences = (nextPrefs) => {
-    setPreferences(nextPrefs)
+    setRegionalFoodPreferences(nextPrefs)
     const nextPlan = generateWeeklyPlan(INDIAN_MEALS, nextPrefs)
     setWeeklyPlan(nextPlan)
     setGroceryItems((prev) => mergeGroceryWithCustomAndChecks(nextPlan, prev))
   }
 
   const handleChangePref = (field, value) => {
-    applyNewPreferences({ ...preferences, [field]: value })
+    applyNewPreferences({ ...regionalFoodPreferences, [field]: value })
   }
 
   const handleToggleRestriction = (restrictionId) => {
-    const exists = preferences.restrictions.includes(restrictionId)
+    const exists = regionalFoodPreferences.restrictions.includes(restrictionId)
     const nextRestrictions = exists
-      ? preferences.restrictions.filter((id) => id !== restrictionId)
-      : [...preferences.restrictions, restrictionId]
-    applyNewPreferences({ ...preferences, restrictions: nextRestrictions })
+      ? regionalFoodPreferences.restrictions.filter((id) => id !== restrictionId)
+      : [...regionalFoodPreferences.restrictions, restrictionId]
+    applyNewPreferences({
+      ...regionalFoodPreferences,
+      restrictions: nextRestrictions,
+    })
   }
 
   const handleUpdateProfileInputs = (patch) => {
-    if (patch.goal) {
-      setEnergyGoal(patch.goal)
-    }
-    const nextProfile = { ...activeProfileInputs, ...patch }
-    setLocalProfileInputs(nextProfile)
-    setJourneyInputs(nextProfile)
+    updateGlobalProfile(patch)
   }
 
   const handleOpenSwapModal = (day, slotId, meal) => {
@@ -204,9 +125,9 @@ export function DietPlannerPage() {
     return getSmartSwapAlternatives(
       swapContext.originalMeal,
       INDIAN_MEALS,
-      preferences,
+      regionalFoodPreferences,
     )
-  }, [swapContext, preferences])
+  }, [swapContext, regionalFoodPreferences])
 
   const handleConfirmSwap = (replacementMeal) => {
     if (!swapContext || !replacementMeal) return
@@ -224,17 +145,11 @@ export function DietPlannerPage() {
   }
 
   const handleResetAll = () => {
-    setRememberOnDevice(false)
-    setPreferences(DEFAULT_DIET_PREFERENCES)
+    resetGlobalProfile()
     const freshPlan = generateWeeklyPlan(INDIAN_MEALS, DEFAULT_DIET_PREFERENCES)
     setWeeklyPlan(freshPlan)
     setGroceryItems(generateGroceryList(freshPlan))
     setActiveDay(DAYS_OF_WEEK[0])
-    try {
-      window.localStorage.removeItem(PLANNER_STORAGE_KEY)
-    } catch {
-      // Ignore storage errors
-    }
   }
 
   const activeDayTotals = calculateDailyTotals(weeklyPlan[activeDay])
@@ -351,7 +266,7 @@ export function DietPlannerPage() {
             </div>
 
             <NutritionProfile
-              profileInputs={activeProfileInputs}
+              profileInputs={globalUserProfile}
               validation={profileValidation}
               energyProfile={energyProfile}
               hasJourneyData={hasJourneyData}
@@ -363,7 +278,7 @@ export function DietPlannerPage() {
         {/* Main Planner Workspace */}
         <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <DietaryPreferenceSelector
-            preferences={preferences}
+            preferences={regionalFoodPreferences}
             rememberOnDevice={rememberOnDevice}
             onToggleRemember={setRememberOnDevice}
             onChangePref={handleChangePref}
@@ -396,21 +311,27 @@ export function DietPlannerPage() {
           />
 
           <StudentBudgetMode
-            studentMode={preferences.studentMode}
-            dailyBudgetInr={preferences.dailyBudgetInr}
-            preferences={preferences}
+            studentMode={regionalFoodPreferences.studentMode}
+            dailyBudgetInr={regionalFoodPreferences.dailyBudgetInr}
+            preferences={regionalFoodPreferences}
             currentDayCostInr={activeDayTotals.estimatedCostInr}
             onToggleStudentMode={() =>
-              handleChangePref('studentMode', !preferences.studentMode)
+              handleChangePref(
+                'studentMode',
+                !regionalFoodPreferences.studentMode,
+              )
             }
             onChangeDailyBudget={(val) =>
-              setPreferences((prev) => ({ ...prev, dailyBudgetInr: val }))
+              setRegionalFoodPreferences((prev) => ({
+                ...prev,
+                dailyBudgetInr: val,
+              }))
             }
             onOpenRecipe={(meal) => setRecipeMeal(meal)}
           />
 
           <RegionalFoodExplorer
-            preferences={preferences}
+            preferences={regionalFoodPreferences}
             onSelectRegionForPlan={(region) =>
               handleChangePref('mealPreference', region)
             }

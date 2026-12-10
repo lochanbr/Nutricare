@@ -1,5 +1,7 @@
-import { IndianRupee, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { INDIAN_MEALS } from '../../data/indianMeals'
+import { useGlobalUser } from '../../hooks/useGlobalUser'
+import { formatIllustrativeMealCost } from '../../utils/globalFormatting'
 import { isMealSafeForPreferences } from '../../utils/mealFiltering'
 
 export function StudentBudgetMode({
@@ -11,6 +13,8 @@ export function StudentBudgetMode({
   onChangeDailyBudget,
   onOpenRecipe,
 }) {
+  const { countryContext } = useGlobalUser()
+  const isIndiaOrUnset = !countryContext.isCountrySelected || countryContext.countryCode === 'IN'
   const budgetFriendlyMeals = INDIAN_MEALS.filter(
     (meal) =>
       meal.budgetTier === 'budget' && isMealSafeForPreferences(meal, preferences),
@@ -80,11 +84,15 @@ export function StudentBudgetMode({
 
         <div className="sm:col-span-5 rounded-xl border border-clinical-white/10 bg-forest-night/75 p-3.5 font-mono text-xs">
           <span className="block text-[10px] uppercase text-clinical-white/55">
-            Selected Day Illustrative Cost
+            {isIndiaOrUnset
+              ? 'Selected Day Illustrative Cost'
+              : `Budget Focus (${countryContext.currencyCode})`}
           </span>
-          <div className="mt-1 flex items-baseline justify-between">
+          <div className="mt-1 flex items-baseline justify-between gap-2">
             <span className="text-base font-semibold text-clinical-white">
-              ~₹{currentDayCostInr}
+              {isIndiaOrUnset
+                ? `~₹${currentDayCostInr}`
+                : `${countryContext.currencySymbol} Low-cost tier`}
             </span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] ${
@@ -96,6 +104,11 @@ export function StudentBudgetMode({
               {withinBudget ? 'Within budget' : 'Above target — try Swap'}
             </span>
           </div>
+          {!isIndiaOrUnset && (
+            <p className="mt-1 text-[10px] text-clinical-white/55">
+              Illustrative cost tier only — local prices vary by city &amp; store.
+            </p>
+          )}
         </div>
       </div>
 
@@ -110,8 +123,8 @@ export function StudentBudgetMode({
           >
             <div>
               <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                <span className="text-lime inline-flex items-center gap-0.5">
-                  <IndianRupee className="h-3 w-3" />~{meal.estimatedCostInr}
+                <span className="text-lime">
+                  {formatIllustrativeMealCost(meal, countryContext.countryCode)}
                 </span>
                 <span className="text-clinical-white/55">
                   {meal.prepTimeMinutes} min · {meal.calories} kcal

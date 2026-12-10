@@ -1,42 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  EMPTY_ENERGY_INPUTS,
-  ENERGY_STORAGE_KEY,
-  mapHeroGoalToEnergyGoal,
-} from '../data/energyCalculatorData'
+import { mapHeroGoalToEnergyGoal } from '../data/energyCalculatorData'
 import { TRANSLATIONS } from '../data/translations'
+import { useGlobalUser } from '../hooks/useGlobalUser'
 import { HealthJourneyContext } from './healthJourneyStore'
 
-function readInitialEnergyState() {
-  try {
-    const raw = window.localStorage.getItem(ENERGY_STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
-    if (parsed?.rememberOnDevice === true && parsed?.inputs) {
-      return {
-        rememberOnDevice: true,
-        inputs: { ...EMPTY_ENERGY_INPUTS, ...parsed.inputs },
-      }
-    }
-  } catch {
-    // Ignore storage errors
-  }
-  return null
-}
-
 /**
- * Provides temporary session-only goal selection, synced Energy Ring profile/goal,
- * and active UI language. Intentionally avoids persisting health inputs by default.
+ * Provides Hero-to-Energy goal sync and active UI language,
+ * backed directly by GlobalUserContext for unified profile sharing.
  */
 export function HealthJourneyProvider({ children }) {
-  const initialSaved = useMemo(() => readInitialEnergyState(), [])
+  const { globalUserProfile, updateGlobalProfile } = useGlobalUser()
   const [selectedGoal, setSelectedGoal] = useState(null)
-  const [energyGoal, setEnergyGoal] = useState(
-    () => initialSaved?.inputs?.goal || 'maintain',
-  )
-  const [journeyInputs, setJourneyInputs] = useState(
-    () => initialSaved?.inputs || null,
-  )
   const [language, setLanguage] = useState('en')
 
   useEffect(() => {
@@ -47,34 +21,47 @@ export function HealthJourneyProvider({ children }) {
     return TRANSLATIONS[language] || TRANSLATIONS.en
   }, [language])
 
-  const toggleGoal = useCallback((goalId) => {
-    setSelectedGoal((prev) => {
-      const next = prev === goalId ? null : goalId
-      const mapped = mapHeroGoalToEnergyGoal(next)
-      if (mapped) {
-        setEnergyGoal(mapped)
-      }
-      return next
-    })
-  }, [])
+  const setEnergyGoal = useCallback(
+    (goal) => {
+      updateGlobalProfile({ goal })
+    },
+    [updateGlobalProfile],
+  )
 
-  const updateSelectedGoal = useCallback((goalId) => {
-    setSelectedGoal(goalId)
-    const mapped = mapHeroGoalToEnergyGoal(goalId)
-    if (mapped) {
-      setEnergyGoal(mapped)
-    }
-  }, [])
+  const toggleGoal = useCallback(
+    (goalId) => {
+      setSelectedGoal((prev) => {
+        const next = prev === goalId ? null : goalId
+        const mapped = mapHeroGoalToEnergyGoal(next)
+        if (mapped) {
+          updateGlobalProfile({ goal: mapped })
+        }
+        return next
+      })
+    },
+    [updateGlobalProfile],
+  )
+
+  const updateSelectedGoal = useCallback(
+    (goalId) => {
+      setSelectedGoal(goalId)
+      const mapped = mapHeroGoalToEnergyGoal(goalId)
+      if (mapped) {
+        updateGlobalProfile({ goal: mapped })
+      }
+    },
+    [updateGlobalProfile],
+  )
 
   const value = useMemo(
     () => ({
       selectedGoal,
       setSelectedGoal: updateSelectedGoal,
       toggleGoal,
-      energyGoal,
+      energyGoal: globalUserProfile.goal,
       setEnergyGoal,
-      journeyInputs,
-      setJourneyInputs,
+      journeyInputs: globalUserProfile,
+      setJourneyInputs: updateGlobalProfile,
       language,
       setLanguage,
       t,
@@ -83,8 +70,9 @@ export function HealthJourneyProvider({ children }) {
       selectedGoal,
       updateSelectedGoal,
       toggleGoal,
-      energyGoal,
-      journeyInputs,
+      globalUserProfile,
+      setEnergyGoal,
+      updateGlobalProfile,
       language,
       t,
     ],

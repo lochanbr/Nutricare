@@ -8,12 +8,15 @@ import { ExploreByNutrientView } from '../components/body-signals/ExploreByNutri
 import { NutrientDetailModal } from '../components/body-signals/NutrientDetailModal'
 import { NutrientExplorationPanel } from '../components/body-signals/NutrientExplorationPanel'
 import { UnderstandConnectionSection } from '../components/body-signals/UnderstandConnectionSection'
+import { GlobalContextStrip } from '../components/common/GlobalContextStrip'
 import { Logo } from '../components/common/Logo'
 import { LanguageSelector } from '../components/navigation/LanguageSelector'
 import { BODY_AREAS } from '../data/bodySignalsData'
+import { useGlobalUser } from '../hooks/useGlobalUser'
 import { getBodyAreasForNutrient } from '../utils/bodySignalsFilters'
 
 export function BodySignalsPage() {
+  const { countryContext } = useGlobalUser()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [mode, setMode] = useState('area') // 'area' | 'nutrient'
   const [selectedAreaId, setSelectedAreaId] = useState('blood-circulation')
@@ -136,6 +139,13 @@ export function BodySignalsPage() {
       </header>
 
       <main>
+        <GlobalContextStrip
+          contextText={
+            countryContext.isCountrySelected
+              ? `Food context includes ${countryContext.countryName} staples (educational only, not a diagnosis)`
+              : 'Educational nutrition guide across global food traditions (not a medical diagnosis)'
+          }
+        />
         {/* Hero Header + Interactive Body Map Explorer */}
         <section className="pt-8 pb-14 sm:pt-12 sm:pb-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">

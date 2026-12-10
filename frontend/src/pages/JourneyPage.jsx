@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ORGANIC_EASE } from '../components/animations/motionTokens'
 import { AboutYouStep } from '../components/journey/AboutYouStep'
@@ -8,46 +8,19 @@ import { JourneyHeader } from '../components/journey/JourneyHeader'
 import { JourneyNavigation } from '../components/journey/JourneyNavigation'
 import { JourneyProgress } from '../components/journey/JourneyProgress'
 import { LifestyleStep } from '../components/journey/LifestyleStep'
-import {
-  EMPTY_ENERGY_INPUTS,
-  ENERGY_STORAGE_KEY,
-} from '../data/energyCalculatorData'
-import { useHealthJourney } from '../hooks/useHealthJourney'
+import { useGlobalUser } from '../hooks/useGlobalUser'
 import { useReducedMotionPreference } from '../hooks/useReducedMotionPreference'
-import { computeEnergyProfile } from '../utils/calorieCalculations'
-import { validateEnergyInputs } from '../utils/healthValidation'
-
-function loadOptedInInputs() {
-  try {
-    const raw = window.localStorage.getItem(ENERGY_STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
-    if (parsed?.rememberOnDevice === true && parsed?.inputs) {
-      return {
-        rememberOnDevice: true,
-        inputs: { ...EMPTY_ENERGY_INPUTS, ...parsed.inputs },
-      }
-    }
-  } catch {
-    // Ignore storage errors
-  }
-  return null
-}
 
 export function JourneyPage() {
-  const { energyGoal, setEnergyGoal, journeyInputs, setJourneyInputs } =
-    useHealthJourney()
+  const {
+    globalUserProfile,
+    updateGlobalProfile,
+    recommendationContext,
+    rememberOnDevice,
+    setRememberOnDevice,
+    resetGlobalProfile,
+  } = useGlobalUser()
   const prefersReduced = useReducedMotionPreference()
-
-  const initialSaved = useMemo(() => loadOptedInInputs(), [])
-  const [rememberOnDevice, setRememberOnDevice] = useState(
-    Boolean(initialSaved?.rememberOnDevice),
-  )
-  const [inputs, setInputs] = useState(() => {
-    if (journeyInputs) return journeyInputs
-    if (initialSaved?.inputs) return initialSaved.inputs
-    return EMPTY_ENERGY_INPUTS
-  })
 
   const [currentStep, setCurrentStep] = useState(1)
   const [maxReachableStep, setMaxReachableStep] = useState(1)
@@ -57,78 +30,25 @@ export function JourneyPage() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [currentStep])
 
-  const effectiveInputs = useMemo(
-    () => ({ ...inputs, goal: energyGoal }),
-    [inputs, energyGoal],
-  )
-
-  // Save to localStorage ONLY when user explicitly opts in
-  useEffect(() => {
-    try {
-      if (rememberOnDevice) {
-        window.localStorage.setItem(
-          ENERGY_STORAGE_KEY,
-          JSON.stringify({ rememberOnDevice: true, inputs: effectiveInputs }),
-        )
-      } else {
-        window.localStorage.removeItem(ENERGY_STORAGE_KEY)
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, [rememberOnDevice, effectiveInputs])
-
-  const validation = useMemo(
-    () => validateEnergyInputs(effectiveInputs),
-    [effectiveInputs],
-  )
-
-  const profile = useMemo(() => {
-    if (!validation.canCalculate) return null
-    return computeEnergyProfile({
-      age: validation.normalized.age,
-      heightCm: validation.normalized.heightCm,
-      weightKg: validation.normalized.weightKg,
-      formulaRef: effectiveInputs.formulaRef,
-      activityLevel: effectiveInputs.activityLevel,
-      goal: effectiveInputs.goal,
-    })
-  }, [
-    validation,
-    effectiveInputs.formulaRef,
-    effectiveInputs.activityLevel,
-    effectiveInputs.goal,
-  ])
+  const validation = recommendationContext.profileValidation
+  const profile = recommendationContext.energyProfile
 
   const handleFieldChange = (field, value) => {
-    if (field === 'goal') {
-      setEnergyGoal(value)
-      setJourneyInputs({ ...effectiveInputs, goal: value })
-      return
-    }
-    const next = { ...effectiveInputs, [field]: value }
-    setInputs(next)
-    setJourneyInputs(next)
-  }
-
-  const handleUpdateFields = (patch) => {
-    if (patch.goal) {
-      setEnergyGoal(patch.goal)
-    }
-    const next = { ...effectiveInputs, ...patch }
-    setInputs(next)
-    setJourneyInputs(next)
+    updateGlobalProfile({ [field]: value })
   }
 
   const handleContinue = () => {
     if (currentStep === 1) {
-      if (!validation.isValid || validation.isUnderAge) {
+      if (
+        !validation.isValid ||
+        validation.isUnderAge ||
+        !globalUserProfile.countryCode
+      ) {
         setShowStep1Errors(true)
         return
       }
-      // If underweight and coming from a Hero 'lose-weight' chip, default safely to 'maintain'
-      if (validation.isUnderweight && energyGoal === 'lose') {
-        setEnergyGoal('maintain')
+      if (validation.isUnderweight && globalUserProfile.goal === 'lose') {
+        updateGlobalProfile({ goal: 'maintain' })
       }
     }
 
@@ -146,18 +66,10 @@ export function JourneyPage() {
   }
 
   const handleResetJourney = () => {
-    setRememberOnDevice(false)
     setShowStep1Errors(false)
-    setEnergyGoal('maintain')
-    setInputs(EMPTY_ENERGY_INPUTS)
-    setJourneyInputs(null)
+    resetGlobalProfile()
     setCurrentStep(1)
     setMaxReachableStep(1)
-    try {
-      window.localStorage.removeItem(ENERGY_STORAGE_KEY)
-    } catch {
-      // Ignore storage errors
-    }
   }
 
   const canContinue =
@@ -189,28 +101,28 @@ export function JourneyPage() {
             >
               {currentStep === 1 && (
                 <AboutYouStep
-                  inputs={effectiveInputs}
+                  inputs={globalUserProfile}
                   validation={validation}
                   showValidationErrors={showStep1Errors}
                   rememberOnDevice={rememberOnDevice}
                   onToggleRemember={setRememberOnDevice}
                   onChangeField={handleFieldChange}
-                  onUpdateFields={handleUpdateFields}
+                  onUpdateFields={updateGlobalProfile}
                 />
               )}
 
               {currentStep === 2 && (
                 <LifestyleStep
-                  value={effectiveInputs.activityLevel}
+                  value={globalUserProfile.activityLevel}
                   onChange={(val) => handleFieldChange('activityLevel', val)}
                   normalized={validation.normalized}
-                  formulaRef={effectiveInputs.formulaRef}
+                  formulaRef={globalUserProfile.formulaRef}
                 />
               )}
 
               {currentStep === 3 && (
                 <GoalsStep
-                  value={effectiveInputs.goal}
+                  value={globalUserProfile.goal}
                   onChange={(val) => handleFieldChange('goal', val)}
                   isUnderweight={validation.isUnderweight}
                 />
@@ -220,7 +132,7 @@ export function JourneyPage() {
                 <EnergyResultsStep
                   profile={profile}
                   validation={validation}
-                  goal={effectiveInputs.goal}
+                  goal={globalUserProfile.goal}
                   rememberOnDevice={rememberOnDevice}
                   onToggleRemember={setRememberOnDevice}
                   onSelectMaintain={() => handleFieldChange('goal', 'maintain')}

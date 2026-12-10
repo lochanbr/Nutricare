@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Compass, Menu, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { GlobalContextStrip } from '../components/common/GlobalContextStrip'
 import { Logo } from '../components/common/Logo'
 import { LabelInputWorkspace } from '../components/label-lens/LabelInputWorkspace'
 import { LabelLensHero } from '../components/label-lens/LabelLensHero'
@@ -9,6 +10,7 @@ import {
   EMPTY_MANUAL_FORM,
   SAMPLE_FOOD_LABELS,
 } from '../data/sampleFoodLabels'
+import { useGlobalUser } from '../hooks/useGlobalUser'
 import { normalizeLabelNutrition } from '../utils/labelCalculations'
 import { validateLabelForm } from '../utils/labelValidation'
 import { scrollToSection } from '../utils/scrollToSection'
@@ -36,6 +38,7 @@ function labelToManualForm(label) {
 }
 
 export function LabelLensPage() {
+  const { countryContext } = useGlobalUser()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('sample')
   const [imagePreview, setImagePreview] = useState(null)
@@ -183,6 +186,9 @@ export function LabelLensPage() {
       </header>
 
       <main>
+        <GlobalContextStrip
+          contextText={`Label convention: ${countryContext.labelConvention}`}
+        />
         <LabelLensHero
           onExploreSample={() => {
             handleSelectSample(SAMPLE_FOOD_LABELS[0])

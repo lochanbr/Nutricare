@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Activity, ArrowLeft, Compass, Menu, ScanSearch, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { GlobalContextStrip } from '../components/common/GlobalContextStrip'
 import { Logo } from '../components/common/Logo'
 import { ArticleDetailModal } from '../components/info-centre/ArticleDetailModal'
 import { CommonConditionsSection } from '../components/info-centre/CommonConditionsSection'
@@ -11,8 +12,10 @@ import { KnowledgeLibrarySection } from '../components/info-centre/KnowledgeLibr
 import { KnowYourNutrientsSection } from '../components/info-centre/KnowYourNutrientsSection'
 import { MythVsFactSection } from '../components/info-centre/MythVsFactSection'
 import { LanguageSelector } from '../components/navigation/LanguageSelector'
+import { useGlobalUser } from '../hooks/useGlobalUser'
 
 export function InformationCentrePage() {
+  const { countryContext } = useGlobalUser()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -120,6 +123,13 @@ export function InformationCentrePage() {
       </header>
 
       <main>
+        <GlobalContextStrip
+          contextText={
+            countryContext.isCountrySelected
+              ? `Global Health Library · Context for ${countryContext.countryName}`
+              : 'Global Health Library · Evidence-based educational resources'
+          }
+        />
         <InfoCentreHero
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}

@@ -1,11 +1,13 @@
 import { useState } from 'react'
-import { AlertTriangle, CheckCircle2, Edit3, ShieldAlert } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, Edit3, Globe, ShieldAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import {
   ACTIVITY_LEVEL_OPTIONS,
   ENERGY_GOAL_OPTIONS,
   FORMULA_REFERENCE_OPTIONS,
 } from '../../data/energyCalculatorData'
+import { useGlobalUser } from '../../hooks/useGlobalUser'
+import { CountrySelector } from '../common/CountrySelector'
 
 export function NutritionProfile({
   profileInputs,
@@ -14,6 +16,7 @@ export function NutritionProfile({
   hasJourneyData,
   onUpdateProfileInputs,
 }) {
+  const { countryContext, measurementPreferences } = useGlobalUser()
   const [editingInline, setEditingInline] = useState(!hasJourneyData)
 
   const { isValid, isUnderAge, isUnderweight, blocksWeightLoss, errors } =
@@ -39,16 +42,27 @@ export function NutritionProfile({
             )}
             <span>
               {hasJourneyData && energyProfile
-                ? 'Synced from My Health Journey'
-                : 'Personal Nutrition Profile'}
+                ? `Synced from My Health Journey${profileInputs.name?.trim() ? ` · ${profileInputs.name.trim()}` : ''}`
+                : 'Personal Global Profile'}
             </span>
           </span>
           <h2
             id="dp-profile-heading"
             className="mt-1 font-display text-2xl font-medium text-clinical-white"
           >
-            Your daily energy baseline
+            Your daily energy &amp; regional context
           </h2>
+          {countryContext.isCountrySelected && (
+            <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-clinical-white/75">
+              <span>{countryContext.flag}</span>
+              <span>{countryContext.countryName}</span>
+              {profileInputs.stateRegion?.trim() && (
+                <span>· {profileInputs.stateRegion.trim()}</span>
+              )}
+              <span>· {measurementPreferences.system === 'imperial' ? 'Imperial' : 'Metric'}</span>
+              <span>· {countryContext.currencyCode}</span>
+            </p>
+          )}
         </div>
 
         <button
@@ -123,7 +137,51 @@ export function NutritionProfile({
 
       {/* Inline Setup Form when missing or user clicks Edit Profile */}
       {editingInline && (
-        <div className="grid grid-cols-1 gap-4 border-t border-clinical-white/10 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-4 border-t border-clinical-white/10 pt-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label htmlFor="dp-country-selector" className="block font-mono text-[11px] uppercase text-clinical-white/65 mb-1.5">
+                Country *
+              </label>
+              <CountrySelector
+                id="dp-country-selector"
+                value={profileInputs.countryCode}
+                required
+                onChange={(code) => countryContext.selectCountry(code)}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="dp-state" className="block font-mono text-[11px] uppercase text-clinical-white/65">
+                State / Region (optional)
+              </label>
+              <input
+                id="dp-state"
+                type="text"
+                placeholder="e.g. California, Tokyo, Kerala"
+                value={profileInputs.stateRegion || ''}
+                onChange={(e) => onUpdateProfileInputs({ stateRegion: e.target.value })}
+                className="nc-focus-ring-dark mt-1.5 min-h-[50px] w-full rounded-2xl border border-clinical-white/16 bg-forest-night px-3.5 text-sm text-clinical-white"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="dp-system" className="block font-mono text-[11px] uppercase text-clinical-white/65">
+                Measurement System
+              </label>
+              <select
+                id="dp-system"
+                value={measurementPreferences.system}
+                onChange={(e) => measurementPreferences.setMeasurementSystem(e.target.value)}
+                className="nc-focus-ring-dark mt-1.5 min-h-[50px] w-full rounded-2xl border border-clinical-white/16 bg-forest-night px-3.5 text-xs text-clinical-white"
+              >
+                <option value="metric">Metric (cm, kg, litres)</option>
+                <option value="imperial">Imperial (ft/in, lbs, fl oz)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <label htmlFor="dp-age" className="block font-mono text-[11px] uppercase text-clinical-white/65">
               Age (18+ years)
@@ -246,6 +304,24 @@ export function NutritionProfile({
                 </option>
               ))}
             </select>
+          </div>
+          </div>
+        </div>
+      )}
+
+      {/* Country-Aware Food Tradition Context */}
+      {countryContext.isCountrySelected && (
+        <div className="rounded-2xl border border-clinical-white/12 bg-forest-night/60 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex items-start gap-2.5">
+            <Globe className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-lime">
+                Familiar staples in {countryContext.countryName}
+              </span>
+              <p className="mt-0.5 text-clinical-white/75">
+                Examples: {countryContext.foodExamples.join(' · ')}. You can explore any cuisine style below regardless of country.
+              </p>
+            </div>
           </div>
         </div>
       )}

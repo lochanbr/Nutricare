@@ -57,9 +57,9 @@ export const TOOLS_GROUPS = [
       },
       {
         id: 'fitness-pulse',
-        name: 'Fitness Pulse',
-        description: 'Guided movement routines for home & gym',
-        status: 'Phase 5',
+        name: 'Exercise Planner & Gym Trainer',
+        description: 'Guided routines adapted to your global profile & energy',
+        status: 'Upcoming',
       },
     ],
   },
@@ -71,9 +71,9 @@ export const TOOLS_GROUPS = [
     items: [
       {
         id: 'progress-view',
-        name: 'Progress View',
+        name: 'Progress Dashboard',
         description: 'Weekly consistency & milestone trends',
-        status: 'Phase 6',
+        status: 'Upcoming',
       },
     ],
   },

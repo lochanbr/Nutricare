@@ -1,11 +1,13 @@
 /**
- * Pure unit conversion utilities for height and weight inputs.
- * Keeps all internal metabolic calculations in metric units (cm, kg).
+ * Pure unit conversion utilities for height, weight, and fluid volume inputs.
+ * Keeps all internal metabolic and nutrition calculations standardized in metric units (cm, kg, ml/L).
  */
 
 export const CM_PER_INCH = 2.54
 export const INCHES_PER_FOOT = 12
 export const KG_PER_LB = 0.45359237
+export const ML_PER_FL_OZ = 29.5735296
+export const FL_OZ_PER_LITRE = 33.8140226
 
 /**
  * Rounds a number to a given decimal precision.
@@ -62,4 +64,40 @@ export function kgToLbs(kg) {
   const numericKg = Number(kg)
   if (!Number.isFinite(numericKg)) return NaN
   return numericKg / KG_PER_LB
+}
+
+/**
+ * Converts litres to US fluid ounces.
+ */
+export function litresToFlOz(litres) {
+  const numericL = Number(litres)
+  if (!Number.isFinite(numericL)) return NaN
+  return numericL * FL_OZ_PER_LITRE
+}
+
+/**
+ * Converts US fluid ounces to litres.
+ */
+export function flOzToLitres(flOz) {
+  const numericOz = Number(flOz)
+  if (!Number.isFinite(numericOz)) return NaN
+  return numericOz / FL_OZ_PER_LITRE
+}
+
+/**
+ * Converts millilitres to US fluid ounces.
+ */
+export function mlToFlOz(ml) {
+  const numericMl = Number(ml)
+  if (!Number.isFinite(numericMl)) return NaN
+  return numericMl / ML_PER_FL_OZ
+}
+
+/**
+ * Converts US fluid ounces to millilitres.
+ */
+export function flOzToMl(flOz) {
+  const numericOz = Number(flOz)
+  if (!Number.isFinite(numericOz)) return NaN
+  return numericOz * ML_PER_FL_OZ
 }

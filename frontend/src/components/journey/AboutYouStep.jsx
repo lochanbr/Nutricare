@@ -1,5 +1,6 @@
 import { ShieldAlert } from 'lucide-react'
 import { FORMULA_REFERENCE_OPTIONS } from '../../data/energyCalculatorData'
+import { useGlobalUser } from '../../hooks/useGlobalUser'
 import {
   cmToFeetInches,
   feetInchesToCm,
@@ -7,6 +8,7 @@ import {
   lbsToKg,
   roundTo,
 } from '../../utils/unitConversions'
+import { CountrySelector } from '../common/CountrySelector'
 
 export function AboutYouStep({
   inputs,
@@ -17,6 +19,7 @@ export function AboutYouStep({
   onChangeField,
   onUpdateFields,
 }) {
+  const { countryContext, measurementPreferences } = useGlobalUser()
   const { errors, isUnderAge, normalized } = validation
 
   const handleHeightUnitSwitch = (nextUnit) => {
@@ -73,6 +76,7 @@ export function AboutYouStep({
     }
   }
 
+  const shouldShowCountryError = showValidationErrors && !inputs.countryCode
   const shouldShowAgeError =
     Boolean(errors.age) && (showValidationErrors || inputs.age !== '')
   const shouldShowHeightError =
@@ -103,44 +107,63 @@ export function AboutYouStep({
             Let&apos;s start with you.
           </h1>
           <p className="mt-2.5 text-base leading-relaxed text-clinical-white/75">
-            Your health journey starts with understanding your body.
+            Your health journey starts with understanding your body and where you live—no account needed.
           </p>
         </div>
 
-        {/* Age */}
-        <div>
-          <label
-            htmlFor="journey-age"
-            className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
-          >
-            Age (years)
-          </label>
-          <div className="relative mt-2">
+        {/* Name & Age */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-12">
+          <div className="sm:col-span-7">
+            <label
+              htmlFor="journey-name"
+              className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
+            >
+              Name <span className="text-clinical-white/40">(optional)</span>
+            </label>
             <input
-              id="journey-age"
-              type="number"
-              inputMode="numeric"
-              min="1"
-              max="120"
-              placeholder="e.g. 28"
-              value={inputs.age}
-              onChange={(e) => onChangeField('age', e.target.value)}
-              aria-invalid={Boolean(shouldShowAgeError || isUnderAge)}
-              className={`${inputBaseClass} pr-16 ${
-                shouldShowAgeError || isUnderAge
-                  ? 'border-chilli/80'
-                  : 'border-clinical-white/15 focus:border-lime/75'
-              }`}
+              id="journey-name"
+              type="text"
+              placeholder="e.g. Aarav, Maya, Kenji"
+              value={inputs.name || ''}
+              onChange={(e) => onChangeField('name', e.target.value)}
+              className={`${inputBaseClass} font-sans mt-2 border-clinical-white/15 focus:border-lime/75`}
             />
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-clinical-white/45">
-              years
-            </span>
           </div>
-          {shouldShowAgeError && (
-            <p role="alert" className="mt-1.5 text-xs text-chilli">
-              {errors.age}
-            </p>
-          )}
+
+          <div className="sm:col-span-5">
+            <label
+              htmlFor="journey-age"
+              className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
+            >
+              Age (years) <span className="text-lime">*</span>
+            </label>
+            <div className="relative mt-2">
+              <input
+                id="journey-age"
+                type="number"
+                inputMode="numeric"
+                min="1"
+                max="120"
+                placeholder="e.g. 28"
+                value={inputs.age}
+                onChange={(e) => onChangeField('age', e.target.value)}
+                aria-invalid={Boolean(shouldShowAgeError || isUnderAge)}
+                className={`${inputBaseClass} pr-16 ${
+                  shouldShowAgeError || isUnderAge
+                    ? 'border-chilli/80'
+                    : 'border-clinical-white/15 focus:border-lime/75'
+                }`}
+              />
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-xs text-clinical-white/45">
+                years
+              </span>
+            </div>
+            {shouldShowAgeError && (
+              <p role="alert" className="mt-1.5 text-xs text-chilli">
+                {errors.age}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Under 18 Safeguard */}
@@ -162,6 +185,85 @@ export function AboutYouStep({
             </div>
           </div>
         )}
+
+        {/* Country (Required) & State/Region (Optional) */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-12">
+          <div className="sm:col-span-7">
+            <label
+              htmlFor="journey-country-selector"
+              className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70 mb-2"
+            >
+              Country <span className="text-lime">*</span>
+            </label>
+            <CountrySelector
+              id="journey-country-selector"
+              value={inputs.countryCode}
+              required
+              error={
+                shouldShowCountryError
+                  ? 'Please select your country to continue.'
+                  : null
+              }
+              onChange={(code) => countryContext.selectCountry(code)}
+            />
+          </div>
+
+          <div className="sm:col-span-5">
+            <label
+              htmlFor="journey-state-region"
+              className="block font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
+            >
+              State / Region <span className="text-clinical-white/40">(optional)</span>
+            </label>
+            <input
+              id="journey-state-region"
+              type="text"
+              placeholder="e.g. California, Tokyo, Karnataka"
+              value={inputs.stateRegion || ''}
+              onChange={(e) => onChangeField('stateRegion', e.target.value)}
+              className={`${inputBaseClass} font-sans mt-2 border-clinical-white/15 focus:border-lime/75`}
+            />
+          </div>
+        </div>
+
+        {/* Measurement System Quick Switch */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-clinical-white/12 bg-dark-surface/65 px-4 py-3">
+          <div>
+            <span className="block font-mono text-[11px] uppercase tracking-wider text-lime">
+              Measurement System
+            </span>
+            <span className="text-xs text-clinical-white/65">
+              {measurementPreferences.system === 'imperial'
+                ? 'Imperial (ft/in, lbs, fl oz)'
+                : 'Metric (cm, kg, litres)'}
+            </span>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Measurement system"
+            className="inline-flex rounded-full border border-clinical-white/16 bg-night/70 p-0.5"
+          >
+            {[
+              { id: 'metric', label: 'Metric' },
+              { id: 'imperial', label: 'Imperial' },
+            ].map((sys) => (
+              <button
+                key={sys.id}
+                type="button"
+                aria-pressed={measurementPreferences.system === sys.id}
+                onClick={() => measurementPreferences.setMeasurementSystem(sys.id)}
+                className={`nc-focus-ring-dark min-h-[36px] rounded-full px-3.5 py-1 font-mono text-xs transition-colors cursor-pointer ${
+                  measurementPreferences.system === sys.id
+                    ? 'bg-lime text-forest-night font-semibold'
+                    : 'text-clinical-white/75 hover:text-clinical-white'
+                }`}
+              >
+                {sys.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {/* Formula Reference */}
         <fieldset>
@@ -214,7 +316,7 @@ export function AboutYouStep({
                 }
                 className="font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
               >
-                Height
+                Height <span className="text-lime">*</span>
               </label>
               <div
                 role="group"
@@ -339,7 +441,7 @@ export function AboutYouStep({
                 }
                 className="font-mono text-xs uppercase tracking-[0.1em] text-clinical-white/70"
               >
-                Weight
+                Weight <span className="text-lime">*</span>
               </label>
               <div
                 role="group"
@@ -438,7 +540,7 @@ export function AboutYouStep({
               onChange={(e) => onToggleRemember(e.target.checked)}
               className="h-4 w-4 rounded border-clinical-white/30 bg-dark-surface accent-lime cursor-pointer"
             />
-            <span>Remember my numbers on this device</span>
+            <span>Remember my profile on this device</span>
           </label>
           <span className="font-mono text-[11px] text-clinical-white/50">
             {rememberOnDevice ? 'Opt-in active' : 'Stays in session only'}
@@ -450,17 +552,31 @@ export function AboutYouStep({
       <aside className="hidden lg:block lg:col-span-5 rounded-3xl border border-clinical-white/12 bg-dark-surface/65 p-6 space-y-5">
         <div>
           <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-lime">
-            Baseline Snapshot
+            Global Profile Snapshot
           </span>
           <h2 className="mt-2 font-display text-xl font-medium text-clinical-white">
-            Why these four details matter
+            {inputs.name?.trim()
+              ? `Welcome, ${inputs.name.trim()}`
+              : 'Tailored to your region & units'}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-clinical-white/70">
-            The Mifflin-St Jeor equation uses age, height, weight, and a metabolic reference constant to estimate your resting energy before daily movement is added.
+            All metabolic equations stay standardized internally in metric units while adapting display units, food-label context, and currency to your country.
           </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-3 border-t border-clinical-white/10 pt-4 font-mono text-xs">
+          <div className="rounded-2xl border border-clinical-white/10 bg-forest-night/70 p-3 col-span-2">
+            <dt className="text-[10px] uppercase tracking-wider text-clinical-white/50">
+              Country &amp; Region
+            </dt>
+            <dd className="mt-1 text-sm text-clinical-white">
+              {countryContext.isCountrySelected
+                ? `${countryContext.flag} ${countryContext.countryName}${
+                    inputs.stateRegion?.trim() ? ` · ${inputs.stateRegion.trim()}` : ''
+                  }`
+                : 'Select country (required)'}
+            </dd>
+          </div>
           <div className="rounded-2xl border border-clinical-white/10 bg-forest-night/70 p-3">
             <dt className="text-[10px] uppercase tracking-wider text-clinical-white/50">
               Age
@@ -471,15 +587,15 @@ export function AboutYouStep({
           </div>
           <div className="rounded-2xl border border-clinical-white/10 bg-forest-night/70 p-3">
             <dt className="text-[10px] uppercase tracking-wider text-clinical-white/50">
-              Formula
+              Hydration Unit
             </dt>
-            <dd className="mt-1 text-sm text-clinical-white capitalize">
-              {inputs.formulaRef}
+            <dd className="mt-1 text-sm text-clinical-white">
+              {measurementPreferences.volumeUnit === 'fl_oz' ? 'fl oz' : 'Litres (L)'}
             </dd>
           </div>
           <div className="rounded-2xl border border-clinical-white/10 bg-forest-night/70 p-3">
             <dt className="text-[10px] uppercase tracking-wider text-clinical-white/50">
-              Height
+              Height (std.)
             </dt>
             <dd className="mt-1 text-sm text-clinical-white">
               {normalized.heightCm ? `${Math.round(normalized.heightCm)} cm` : '—'}
@@ -487,7 +603,7 @@ export function AboutYouStep({
           </div>
           <div className="rounded-2xl border border-clinical-white/10 bg-forest-night/70 p-3">
             <dt className="text-[10px] uppercase tracking-wider text-clinical-white/50">
-              Weight
+              Weight (std.)
             </dt>
             <dd className="mt-1 text-sm text-clinical-white">
               {normalized.weightKg ? `${roundTo(normalized.weightKg, 1)} kg` : '—'}
