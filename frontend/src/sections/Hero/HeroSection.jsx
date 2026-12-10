@@ -2,7 +2,6 @@ import { ArrowDownRight, Sparkles } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { GOAL_OPTIONS } from '../../data/translations'
 import { useHealthJourney } from '../../hooks/useHealthJourney'
-import { scrollToSection } from '../../utils/scrollToSection'
 import { FadeUp } from '../../components/animations/MotionPrimitives'
 import { RevealText } from '../../components/animations/RevealText'
 import { Button } from '../../components/common/Button'
@@ -87,7 +86,10 @@ export function HeroSection() {
                   variant="secondary"
                   size="lg"
                   className="w-full sm:w-auto"
-                  onClick={() => scrollToSection('journey')}
+                  onClick={() => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                    window.dispatchEvent(new CustomEvent('nutricare:open-tools'))
+                  }}
                 >
                   <Sparkles className="h-4 w-4 text-leaf" />
                   <span>{t.hero.secondaryCta}</span>

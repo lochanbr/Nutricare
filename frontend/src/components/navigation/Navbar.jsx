@@ -4,7 +4,6 @@ import { ChevronDown, Menu, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useHealthJourney } from '../../hooks/useHealthJourney'
 import { useScrollState } from '../../hooks/useScrollState'
-import { scrollToSection } from '../../utils/scrollToSection'
 import { Button } from '../common/Button'
 import { Logo } from '../common/Logo'
 import { LanguageSelector } from './LanguageSelector'
@@ -31,11 +30,20 @@ export function Navbar() {
         setMobileOpen(false)
       }
     }
+    const handleOpenTools = () => {
+      if (window.innerWidth >= 1024) {
+        setToolsOpen(true)
+      } else {
+        setMobileOpen(true)
+      }
+    }
     document.addEventListener('mousedown', handleOutside)
     document.addEventListener('keydown', handleKey)
+    window.addEventListener('nutricare:open-tools', handleOpenTools)
     return () => {
       document.removeEventListener('mousedown', handleOutside)
       document.removeEventListener('keydown', handleKey)
+      window.removeEventListener('nutricare:open-tools', handleOpenTools)
     }
   }, [])
 
@@ -89,7 +97,7 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => scrollToSection('journey')}
+            onClick={() => navigate('/information-centre')}
             className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
           >
             {t.nav.learn}
@@ -97,7 +105,7 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => scrollToSection('energy-ring')}
+            onClick={() => navigate('/dashboard')}
             className={`inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${linkClass}`}
           >
             {t.nav.yourSpace}

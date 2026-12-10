@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { TOOLS_GROUPS } from '../../data/navigation'
 import { useHealthJourney } from '../../hooks/useHealthJourney'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
-import { scrollToSection } from '../../utils/scrollToSection'
 import { ORGANIC_EASE } from '../animations/motionTokens'
 import { Button } from '../common/Button'
 
@@ -13,11 +12,9 @@ export function MobileMenu({ isOpen, onClose }) {
   const navigate = useNavigate()
   const prefersReduced = useReducedMotionPreference()
 
-  const handleNavigateSection = (sectionId) => {
+  const handleNavigateRoute = (route) => {
     onClose()
-    window.setTimeout(() => {
-      scrollToSection(sectionId)
-    }, 80)
+    navigate(route)
   }
 
   return (
@@ -101,7 +98,7 @@ export function MobileMenu({ isOpen, onClose }) {
 
               <button
                 type="button"
-                onClick={() => handleNavigateSection('journey')}
+                onClick={() => handleNavigateRoute('/information-centre')}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60 cursor-pointer"
               >
                 <span>{t.nav.learn}</span>
@@ -110,7 +107,7 @@ export function MobileMenu({ isOpen, onClose }) {
 
               <button
                 type="button"
-                onClick={() => handleNavigateSection('energy-ring')}
+                onClick={() => handleNavigateRoute('/dashboard')}
                 className="nc-focus-ring flex min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-left font-medium text-forest-night hover:bg-sage-mist/60 cursor-pointer"
               >
                 <span>{t.nav.yourSpace}</span>

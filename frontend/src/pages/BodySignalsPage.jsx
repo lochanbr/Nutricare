@@ -8,7 +8,6 @@ import { DietaryFilterBar } from '../components/body-signals/DietaryFilterBar'
 import { ExploreByNutrientView } from '../components/body-signals/ExploreByNutrientView'
 import { NutrientDetailModal } from '../components/body-signals/NutrientDetailModal'
 import { NutrientExplorationPanel } from '../components/body-signals/NutrientExplorationPanel'
-import { UnderstandConnectionSection } from '../components/body-signals/UnderstandConnectionSection'
 import { EnglishFallbackNotice } from '../components/common/EnglishFallbackNotice'
 import { GlobalContextStrip } from '../components/common/GlobalContextStrip'
 import { Logo } from '../components/common/Logo'
@@ -269,9 +268,6 @@ export function BodySignalsPage() {
             </div>
           </div>
         </section>
-
-        {/* Educational Connection Section */}
-        <UnderstandConnectionSection />
       </main>
 
       {/* Nutrient Detail Modal */}
