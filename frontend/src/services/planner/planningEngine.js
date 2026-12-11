@@ -10,7 +10,55 @@ import {
   scaleRecipeNutrition,
 } from './ingredientNutrition.js'
 
-export const PLAN_ALGORITHM_VERSION = 'nutricare-csp-1.0.0'
+export const PLAN_ALGORITHM_VERSION = 'nutricare-csp-1.1.0'
+
+/**
+ * Named scoring weights for candidate selection (Nutrition remains authoritative;
+ * country/cuisine affinity operates cleanly among nutritionally viable candidates).
+ */
+export const PLANNER_SCORE_WEIGHTS = Object.freeze({
+  nutritionBase: 46,
+  nutritionFloor: -40,
+  kcalErrorPenalty: 0.14,
+  proteinBonusCap: 16,
+  proteinDivisor: 2.3,
+
+  // Explicit user overrides always outweigh derived country affinities
+  explicitPreferredCuisineBoost: 54,
+  explicitAvoidedCuisinePenalty: -80,
+
+  // Local mode weights
+  localDirectCountryBoost: 36,
+  localPrimaryCuisineBoost: 32,
+  localSecondaryCuisineBoost: 14,
+  localSubRegionBoost: 14,
+  localNonAffinityOffset: -12,
+
+  // Mixed mode weights
+  mixedDirectCountryBoost: 24,
+  mixedPrimaryCuisineBoost: 22,
+  mixedSecondaryCuisineBoost: 10,
+  mixedSubRegionBoost: 10,
+
+  // International mode weights (favors global variety outside user's primary country)
+  intlNonLocalBoost: 26,
+  intlLocalPrimaryPenalty: -14,
+
+  // Anti-dominance & repetition spacing
+  nonLocalWeeklySoftCap: 2,
+  nonLocalOverCapBasePenalty: -32,
+  nonLocalOverCapStepPenalty: -12,
+  anyCuisineOverSoftCap: 6,
+  intlAnyCuisineSoftCap: 4,
+  anyCuisineOverCapStepPenalty: -10,
+  consecutiveSameCuisinePenalty: -20,
+  yesterdaySameSlotCuisinePenalty: -16,
+  consecutiveSameMethodPenalty: -14,
+  sameDayDoubleRicePenalty: -24,
+  sameDayDoubleRiceLocalPenalty: -6,
+  softPrepExceededPenalty: -30,
+  authoredUsdaBonus: 4,
+})
 
 /**
  * Deterministic PRNG (Mulberry32) so identical (inputs + seed) always produces identical plans.
@@ -51,6 +99,16 @@ function getSlotOrder(mealsPerDay) {
     : ['breakfast', 'lunch', 'snack', 'dinner']
 }
 
+export function normalizeCuisineMode(cuisineMix, mealPreference) {
+  const raw = String(cuisineMix || '').toLowerCase()
+  if (raw === 'mostly_local' || raw === 'local') return 'local'
+  if (raw === 'mostly_international' || raw === 'international') return 'international'
+  const pref = String(mealPreference || '').toLowerCase()
+  if (pref === 'local') return 'local'
+  if (pref === 'international') return 'international'
+  return 'mixed'
+}
+
 function buildEffectiveConstraints(profile = {}, preferences = {}, settings = {}) {
   const hardMaxPrep =
     Number(settings.maxPrepMinutes) > 0
@@ -61,8 +119,32 @@ function buildEffectiveConstraints(profile = {}, preferences = {}, settings = {}
         ? Number(preferences.cookingTime)
         : null
 
+  const explicitMix =
+    settings.cuisineMixSource === 'user' ||
+    settings.cuisineMix === 'mostly_local' ||
+    settings.cuisineMix === 'mostly_international' ||
+    settings.cuisineMix === 'local' ||
+    settings.cuisineMix === 'international'
+      ? settings.cuisineMix
+      : null
+
+  const cuisineMode = normalizeCuisineMode(explicitMix, preferences.mealPreference)
+
+  const preferredCuisines =
+    Array.isArray(settings.preferredCuisines) && settings.preferredCuisines.length > 0
+      ? settings.preferredCuisines
+      : preferences.mealPreference === 'custom' &&
+          preferences.customCuisinesSource === 'user'
+        ? preferences.customCuisines || []
+        : preferences.mealPreference &&
+            !['local', 'international', 'mixed', 'custom'].includes(
+              preferences.mealPreference,
+            )
+          ? [preferences.mealPreference]
+          : []
+
   return {
-    foodPreference: preferences.foodPreference || 'vegetarian',
+    foodPreference: preferences.foodPreference || 'balanced',
     restrictions: preferences.restrictions || [],
     intolerances: preferences.intolerances || [],
     customAllergies: preferences.customAllergies || '',
@@ -70,23 +152,19 @@ function buildEffectiveConstraints(profile = {}, preferences = {}, settings = {}
     dislikedIngredients: settings.dislikedIngredients || [],
     allowUnknownAllergens: Boolean(settings.allowUnknownAllergens),
     hardMaxPrepMinutes: hardMaxPrep,
-    preferredCuisines:
-      Array.isArray(settings.preferredCuisines) && settings.preferredCuisines.length > 0
-        ? settings.preferredCuisines
-        : preferences.mealPreference === 'custom'
-          ? preferences.customCuisines || []
-          : preferences.mealPreference &&
-              !['local', 'international', 'mixed', 'custom'].includes(
-                preferences.mealPreference,
-              )
-            ? [preferences.mealPreference]
-            : [],
+    preferredCuisines,
     avoidedCuisines: settings.avoidedCuisines || [],
-    cuisineMix: settings.cuisineMix || 'mixed', // 'mostly_local' | 'mixed' | 'mostly_international'
+    cuisineMix:
+      cuisineMode === 'local'
+        ? 'mostly_local'
+        : cuisineMode === 'international'
+          ? 'mostly_international'
+          : 'mixed',
+    cuisineMode,
     allowRepeatsOptIn: Boolean(settings.allowRepeatsOptIn),
     countryCode: profile.countryCode || '',
     stateRegion: profile.stateRegion || '',
-    mealPreference: preferences.mealPreference || 'local',
+    mealPreference: preferences.mealPreference || 'mixed',
     softPrepMinutes:
       !hardMaxPrep && preferences.cookingTime && preferences.cookingTime !== 'flexible'
         ? Number(preferences.cookingTime)
@@ -105,71 +183,121 @@ function scoreCandidate({
   dayIndex,
   dayState,
   weekCounts,
+  slotCuisinePoolSizes,
   constraints,
   affinity,
   slotBudget,
   relaxFlags,
   tieJitter,
 }) {
+  const W = PLANNER_SCORE_WEIGHTS
   const baseKcal = recipe.nutrition?.perServingRaw?.energyKcal || 350
   const baseProt = recipe.nutrition?.perServingRaw?.proteinG || 10
 
-  // 1. Nutrition fit to slot budget (within feasible auto portion 0.75-1.5)
+  // 1. Authoritative Nutrition Fit to Slot Budget (never beaten by a poor-fit cuisine boost)
   const idealMult = Math.min(
     PLANNER_SAFETY_CONFIG.autoPortionMax,
     Math.max(PLANNER_SAFETY_CONFIG.autoPortionMin, (slotBudget?.targetKcal || 450) / baseKcal),
   )
   const fittedKcal = baseKcal * idealMult
   const kcalError = Math.abs(fittedKcal - (slotBudget?.targetKcal || fittedKcal))
-  const protBonus = Math.min(18, (baseProt * idealMult) / 2.2)
-  const nutritionScore = Math.max(-40, 45 - kcalError * 0.14) + protBonus
+  const protBonus = Math.min(W.proteinBonusCap, (baseProt * idealMult) / W.proteinDivisor)
+  const nutritionScore =
+    Math.max(W.nutritionFloor, W.nutritionBase - kcalError * W.kcalErrorPenalty) + protBonus
 
-  // 2. Cuisine & Regional Affinity Score
+  // 2. Country, Regional Affinity, Cuisine Mode & Explicit Override Score
   let cuisineScore = 0
   const cuisine = recipe.cuisine
   const sub = recipe.subCuisine
-  const matchesCountry =
-    (constraints.countryCode && (recipe.countryCodes || []).includes(constraints.countryCode)) ||
-    affinity.primaryCuisines.includes(cuisine) ||
-    affinity.primaryCuisines.includes(sub)
+  const mode = constraints.cuisineMode || 'mixed'
+  const hasExplicitCuisinePref = constraints.preferredCuisines.length > 0
+
+  const isDirectCountry = Boolean(
+    constraints.countryCode && (recipe.countryCodes || []).includes(constraints.countryCode),
+  )
+  const isPrimaryCuisine =
+    affinity.primaryCuisines.includes(cuisine) || affinity.primaryCuisines.includes(sub)
+  const isSecondaryCuisine =
+    (affinity.secondaryCuisines || []).includes(cuisine) ||
+    (affinity.secondaryCuisines || []).includes(sub)
   const matchesSubRegion =
     affinity.preferredSubCuisines?.length > 0 && affinity.preferredSubCuisines.includes(sub)
+  const cuisineWeight = affinity.weights?.[cuisine] ?? (isPrimaryCuisine ? 0.9 : 0.45)
 
-  const mixWeight =
-    constraints.cuisineMix === 'mostly_local'
-      ? 2.2
-      : constraints.cuisineMix === 'mostly_international'
-        ? 0.45
-        : 1.15
+  const matchesExplicit =
+    constraints.preferredCuisines.includes(cuisine) ||
+    constraints.preferredCuisines.includes(sub)
 
-  if (matchesCountry) cuisineScore += 22 * mixWeight
-  if (matchesSubRegion) cuisineScore += 14 * mixWeight
-
-  if (constraints.preferredCuisines.includes(cuisine) || constraints.preferredCuisines.includes(sub)) {
-    cuisineScore += 28
+  if (matchesExplicit) {
+    cuisineScore += W.explicitPreferredCuisineBoost
+  } else if (hasExplicitCuisinePref && mode !== 'mixed') {
+    cuisineScore -= 14
   }
+
   if (constraints.avoidedCuisines.includes(cuisine) || constraints.avoidedCuisines.includes(sub)) {
-    cuisineScore -= 65
+    cuisineScore += W.explicitAvoidedCuisinePenalty
   }
 
-  // Spread cuisines: avoid repeating same cuisine twice consecutively on the same day or same slot across days
+  if (mode === 'local') {
+    if (isDirectCountry) cuisineScore += W.localDirectCountryBoost
+    if (isPrimaryCuisine) cuisineScore += W.localPrimaryCuisineBoost * cuisineWeight
+    else if (isSecondaryCuisine) cuisineScore += W.localSecondaryCuisineBoost
+    else if (!matchesExplicit) cuisineScore += W.localNonAffinityOffset
+    if (matchesSubRegion) cuisineScore += W.localSubRegionBoost
+  } else if (mode === 'international') {
+    if (!isPrimaryCuisine && !isDirectCountry) {
+      cuisineScore += W.intlNonLocalBoost
+    } else if (isDirectCountry || isPrimaryCuisine) {
+      cuisineScore += W.intlLocalPrimaryPenalty
+    }
+    if (isSecondaryCuisine && !isDirectCountry) {
+      cuisineScore += 6
+    }
+  } else {
+    if (isDirectCountry) cuisineScore += W.mixedDirectCountryBoost
+    if (isPrimaryCuisine) cuisineScore += W.mixedPrimaryCuisineBoost * cuisineWeight
+    else if (isSecondaryCuisine) cuisineScore += W.mixedSecondaryCuisineBoost
+    if (matchesSubRegion) cuisineScore += W.mixedSubRegionBoost
+  }
+
+  // Catalogue-size anti-dominance guard: prevent larger pools (e.g., Indian recipes) from
+  // overwhelming non-local users via raw headcount, while protecting authentic local choices.
+  const cuisineWeekCount = weekCounts.cuisineCounts[cuisine] || 0
+  const poolSizeForCuisine = slotCuisinePoolSizes?.[cuisine] || 1
+  const sizeNormalizationNudge = poolSizeForCuisine > 8 ? -Math.min(6, (poolSizeForCuisine - 8) * 0.6) : 0
+  if (!isPrimaryCuisine && !isDirectCountry && !matchesExplicit) {
+    cuisineScore += sizeNormalizationNudge
+    if (cuisineWeekCount >= W.nonLocalWeeklySoftCap) {
+      cuisineScore +=
+        W.nonLocalOverCapBasePenalty +
+        (cuisineWeekCount - W.nonLocalWeeklySoftCap) * W.nonLocalOverCapStepPenalty
+    }
+  } else if (
+    !matchesExplicit &&
+    mode === 'international' &&
+    cuisineWeekCount >= W.intlAnyCuisineSoftCap
+  ) {
+    cuisineScore +=
+      (cuisineWeekCount - W.intlAnyCuisineSoftCap + 1) * W.anyCuisineOverCapStepPenalty * 1.6
+  } else if (!matchesExplicit && cuisineWeekCount >= W.anyCuisineOverSoftCap && mode !== 'local') {
+    cuisineScore += (cuisineWeekCount - W.anyCuisineOverSoftCap + 1) * W.anyCuisineOverCapStepPenalty
+  }
+
   if (!relaxFlags.relaxSoftCuisineMethod) {
     const prevSameDay = dayState.cuisinesUsedToday[dayState.cuisinesUsedToday.length - 1]
-    if (prevSameDay && prevSameDay === cuisine && constraints.cuisineMix !== 'mostly_local') {
-      cuisineScore -= 22
+    if (prevSameDay && prevSameDay === cuisine && mode !== 'local' && !matchesExplicit) {
+      cuisineScore += W.consecutiveSameCuisinePenalty
     }
     const usedYesterdaySameSlot = weekCounts.lastDayCuisineBySlot[slotId]
-    if (usedYesterdaySameSlot && usedYesterdaySameSlot === cuisine) {
-      cuisineScore -= 18
+    if (usedYesterdaySameSlot && usedYesterdaySameSlot === cuisine && mode !== 'local' && !matchesExplicit) {
+      cuisineScore += W.yesterdaySameSlotCuisinePenalty
     }
-    // Consecutive cooking method spacing
     const prevMethod = dayState.methodsUsedToday[dayState.methodsUsedToday.length - 1]
     if (prevMethod && prevMethod === recipe.cookingMethod) {
-      cuisineScore -= 14
+      cuisineScore += W.consecutiveSameMethodPenalty
     }
-    // Avoid rice staple twice in lunch & dinner on same day unless strongly local cuisine
     if (slotId === 'dinner' && dayState.lunchIsRice && isRiceDish(recipe)) {
-      cuisineScore -= constraints.cuisineMix === 'mostly_local' ? 6 : 24
+      cuisineScore += mode === 'local' ? W.sameDayDoubleRiceLocalPenalty : W.sameDayDoubleRicePenalty
     }
   }
 
@@ -190,20 +318,19 @@ function scoreCandidate({
     }
   }
 
-  // Slight bonus for USDA ingredient-derived recipes over hand-entered legacy when comparable
-  const dataSourceBonus = recipe.source === 'nutricare-authored' ? 4 : 0
+  const dataSourceBonus = recipe.source === 'nutricare-authored' ? W.authoredUsdaBonus : 0
 
-  // 4. Soft prep time fit
   let prepScore = 0
   if (!relaxFlags.relaxSoftPrep && constraints.softPrepMinutes) {
     if (recipe.totalTimeMinutes > constraints.softPrepMinutes) {
-      prepScore -= 30
+      prepScore += W.softPrepExceededPenalty
     }
   }
 
-  // Encourage broader weekday variation across consecutive days
-  const cuisineWeekCount = weekCounts.cuisineCounts[cuisine] || 0
-  const varietySpreadBonus = Math.max(-18, 12 - cuisineWeekCount * 2.5) - dayIndex * 0.01
+  const varietySpreadBonus =
+    isPrimaryCuisine || matchesExplicit
+      ? Math.max(-8, 10 - cuisineWeekCount * 1.4) - dayIndex * 0.01
+      : Math.max(-18, 10 - cuisineWeekCount * 3.0) - dayIndex * 0.01
 
   return (
     nutritionScore +
@@ -336,6 +463,8 @@ export const DeterministicPlanGenerator = {
     // 1. Build strictly eligible pools per slot (only recipes with complete auto-plan nutrition)
     const eligiblePoolsBySlot = {}
     const poolDiagnosticsBySlot = {}
+    const slotCuisinePoolSizesBySlot = {}
+    const degradationBySlot = {}
 
     for (const slotId of activeSlots) {
       const slotCandidates = recipes.filter(
@@ -345,10 +474,35 @@ export const DeterministicPlanGenerator = {
           evaluateRecipeHardEligibility(r, constraints).eligible,
       )
       eligiblePoolsBySlot[slotId] = slotCandidates
+      const cuisineSizes = {}
+      let directOrPrimaryCount = 0
+      let regionalNeighborCount = 0
+      let internationalCount = 0
+      for (const r of slotCandidates) {
+        cuisineSizes[r.cuisine] = (cuisineSizes[r.cuisine] || 0) + 1
+        const inPrimary =
+          (constraints.countryCode && (r.countryCodes || []).includes(constraints.countryCode)) ||
+          affinity.primaryCuisines.includes(r.cuisine)
+        const inNeighbor = (affinity.secondaryCuisines || []).includes(r.cuisine)
+        if (inPrimary) directOrPrimaryCount += 1
+        else if (inNeighbor) regionalNeighborCount += 1
+        else internationalCount += 1
+      }
+      slotCuisinePoolSizesBySlot[slotId] = cuisineSizes
+      degradationBySlot[slotId] =
+        directOrPrimaryCount >= 7
+          ? 'country_or_primary_sufficient'
+          : directOrPrimaryCount + regionalNeighborCount >= 7
+            ? 'widened_to_regional_neighbors'
+            : 'widened_to_international_pool'
       poolDiagnosticsBySlot[slotId] = {
         eligibleCount: slotCandidates.length,
         neededCount: DAYS_OF_WEEK.length,
         sufficientForWeek: slotCandidates.length >= DAYS_OF_WEEK.length,
+        directOrPrimaryCount,
+        regionalNeighborCount,
+        internationalCount,
+        degradationTier: degradationBySlot[slotId],
       }
     }
 
@@ -476,14 +630,15 @@ export const DeterministicPlanGenerator = {
                   dayIndex: dIdx,
                   dayState,
                   weekCounts,
+                  slotCuisinePoolSizes: slotCuisinePoolSizesBySlot[slotId],
                   constraints,
                   affinity,
                   slotBudget: targets?.slotBudgets?.[slotId],
                   relaxFlags: flags,
-                  tieJitter: rng() * 6,
+                  tieJitter: rng() * 8,
                 }),
               }))
-              .sort((a, b) => b.score - a.score)
+              .sort((a, b) => b.score - a.score || a.recipe.id.localeCompare(b.recipe.id))
 
           let ranked = scorePool(relaxFlags)
           if (ranked[0]?.score < -30) {
@@ -563,11 +718,32 @@ export const DeterministicPlanGenerator = {
 
           const currentKcal = fitResult.totals.raw.energyKcal || 0
           const needMore = currentKcal < targets.dailyTargetKcal
-          const better = unused.find((cand) => {
+          const repairCandidates = unused.filter((cand) => {
             const cKcal = cand.nutrition?.perServingRaw?.energyKcal || 0
             const prevKcal = currentSlot.recipe.nutrition?.perServingRaw?.energyKcal || 0
             return needMore ? cKcal > prevKcal + 40 : cKcal < prevKcal - 40
           })
+          const better =
+            repairCandidates.length > 0
+              ? repairCandidates
+                  .map((cand) => ({
+                    cand,
+                    score: scoreCandidate({
+                      recipe: cand,
+                      slotId,
+                      dayIndex: DAYS_OF_WEEK.indexOf(dayName),
+                      dayState: { cuisinesUsedToday: [], methodsUsedToday: [], eggMealsToday: 0, lunchIsRice: false },
+                      weekCounts,
+                      slotCuisinePoolSizes: slotCuisinePoolSizesBySlot[slotId],
+                      constraints,
+                      affinity,
+                      slotBudget: targets?.slotBudgets?.[slotId],
+                      relaxFlags: { relaxSoftCuisineMethod: true, relaxIngredientCaps: false, relaxSoftPrep: false },
+                      tieJitter: 0,
+                    }),
+                  }))
+                  .sort((a, b) => b.score - a.score || a.cand.id.localeCompare(b.cand.id))[0].cand
+              : null
 
           if (better) {
             usedRecipeIds.delete(currentSlot.recipe.id)
@@ -657,6 +833,7 @@ export const DeterministicPlanGenerator = {
         algorithmVersion: PLAN_ALGORITHM_VERSION,
         durationMs: Math.round((t1 - t0) * 100) / 100,
         poolDiagnosticsBySlot,
+        degradationBySlot,
         relaxations: Array.from(relaxationsApplied),
         gaps,
         affinity,

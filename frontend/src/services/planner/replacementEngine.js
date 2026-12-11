@@ -3,7 +3,11 @@ import { resolveCountryCuisineAffinity } from '../../data/planner/cuisineRegions
 import { PLANNER_SAFETY_CONFIG } from '../../data/planner/nutritionTargetConfig.js'
 import { evaluateRecipeHardEligibility } from './allergenDerivation.js'
 import { scaleRecipeNutrition } from './ingredientNutrition.js'
-import { recomputePlanSummaries } from './planningEngine.js'
+import {
+  normalizeCuisineMode,
+  PLANNER_SCORE_WEIGHTS,
+  recomputePlanSummaries,
+} from './planningEngine.js'
 
 function collectUsedRecipeIdsExcludingSlot(plan, excludeDay, excludeSlotId) {
   const used = new Set()
@@ -28,8 +32,29 @@ function buildEffectiveConstraints(preferences = {}, settings = {}) {
         ? Number(preferences.cookingTime)
         : null
 
+  const explicitMix =
+    settings.cuisineMixSource === 'user' ||
+    settings.cuisineMix === 'mostly_local' ||
+    settings.cuisineMix === 'mostly_international' ||
+    settings.cuisineMix === 'local' ||
+    settings.cuisineMix === 'international'
+      ? settings.cuisineMix
+      : null
+
+  const cuisineMode = normalizeCuisineMode(explicitMix, preferences.mealPreference)
+
+  const preferredCuisines =
+    Array.isArray(settings.preferredCuisines) && settings.preferredCuisines.length > 0
+      ? settings.preferredCuisines
+      : preferences.mealPreference === 'custom' && preferences.customCuisinesSource === 'user'
+        ? preferences.customCuisines || []
+        : preferences.mealPreference &&
+            !['local', 'international', 'mixed', 'custom'].includes(preferences.mealPreference)
+          ? [preferences.mealPreference]
+          : []
+
   return {
-    foodPreference: preferences.foodPreference || 'vegetarian',
+    foodPreference: preferences.foodPreference || 'balanced',
     restrictions: preferences.restrictions || [],
     intolerances: preferences.intolerances || [],
     customAllergies: preferences.customAllergies || '',
@@ -37,13 +62,9 @@ function buildEffectiveConstraints(preferences = {}, settings = {}) {
     dislikedIngredients: settings.dislikedIngredients || [],
     allowUnknownAllergens: Boolean(settings.allowUnknownAllergens),
     hardMaxPrepMinutes: hardMaxPrep,
-    preferredCuisines:
-      Array.isArray(settings.preferredCuisines) && settings.preferredCuisines.length > 0
-        ? settings.preferredCuisines
-        : preferences.mealPreference === 'custom'
-          ? preferences.customCuisines || []
-          : [],
+    preferredCuisines,
     avoidedCuisines: settings.avoidedCuisines || [],
+    cuisineMode,
     allowRepeatsOptIn: Boolean(settings.allowRepeatsOptIn),
   }
 }
@@ -123,11 +144,20 @@ export function getRankedReplacements({
       const resultingDayKcal = Math.round(currentDayKcal - currentSlotKcal + candKcal)
       const kcalErr = Math.abs(resultingDayKcal - (targets?.dailyTargetKcal || 2000))
       const addsCuisineVariety = !dayCuisines.has(candidate.cuisine)
-      const affinityBoost =
+      const isPrimary =
         affinity.primaryCuisines.includes(candidate.cuisine) ||
-        constraints.preferredCuisines.includes(candidate.cuisine)
-          ? 12
-          : 0
+        (profile.countryCode && (candidate.countryCodes || []).includes(profile.countryCode))
+      const isExplicit = constraints.preferredCuisines.includes(candidate.cuisine)
+      let affinityBoost
+      if (isExplicit) {
+        affinityBoost = Math.round(PLANNER_SCORE_WEIGHTS.explicitPreferredCuisineBoost * 0.5)
+      } else if (constraints.cuisineMode === 'international') {
+        affinityBoost = isPrimary ? -8 : 16
+      } else if (constraints.cuisineMode === 'local') {
+        affinityBoost = isPrimary ? 24 : 0
+      } else {
+        affinityBoost = isPrimary ? 14 : 0
+      }
       const avoidedPenalty = constraints.avoidedCuisines.includes(candidate.cuisine) ? -45 : 0
 
       const score =

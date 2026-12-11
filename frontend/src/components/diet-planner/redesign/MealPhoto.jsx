@@ -27,12 +27,13 @@ export function MealPhoto({
   className = '',
   compact = false,
 }) {
-  const [imgFailed, setImgFailed] = useState(false)
+  const [failedSrc, setFailedSrc] = useState(null)
   const resolved = resolveMealImage(recipe)
   const slot = recipe?.slots?.[0] || 'lunch'
   const slotStyle = SLOT_VISUAL[slot] || SLOT_VISUAL.lunch
   const SlotIcon = slotStyle.Icon
 
+  const imgFailed = Boolean(resolved.src && failedSrc === resolved.src)
   const showPhoto = Boolean(resolved.src && !resolved.isFallback && !imgFailed)
 
   if (!showPhoto) {
@@ -70,7 +71,7 @@ export function MealPhoto({
         alt={alt || recipe?.name || ''}
         loading="lazy"
         decoding="async"
-        onError={() => setImgFailed(true)}
+        onError={() => setFailedSrc(resolved.src)}
         className="h-full w-full object-cover"
       />
     </div>

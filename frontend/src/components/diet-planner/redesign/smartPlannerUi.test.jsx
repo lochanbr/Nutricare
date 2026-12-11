@@ -59,6 +59,7 @@ vi.mock('lucide-react', () => {
     'Eye',
     'Fish',
     'Globe',
+    'Globe2',
     'Info',
     'LayoutGrid',
     'Lock',

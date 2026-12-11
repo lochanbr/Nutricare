@@ -4,6 +4,8 @@
  * regional food-label conventions, and culturally familiar food examples.
  */
 
+import { resolveCountryCuisineAffinity } from './planner/cuisineRegions.js'
+
 export function countryCodeToFlag(code) {
   if (!code || code.length !== 2) return '🌍'
   return String.fromCodePoint(
@@ -196,6 +198,11 @@ export const WORLD_COUNTRIES = ALL_ISO_CODES.map((code) => {
   const currencyCode =
     custom.currencyCode ||
     (EURO_COUNTRIES.has(code) ? 'EUR' : COUNTRY_CURRENCIES[code] || 'USD')
+  const affinity = resolveCountryCuisineAffinity(code)
+  const derivedCuisine =
+    custom.defaultCuisine && custom.defaultCuisine !== 'custom'
+      ? custom.defaultCuisine
+      : affinity.primaryCuisines[0] || 'mixed'
 
   return {
     code,
@@ -210,7 +217,9 @@ export const WORLD_COUNTRIES = ALL_ISO_CODES.map((code) => {
       (EURO_COUNTRIES.has(code)
         ? 'EU 1169/2011 (Per 100 g/ml)'
         : 'Global Standard (Per 100 g/ml & Per Serving)'),
-    defaultCuisine: custom.defaultCuisine || 'custom',
+    defaultCuisine: derivedCuisine,
+    defaultPrimaryCuisines: affinity.primaryCuisines,
+    unM49Region: affinity.unM49Region,
     foodExamples: custom.foodExamples || [
       'Whole grains & local staples',
       'Beans, lentils or local proteins',

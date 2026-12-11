@@ -10,8 +10,10 @@ export const DEFAULT_PLANNER_SETTINGS = Object.freeze({
   maxPrepMinutes: null, // null | 15 | 20 | 30 | 45
   dislikedIngredients: [],
   preferredCuisines: [],
+  preferredCuisinesSource: 'default', // 'default' | 'user'
   avoidedCuisines: [],
-  cuisineMix: 'mixed', // 'mostly_local' | 'mixed' | 'mostly_international'
+  cuisineMix: 'mixed', // 'mostly_local' | 'local' | 'mixed' | 'mostly_international' | 'international'
+  cuisineMixSource: 'default', // 'default' | 'user'
   allowRepeatsOptIn: false,
   allowUnknownAllergens: false,
   hideCalories: false,
@@ -131,7 +133,19 @@ export function migrateLegacyPlannerState(storage = typeof window !== 'undefined
     if (rawSettings) {
       const parsed = safeParseJson(rawSettings)
       if (parsed && typeof parsed === 'object') {
-        settings = { ...DEFAULT_PLANNER_SETTINGS, ...parsed, version: PLANNER_STORE_VERSION }
+        settings = {
+          ...DEFAULT_PLANNER_SETTINGS,
+          ...parsed,
+          cuisineMixSource:
+            parsed.cuisineMixSource ||
+            (parsed.cuisineMix && parsed.cuisineMix !== 'mixed' ? 'user' : 'default'),
+          preferredCuisinesSource:
+            parsed.preferredCuisinesSource ||
+            (Array.isArray(parsed.preferredCuisines) && parsed.preferredCuisines.length > 0
+              ? 'user'
+              : 'default'),
+          version: PLANNER_STORE_VERSION,
+        }
       } else {
         corruptedRecovered = true
       }
