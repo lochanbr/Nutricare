@@ -108,6 +108,7 @@ export function deriveRecipeSafetyProfile(ingredients = []) {
     eggetarian: !hasMeat && !hasFishOrShellfish,
     pescatarian: !hasMeat,
     non_vegetarian: true,
+    balanced: true,
     other: true,
   }
 
@@ -188,9 +189,9 @@ export function evaluateRecipeHardEligibility(recipe, constraints = {}) {
   const reasons = []
   const { safety } = recipe
 
-  // 1. Diet type compatibility
-  const dietPref = constraints.foodPreference || 'vegetarian'
-  if (dietPref !== 'other' && !safety.compatibleDiets?.[dietPref]) {
+  // 1. Diet type compatibility (neutral balanced fallback when omitted; never overrides allergies/religious rules)
+  const dietPref = constraints.foodPreference || 'balanced'
+  if (dietPref !== 'other' && dietPref !== 'balanced' && !safety.compatibleDiets?.[dietPref]) {
     reasons.push(`incompatible_diet:${dietPref}`)
   }
 

@@ -18,6 +18,7 @@
     "resetPlanner": "ಯೋಜಕ ಮರುಹೊಂದಿಸಿ",
     "dietLabel": "ಆಹಾರ ಪದ್ಧತಿ",
     "diets": {
+      "balanced": "ಸಮತೋಲಿತ (ಎಲ್ಲಾ ಆಹಾರಗಳು)",
       "vegetarian": "ಸಸ್ಯಾಹಾರಿ",
       "vegan": "ವೀಗನ್",
       "pescatarian": "ಮೀನು-ಸಸ್ಯಾಹಾರಿ (Pescatarian)",
@@ -353,7 +354,25 @@
       "noneTopAllergens": "ಪ್ರಮುಖ ಅಲರ್ಜಿ ಪದಾರ್ಥಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
       "unknownAllergenNote": "ಪರಿಶೀಲಿಸದ ಪದಾರ್ಥವನ್ನು ಹೊಂದಿದೆ",
       "nutritionPanelTitle": "ಅಳತೆ ಮಾಡಿದ ಪೋಷಕಾಂಶ ವಿವರ",
-      "seeNutrients": "ಪೋಷಕಾಂಶ ನೋಡಿ"
+      "seeNutrients": "ಪೋಷಕಾಂಶ ನೋಡಿ",
+      "countryRegions": "ದೇಶಗಳು / ಪ್ರದೇಶಗಳು",
+      "prepTime": "ತಯಾರಿ",
+      "cookTime": "ಅಡುಗೆ",
+      "totalTime": "ಒಟ್ಟು",
+      "dietaryCompatibility": "ಆಹಾರ ಕ್ರಮ ಹೊಂದಾಣಿಕೆ",
+      "photoCredit": "ಚಿತ್ರದ ಮೂಲ",
+      "fallbackPhotoNote": "ತಪ್ಪಾದ ಚಿತ್ರಗಳನ್ನು ತಪ್ಪಿಸಲು ಸಾಂಕೇತಿಕ ಚಿತ್ರ ತೋರಿಸಲಾಗಿದೆ.",
+      "provenanceLabel": "ಪೋಷಕಾಂಶದ ಮೂಲ",
+      "provenance": {
+        "usda-derived": "USDA ಆಧಾರಿತ",
+        "other-sourced": "ಉಲ್ಲೇಖ ಕೋಷ್ಟಕ ಅಂದಾಜು",
+        "estimated": "ಅಂದಾಜು ಪಾಕವಿಧಾನ ಮೌಲ್ಯಗಳು",
+        "incomplete": "USDA ಆಧಾರಿತ (ಭಾಗಶಃ)",
+        "explain-usda-derived": "ಲಭ್ಯವಿರುವ ಎಲ್ಲಾ 13 ಪೋಷಕಾಂಶಗಳಿಗೆ USDA FoodData Central ಪದಾರ್ಥಗಳಿಂದ ನೇರವಾಗಿ ಲೆಕ್ಕಹಾಕಲಾಗಿದೆ.",
+        "explain-other-sourced": "ಉಲ್ಲೇಖಿತ ಆಹಾರ ಪೋಷಕಾಂಶ ಕೋಷ್ಟಕಗಳಿಂದ ಅಂದಾಜಿಸಲಾಗಿದೆ.",
+        "explain-estimated": "ಶೈಕ್ಷಣಿಕ ಯೋಜನೆಗಾಗಿ ಅಂದಾಜು ಮೌಲ್ಯಗಳು; ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ.",
+        "explain-incomplete": "ಶಕ್ತಿ ಮತ್ತು ಮುಖ್ಯ ಪೋಷಕಾಂಶಗಳು USDA ದತ್ತಾಂಶದಿಂದ ಬಂದಿವೆ; ಲಭ್ಯವಿಲ್ಲದ ಮೌಲ್ಯಗಳನ್ನು ಸೊನ್ನೆ ಬದಲಿಗೆ ಲಭ್ಯವಿಲ್ಲ ಎಂದು ತೋರಿಸಲಾಗಿದೆ."
+      }
     },
     "recipesTab": {
       "eyebrow": "ಏಕೀಕೃತ ಪಾಕವಿಧಾನ ಗ್ರಂಥಾಲಯ · {{count}} ಪಾಕವಿಧಾನಗಳು",

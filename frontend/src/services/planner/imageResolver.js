@@ -20,6 +20,7 @@ export function resolveMealImage(recipe) {
     src: asset.src,
     isFallback: false,
     credit: asset.credit || `${audit.source} (${audit.licence})`,
+    source: audit.source,
     auditDate: audit.auditDate,
     licence: audit.licence,
   }

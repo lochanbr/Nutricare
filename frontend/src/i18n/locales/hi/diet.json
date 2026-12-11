@@ -18,6 +18,7 @@
     "resetPlanner": "प्लानर रीसेट करें",
     "dietLabel": "आहार वरीयता",
     "diets": {
+      "balanced": "संतुलित (सभी भोजन)",
       "vegetarian": "शाकाहारी",
       "vegan": "वीगन",
       "pescatarian": "मछली-शाकाहारी",
@@ -353,7 +354,25 @@
       "noneTopAllergens": "मुख्य एलर्जी तत्व नहीं पाए गए",
       "unknownAllergenNote": "असत्यापित सामग्री शामिल है",
       "nutritionPanelTitle": "मात्रा के अनुसार पोषण विवरण",
-      "seeNutrients": "पोषक तत्व देखें"
+      "seeNutrients": "पोषक तत्व देखें",
+      "countryRegions": "देश / क्षेत्र",
+      "prepTime": "तैयारी",
+      "cookTime": "पकाने का समय",
+      "totalTime": "कुल समय",
+      "dietaryCompatibility": "आहार उपयुक्तता",
+      "photoCredit": "फ़ोटो स्रोत",
+      "fallbackPhotoNote": "गलत फ़ोटो से बचने के लिए प्रतीकात्मक चित्र दिखाया गया है।",
+      "provenanceLabel": "पोषण डेटा स्रोत",
+      "provenance": {
+        "usda-derived": "USDA आधारित",
+        "other-sourced": "संदर्भ तालिका अनुमान",
+        "estimated": "अनुमानित मान",
+        "incomplete": "USDA आधारित (आंशिक सूक्ष्म पोषक तत्व)",
+        "explain-usda-derived": "सभी 13 पोषक तत्व सीधे USDA FoodData Central सामग्री से परिकलित हैं।",
+        "explain-other-sourced": "उद्धृत खाद्य संरचना तालिकाओं से प्राप्त अनुमानित मान।",
+        "explain-estimated": "शैक्षिक भोजन योजना के लिए अनुमानित मान; चिकित्सा सलाह नहीं।",
+        "explain-incomplete": "ऊर्जा और मुख्य मैक्रोज़ USDA सामग्री से निकाले गए हैं; अनुपलब्ध सूक्ष्म पोषक तत्व शून्य के बजाय 'उपलब्ध नहीं' रहते हैं।"
+      }
     },
     "recipesTab": {
       "eyebrow": "एकीकृत रेसिपी लाइब्रेरी · {{count}} रेसिपी",

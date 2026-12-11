@@ -18,6 +18,7 @@
     "resetPlanner": "Reset Planner",
     "dietLabel": "Dietary Preference",
     "diets": {
+      "balanced": "Balanced (All foods)",
       "vegetarian": "Vegetarian",
       "vegan": "Vegan",
       "pescatarian": "Pescatarian",
@@ -353,7 +354,25 @@
       "noneTopAllergens": "No top major allergens detected in ingredients",
       "unknownAllergenNote": "Contains unverified legacy ingredient",
       "nutritionPanelTitle": "Scaled Nutrition Breakdown",
-      "seeNutrients": "See nutrients"
+      "seeNutrients": "See nutrients",
+      "countryRegions": "Countries / Regions",
+      "prepTime": "Prep",
+      "cookTime": "Cook",
+      "totalTime": "Total",
+      "dietaryCompatibility": "Dietary Suitability",
+      "photoCredit": "Photo credit",
+      "fallbackPhotoNote": "Illustrative icon shown so mismatched food photos are never displayed.",
+      "provenanceLabel": "Nutrition Provenance",
+      "provenance": {
+        "usda-derived": "USDA-derived",
+        "other-sourced": "Reference Table Estimate",
+        "estimated": "Estimated Recipe Values",
+        "incomplete": "USDA-derived (Partial Micros)",
+        "explain-usda-derived": "Calculated strictly from linked USDA FoodData Central ingredient values across all 13 canonical nutrients.",
+        "explain-other-sourced": "Estimated values derived from cited food composition reference tables. Unavailable micronutrients stay unpopulated rather than zero.",
+        "explain-estimated": "Estimated recipe values for educational meal planning only; not laboratory verified or medical nutrition therapy.",
+        "explain-incomplete": "Energy and core macronutrients derive from linked USDA FoodData Central ingredients; any missing micronutrients stay marked Not available rather than zero."
+      }
     },
     "recipesTab": {
       "eyebrow": "Unified Recipe Library · {{count}} Recipes",

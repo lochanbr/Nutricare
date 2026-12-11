@@ -439,7 +439,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'pumpkin_seeds', quantity: 20, unit: 'g', state: 'roasted' },
     ],
     steps: [
-      'Spoon cottage cheese into a bowl and top with washed blueberries and roasted pumpkin seeds.',
+      'Wash and pat dry blueberries; spoon chilled creamed cottage cheese into a serving bowl.',
+      'Top evenly with blueberries and roasted pumpkin seeds just before serving for best crunch.',
     ],
   },
   {
@@ -1022,7 +1023,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'lemon_juice', quantity: 8, unit: 'g', state: 'raw' },
     ],
     steps: [
-      'Pop mustard seeds in coconut oil, toss with warm cooked green mung beans, and finish with lemon.',
+      'Warm coconut oil in a small pan over medium heat and let mustard seeds pop for 20–30 seconds.',
+      'Add cooked green mung beans, toss 2 minutes until warmed through, then remove from heat and finish with fresh lemon juice.',
     ],
   },
   {
@@ -1046,7 +1048,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'cumin_seed', quantity: 1.5, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Whisk plain curd lightly and fold in diced cucumber and roasted crushed cumin seeds.',
+      'Whisk plain whole-milk curd in a chilled bowl until smooth and lump-free.',
+      'Fold in finely diced cucumber and lightly toasted crushed cumin seeds before serving cool.',
     ],
   },
   {
@@ -1070,7 +1073,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'pumpkin_seeds', quantity: 12, unit: 'g', state: 'roasted' },
     ],
     steps: [
-      'Mash pitted dates cleanly with sesame seeds and crushed pumpkin seeds; roll into two firm bites.',
+      'Finely chop or mash pitted Medjool dates in a bowl until a cohesive paste forms.',
+      'Knead in toasted sesame seeds and crushed roasted pumpkin seeds, then roll cleanly into two firm bite-sized spheres.',
     ],
   },
   {
@@ -1096,7 +1100,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'cumin_seed', quantity: 1.5, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Toss cooked chickpeas with diced tomato, minced onion, cumin, and fresh lemon juice.',
+      'Place drained cooked chickpeas into a mixing bowl with finely diced tomato and minced red onion.',
+      'Drizzle with fresh lemon juice, sprinkle roasted ground cumin, and toss well so every chickpea is coated.',
     ],
   },
   {
@@ -1121,7 +1126,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'ghee_butter_oil', quantity: 3, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Toss chopped bell pepper in ghee with turmeric for 2 minutes, fold in cottage curd until warmed through.',
+      'Warm ghee in a non-stick skillet over medium heat and sauté diced green bell pepper with turmeric for 2–3 minutes until crisp-tender.',
+      'Remove pan from high heat and fold in cottage curd gently for 1 minute just until warmed through.',
     ],
   },
   {
@@ -1145,7 +1151,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'black_pepper', quantity: 1, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Boil eggs until yolks are completely firm (about 10 minutes), peel, slice, and sprinkle with black pepper.',
+      'Lower whole eggs gently into simmering water and cook 10 minutes until both whites and yolks are completely firm.',
+      'Cool briefly in cold water, peel, slice in half, and arrange beside fresh tomato wedges dusted with cracked black pepper.',
     ],
   },
   {
@@ -1169,7 +1176,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'sesame_oil', quantity: 2, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Steam green soybeans until bright green and tender; toss gently with sesame oil and sesame seeds.',
+      'Steam shelled green soybeans for 4–5 minutes until bright green and tender.',
+      'Transfer to a small bowl and toss gently with toasted sesame oil and sesame seeds.',
     ],
   },
   {
@@ -1194,7 +1202,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'sesame_oil', quantity: 3, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Cube drained firm tofu cleanly and garnish with grated ginger, minced scallions, and a drizzle of sesame oil.',
+      'Drain firm tofu thoroughly, pat dry with a clean cloth, and cut into bite-sized cubes on a chilled plate.',
+      'Top with freshly grated ginger, finely sliced scallions, and a light drizzle of toasted sesame oil.',
     ],
   },
   {
@@ -1219,7 +1228,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_oil', quantity: 4, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Dice cucumber and tomato evenly, top with feta cubes and a light drizzle of avocado oil.',
+      'Wash and cut cucumber and ripe tomatoes into even bite-sized chunks in a shallow bowl.',
+      'Scatter crumbled feta cheese over the vegetables and finish with a light drizzle of avocado oil.',
     ],
   },
   {
@@ -1243,7 +1253,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'chia_seeds', quantity: 8, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Spoon whole-milk ricotta into a cup and garnish with sliced fresh strawberries and chia seeds.',
+      'Spoon chilled whole-milk ricotta into a snack cup and smooth the surface lightly.',
+      'Hull and slice fresh strawberries over top, then finish with a sprinkle of dry chia seeds.',
     ],
   },
   {
@@ -1267,7 +1278,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'cinnamon_ground', quantity: 1, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Slice fresh washed apple into wedges, dust lightly with cinnamon, and pair with roasted pepitas.',
+      'Wash fresh apple, core it, and cut into crisp even wedges.',
+      'Dust slices lightly with ground cinnamon and serve alongside roasted unsalted pumpkin seeds.',
     ],
   },
   {
@@ -1291,7 +1303,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'flaxseed', quantity: 10, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Layer plain low-fat Greek yogurt with ripe diced mango and sprinkle flaxseeds over top.',
+      'Spoon plain low-fat Greek yogurt into a chilled bowl and top with diced ripe mango.',
+      'Sprinkle flaxseeds evenly across the surface right before serving.',
     ],
   },
   {
@@ -1316,7 +1329,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'black_pepper', quantity: 1, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Flake drained water-packed tuna with fresh lemon juice and black pepper; spoon over thick cucumber slices.',
+      'Drain water-packed canned tuna thoroughly and flake with a fork, mixing in fresh lemon juice and black pepper.',
+      'Slice crisp washed cucumber into sturdy 1 cm rounds and spoon the seasoned tuna over each slice.',
     ],
   },
   {
@@ -1340,7 +1354,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_raw', quantity: 35, unit: 'g', state: 'raw' },
     ],
     steps: [
-      'Warm corn tortilla on a dry skillet and spread cooked black beans and mashed avocado inside.',
+      'Warm the corn tortilla on a dry skillet over medium heat for 20–30 seconds per side until pliable.',
+      'Spread warmed cooked black beans along the centre, layer sliced avocado on top, and fold to eat.',
     ],
   },
   {
@@ -1364,7 +1379,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'dates_medjool', quantity: 24, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Peel and segment fresh orange and serve with unsalted roasted pistachios and Medjool dates.',
+      'Peel fresh orange cleanly and separate into juicy segments on a small plate.',
+      'Serve alongside unsalted roasted pistachios and halved Medjool dates.',
     ],
   },
   {
@@ -1388,7 +1404,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'blueberries_raw', quantity: 55, unit: 'g', state: 'raw' },
     ],
     steps: [
-      'Blend chilled unsweetened oat milk with ripe banana and blueberries until smooth.',
+      'Wash blueberries and slice peeled banana into coins so they blend evenly.',
+      'Blend chilled unsweetened oat milk, banana, and blueberries for 30–40 seconds until smooth and pour into a glass.',
     ],
   },
   {
@@ -1412,7 +1429,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'lemon_juice', quantity: 8, unit: 'g', state: 'raw' },
     ],
     steps: [
-      'Cube ripe papaya cleanly, drizzle with lemon juice, and scatter roasted pumpkin seeds on top.',
+      'Peel and seed ripe papaya, then dice into bite-sized cubes in a bowl.',
+      'Drizzle with fresh lemon juice and scatter roasted pumpkin seeds over top before serving.',
     ],
   },
   {
@@ -1438,7 +1456,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_oil', quantity: 4, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Mash rinsed cannellini beans with lemon juice and avocado oil until smooth; serve with crisp veg sticks.',
+      'Rinse canned cannellini beans under cold water, drain well, and mash in a bowl with lemon juice and avocado oil until smooth.',
+      'Cut fresh carrot and green bell pepper into crisp dipping sticks and serve alongside the bean dip.',
     ],
   },
 
@@ -1466,7 +1485,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'coconut_oil', quantity: 6, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Warm cooked green mung beans with turmeric and serve alongside sautéed okra and steamed brown rice.',
+      'Warm cooked green mung beans gently over low heat with turmeric and a splash of water for 4–5 minutes.',
+      'Sauté sliced okra in coconut oil for 6–8 minutes until tender without scorching, and plate beside steamed brown rice.',
     ],
   },
   {
@@ -1660,7 +1680,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'rice_bran_oil', quantity: 6, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Sauté garlic lightly in rice bran oil, add cooked chicken and zucchini until heated through, and plate with millet.',
+      'Warm rice bran oil in a skillet over medium heat and sauté minced garlic for 30 seconds until fragrant.',
+      'Add sliced cooked chicken breast and zucchini for 4–5 minutes until steaming hot, then serve alongside cooked millet.',
     ],
   },
   {
@@ -1713,7 +1734,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'sesame_oil', quantity: 6, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Stir-fry sliced mushrooms and bok choy in sesame oil until crisp-tender, toss with tofu, and serve over brown rice.',
+      'Heat sesame oil in a wok or wide skillet over medium-high heat and stir-fry sliced mushrooms and bok choy for 4 minutes until crisp-tender.',
+      'Add cubed firm tofu and toss 2 minutes until warmed through, then serve over hot brown rice.',
     ],
   },
   {
@@ -1739,7 +1761,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'sesame_oil', quantity: 6, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Cook shrimp cleanly until pink and opaque (at least 63 °C internal temp), toss with garlic and green peas over brown rice.',
+      'Heat sesame oil in a skillet over medium-high heat and cook shrimp with minced garlic until completely pink and opaque (internal temp at least 63 °C).',
+      'Fold in cooked green peas until warmed through and spoon cleanly over hot brown rice.',
     ],
   },
   {
@@ -1765,7 +1788,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'sesame_oil', quantity: 5, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Warm roasted chicken breast and steamed bok choy with ginger and sesame oil beside baked sweet potato.',
+      'Reheat roasted chicken breast until piping hot throughout (at least 74 °C internal temperature) alongside baked sweet potato.',
+      'Steam washed bok choy 3–4 minutes until bright green and drizzle with grated ginger and sesame oil before plating.',
     ],
   },
   {
@@ -1791,7 +1815,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_oil', quantity: 7, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Simmer chopped tomatoes and white beans in avocado oil, fold in fresh spinach until wilted, and toss with hot pasta.',
+      'Warm avocado oil in a skillet and simmer chopped tomatoes with drained cannellini beans over medium-low heat for 5–6 minutes.',
+      'Fold in fresh spinach until wilted, then toss gently with hot cooked whole-wheat pasta.',
     ],
   },
   {
@@ -1817,7 +1842,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_oil', quantity: 6, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Bake cod until flaky and opaque; serve alongside warm couscous and cooked zucchini drizzled with lemon and avocado oil.',
+      'Brush cod fillet with avocado oil and lemon juice and bake at 190 °C (375 °F) for 12–14 minutes until flaky and opaque throughout.',
+      'Warm cooked zucchini and fluff couscous onto a plate alongside the baked cod.',
     ],
   },
   {
@@ -1843,7 +1869,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_oil', quantity: 6, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Toss cooked quinoa with diced green bell pepper, tomato, and avocado oil; top with sliced roasted turkey.',
+      'Dice green bell pepper and tomato and toss with cooked quinoa and avocado oil.',
+      'Warm sliced roasted turkey until hot throughout and arrange over the herbed quinoa bowl.',
     ],
   },
   {
@@ -1869,7 +1896,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'lemon_juice', quantity: 8, unit: 'g', state: 'raw' },
     ],
     steps: [
-      'Warm cooked lentils with eggplant and diced tomato; finish with a generous dollop of whole-milk ricotta and lemon.',
+      'Simmer cooked brown lentils, cooked eggplant, and diced tomato in a small saucepan for 5–6 minutes until heated through.',
+      'Ladle into a warm bowl and finish with whole-milk ricotta and a squeeze of fresh lemon juice.',
     ],
   },
   {
@@ -1895,7 +1923,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'avocado_oil', quantity: 5, unit: 'g', state: 'as_sold' },
     ],
     steps: [
-      'Crisp cubed sweet potato and chopped bell pepper in avocado oil, add black beans, and serve with warm corn tortillas.',
+      'Heat avocado oil in a skillet over medium heat and sauté cubed sweet potato with chopped bell pepper for 5–6 minutes until lightly browned.',
+      'Stir in cooked black beans until steaming hot and serve with corn tortillas warmed on a dry griddle.',
     ],
   },
   {
@@ -1921,7 +1950,8 @@ export const AUTHORED_RECIPES = [
       { ingredientId: 'black_pepper', quantity: 1, unit: 'g', state: 'dried' },
     ],
     steps: [
-      'Ensure chicken breast is thoroughly cooked (74 °C internal temperature); plate beside boiled potatoes and broccoli.',
+      'Reheat roasted chicken breast until steaming hot throughout (74 °C internal temperature) and season lightly with cracked black pepper.',
+      'Plate alongside warm boiled potatoes and steamed broccoli drizzled with avocado oil.',
     ],
   },
 ]

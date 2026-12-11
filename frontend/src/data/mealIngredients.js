@@ -11,15 +11,18 @@ export const GROCERY_CATEGORIES = [
 export const PLANNER_STORAGE_KEY = 'nutricare_diet_planner_prefs_v1'
 
 export const DEFAULT_DIET_PREFERENCES = {
-  foodPreference: 'vegetarian',
+  foodPreference: 'balanced', // Neutral omnivore default until user explicitly chooses
+  foodPreferenceSource: 'default', // 'default' | 'user'
   customFoodPreference: '',
   restrictions: [],
   intolerances: [],
   customAllergies: '',
   religiousRestrictions: '',
   lifestyle: 'working',
-  mealPreference: 'local',
-  customCuisines: ['mediterranean', 'asian'],
+  mealPreference: 'mixed', // 'local' | 'international' | 'mixed' | 'custom'
+  mealPreferenceSource: 'default', // 'default' | 'user'
+  customCuisines: [],
+  customCuisinesSource: 'default', // 'default' | 'user'
   budget: 'moderate',
   cookingTime: '30',
   mealsPerDay: 4,
@@ -45,6 +48,7 @@ export const MEAL_SLOTS = [
 ]
 
 export const FOOD_PREFERENCE_OPTIONS = [
+  { id: 'balanced', label: 'Balanced (No diet restriction)' },
   { id: 'vegetarian', label: 'Vegetarian' },
   { id: 'vegan', label: 'Vegan' },
   { id: 'pescatarian', label: 'Pescatarian' },

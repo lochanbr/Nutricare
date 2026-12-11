@@ -95,12 +95,12 @@ beforeAll(() => {
 })
 
 describe('NutriCare Phase 3 & 4 — Recipe Data, Nutrition, Targets, CSP Engine & Grocery', () => {
-  it('1. Data validation: 115 recipes valid, zero contradictions, fish_curry & omelette demoted from duplicate photo', () => {
+  it('1. Data validation: 171 recipes valid, zero contradictions, fish_curry & omelette demoted from duplicate photo', () => {
     const report = validateRecipeRepositoryData()
     expect(report.valid).toBe(true)
-    expect(report.totalRecipes).toBe(115)
+    expect(report.totalRecipes).toBe(171)
     expect(report.curatedCount).toBe(43)
-    expect(report.authoredCount).toBe(72)
+    expect(report.authoredCount).toBe(128)
     expect(report.excludedIds).toHaveLength(0)
 
     // Verify image manifest audit fix: fish_curry and omelette shared pesarattu bytes -> must demote to fallback (null)

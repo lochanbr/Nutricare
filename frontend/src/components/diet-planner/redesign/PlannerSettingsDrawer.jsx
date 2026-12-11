@@ -70,7 +70,11 @@ export function PlannerSettingsDrawer({ open, onClose }) {
     const next = existing.includes(id)
       ? existing.filter((x) => x !== id)
       : [...existing, id]
-    updateSettings({ [field]: next })
+    const patch = { [field]: next }
+    if (field === 'preferredCuisines') {
+      patch.preferredCuisinesSource = 'user'
+    }
+    updateSettings(patch)
   }
 
   const handleAddDisliked = (e) => {
@@ -152,6 +156,7 @@ export function PlannerSettingsDrawer({ open, onClose }) {
                       setRegionalFoodPreferences({
                         ...regionalFoodPreferences,
                         foodPreference: opt.id,
+                        foodPreferenceSource: 'user',
                       })
                     }
                     className={`nc-focus-ring min-h-[40px] rounded-full border px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
@@ -301,7 +306,24 @@ export function PlannerSettingsDrawer({ open, onClose }) {
                 <select
                   id="nc-settings-cuisine-mix"
                   value={plannerSettings.cuisineMix || 'mixed'}
-                  onChange={(e) => updateSettings({ cuisineMix: e.target.value })}
+                  onChange={(e) => {
+                    const nextMix = e.target.value
+                    updateSettings({
+                      cuisineMix: nextMix,
+                      cuisineMixSource: 'user',
+                    })
+                    const mappedMealPref =
+                      nextMix === 'mostly_local'
+                        ? 'local'
+                        : nextMix === 'mostly_international'
+                          ? 'international'
+                          : 'mixed'
+                    setRegionalFoodPreferences({
+                      ...regionalFoodPreferences,
+                      mealPreference: mappedMealPref,
+                      mealPreferenceSource: 'user',
+                    })
+                  }}
                   className="nc-focus-ring min-h-[42px] w-full rounded-xl border border-forest-night/16 bg-paper px-3 text-xs text-forest-night"
                 >
                   <option value="mostly_local">

@@ -1,4 +1,5 @@
 import { GLOBAL_MEALS } from '../../data/globalMeals.js'
+import { RECIPE_TRANSLATIONS } from '../../data/planner/recipeTranslations.js'
 import { CANONICAL_NUTRIENT_KEYS } from '../nutrition/nutritionConstants.js'
 import { deriveRecipeSafetyProfile } from './allergenDerivation.js'
 
@@ -75,6 +76,52 @@ function adaptCuratedNutrition(meal) {
   }
 }
 
+function normalizeDocumentedCuratedIngredient(ing) {
+  const unit = String(ing.unit || '').trim().toLowerCase()
+  const qty = Number(ing.quantity) || 0
+  const nameLower = String(ing.name || '').toLowerCase()
+
+  // Apply ONLY documented USDA FoodData Central portion gram weights; never guess ambiguous weights
+  if ((unit === 'pc' || unit === 'pcs') && qty > 0) {
+    if (ing.id === 'eggs' || /\bwhole eggs?\b/.test(nameLower)) {
+      return {
+        ...ing,
+        quantity: Math.round(qty * 50),
+        unit: 'g',
+        usdaPortionRef: 'USDA FDC 171287 (1 large = 50 g)',
+        ingredientId: ing.ingredientId || 'egg_boiled',
+        allergenVerified: true,
+      }
+    }
+    if (ing.id === 'banana' || /\bripe banana\b/.test(nameLower)) {
+      return {
+        ...ing,
+        quantity: Math.round(qty * 118),
+        unit: 'g',
+        usdaPortionRef: 'USDA FDC 173944 (1 medium = 118 g)',
+        ingredientId: ing.ingredientId || 'banana_raw',
+        allergenVerified: true,
+      }
+    }
+    if (ing.id === 'lemon' || /\bfresh lemon\b/.test(nameLower)) {
+      return {
+        ...ing,
+        quantity: Math.round(qty * 48),
+        unit: 'g',
+        usdaPortionRef: 'USDA FDC 167747 (1 lemon juice yield = 48 g)',
+        ingredientId: ing.ingredientId || 'lemon_juice',
+        allergenVerified: true,
+      }
+    }
+  }
+
+  return {
+    ...ing,
+    ingredientId: ing.ingredientId || null,
+    allergenVerified: true,
+  }
+}
+
 /**
  * Non-destructive adapter wrapping the 43 legacy curated meals into the unified recipe schema
  * while keeping `indianMeals.js` and `globalMeals.js` untouched.
@@ -83,11 +130,7 @@ export function getAdaptedCuratedRecipes() {
   return GLOBAL_MEALS.map((meal) => {
     // Legacy curated meals were manually audited text entries: mark allergenVerified cleanly
     // so derived allergen rules inspect their ingredient strings accurately without throwing false unknowns
-    const annotatedIngredients = (meal.ingredients || []).map((ing) => ({
-      ...ing,
-      ingredientId: null,
-      allergenVerified: true,
-    }))
+    const annotatedIngredients = (meal.ingredients || []).map(normalizeDocumentedCuratedIngredient)
 
     const safety = deriveRecipeSafetyProfile(annotatedIngredients)
     // Preserve explicit curated diet & allergen bounds conservatively (only narrow, never loosen)
@@ -129,6 +172,10 @@ export function getAdaptedCuratedRecipes() {
     safety.derivedAllergens.sort()
 
     const totalMinutes = Math.max(5, Number(meal.prepTimeMinutes) || 15)
+    const hasTableCitation =
+      meal.dataSourceType !== 'illustrative_sample' &&
+      /\b(ICMR-NIN|USDA FoodData Central|composition)\b/i.test(String(meal.dataType || ''))
+    const nutritionProvenance = hasTableCitation ? 'other-sourced' : 'estimated'
 
     return {
       id: meal.id,
@@ -136,6 +183,8 @@ export function getAdaptedCuratedRecipes() {
       description: meal.description,
       source: 'curated',
       reviewStatus: 'curated-original',
+      nutritionProvenance,
+      nutritionCitation: meal.dataType || 'Illustrative recipe estimate',
       slots: [meal.category],
       cuisine: meal.globalCuisine || meal.cuisine || 'indian',
       cuisineLabel: meal.cuisineLabel || meal.cuisine || 'Indian',
@@ -152,8 +201,11 @@ export function getAdaptedCuratedRecipes() {
       steps: meal.steps || [],
       safety,
       nutrition: adaptCuratedNutrition(meal),
-      imageKey: meal.imageKey,
-      translations: null, // Curated meals display English with fallback notice on non-EN
+      imageKey:
+        meal.imageKey === 'omelette' || meal.imageKey === 'fish_curry'
+          ? null
+          : meal.imageKey || null,
+      translations: RECIPE_TRANSLATIONS[meal.id] || null,
       dataType: meal.dataType || 'Curated nutrition estimate',
     }
   })
