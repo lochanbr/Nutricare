@@ -29,12 +29,24 @@ function loadOptedInGlobalState() {
     if (!raw) return null
     const parsed = JSON.parse(raw)
     if (parsed?.rememberOnDevice === true) {
+      const savedFood = parsed.foodPreferences || {}
       return {
         rememberOnDevice: true,
         profile: { ...DEFAULT_GLOBAL_PROFILE, ...(parsed.profile || {}) },
         foodPreferences: {
           ...DEFAULT_DIET_PREFERENCES,
-          ...(parsed.foodPreferences || {}),
+          ...savedFood,
+          foodPreferenceSource:
+            savedFood.foodPreferenceSource ||
+            (savedFood.foodPreference ? 'user' : 'default'),
+          mealPreferenceSource:
+            savedFood.mealPreferenceSource ||
+            (savedFood.mealPreference ? 'user' : 'default'),
+          customCuisinesSource:
+            savedFood.customCuisinesSource ||
+            (Array.isArray(savedFood.customCuisines) && savedFood.customCuisines.length > 0
+              ? 'user'
+              : 'default'),
         },
         fitnessPreferences: {
           ...DEFAULT_FITNESS_PREFERENCES,
@@ -290,11 +302,20 @@ export function GlobalUserProvider({ children }) {
       }
     })
 
-    if (country?.defaultCuisine) {
-      setRegionalFoodPreferences((prev) => ({
-        ...prev,
-        mealPreference: country.defaultCuisine,
-      }))
+    if (country) {
+      setRegionalFoodPreferences((prev) => {
+        const next = { ...prev }
+        // Only update fields the user has NOT explicitly chosen
+        if (prev.mealPreferenceSource !== 'user') {
+          next.mealPreference = 'mixed'
+          next.mealPreferenceSource = 'default'
+        }
+        if (prev.customCuisinesSource !== 'user') {
+          next.customCuisines = country.defaultPrimaryCuisines || []
+          next.customCuisinesSource = 'default'
+        }
+        return next
+      })
     }
   }, [])
 
@@ -515,6 +536,9 @@ export function GlobalUserProvider({ children }) {
       isCountrySelected: Boolean(country),
       currencyCode: country?.currencyCode || 'USD',
       currencySymbol: getCurrencySymbol(country?.currencyCode || 'USD'),
+      defaultCuisine: country?.defaultCuisine || '',
+      defaultPrimaryCuisines: country?.defaultPrimaryCuisines || [],
+      unM49Region: country?.unM49Region || '',
       labelConvention:
         country?.labelConvention ||
         'Global Standard (Per 100 g/ml & Per Serving)',

@@ -1,5 +1,7 @@
 import { AUTHORED_RECIPES } from '../../data/planner/authoredRecipes.js'
+import { GLOBAL_EXPANSION_RECIPES } from '../../data/planner/globalExpansionRecipes.js'
 import { INGREDIENT_CATALOG } from '../../data/planner/ingredientCatalog.js'
+import { RECIPE_TRANSLATIONS } from '../../data/planner/recipeTranslations.js'
 import { loadCuratedNutritionIndex } from '../nutrition/nutritionDataLoader.js'
 import { deriveRecipeSafetyProfile, evaluateRecipeHardEligibility } from './allergenDerivation.js'
 import { getAdaptedCuratedRecipes } from './curatedMealsAdapter.js'
@@ -66,17 +68,28 @@ function hydrateAuthoredRecipe(rawRecipe, usdaMap) {
       )
     : null
 
+  const nutritionProvenance = rawRecipe.nutritionProvenance
+    ? rawRecipe.nutritionProvenance
+    : nutrition?.derivedFromUsda
+      ? nutrition.isPartialData
+        ? 'incomplete'
+        : 'usda-derived'
+      : 'incomplete'
+
   return {
     ...rawRecipe,
     source: 'nutricare-authored',
     reviewStatus: 'drafted-needs-review',
+    nutritionProvenance,
+    nutritionCitation:
+      rawRecipe.nutritionCitation || 'USDA FoodData Central (Foundation Foods & SR Legacy)',
     totalTimeMinutes:
       Number(rawRecipe.prepTimeMinutes || 0) + Number(rawRecipe.cookTimeMinutes || 0),
     ingredients: hydratedIngredients,
     safety,
     nutrition,
     imageKey: rawRecipe.imageKey || null,
-    translations: rawRecipe.translations || null,
+    translations: rawRecipe.translations || RECIPE_TRANSLATIONS[rawRecipe.id] || null,
   }
 }
 
@@ -168,7 +181,7 @@ export function getAllUnifiedRecipes() {
   if (cachedAllRecipes) return cachedAllRecipes
 
   const adaptedCurated = getAdaptedCuratedRecipes()
-  const authoredHydrated = AUTHORED_RECIPES.map((r) =>
+  const authoredHydrated = [...AUTHORED_RECIPES, ...GLOBAL_EXPANSION_RECIPES].map((r) =>
     hydrateAuthoredRecipe(r, cachedUsdaMap),
   )
 

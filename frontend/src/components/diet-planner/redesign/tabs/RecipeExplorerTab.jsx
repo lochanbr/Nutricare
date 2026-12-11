@@ -7,6 +7,7 @@ import { useSmartPlanner } from '../../../../hooks/useSmartPlanner'
 import { translateDayName } from '../../../../i18n/contentTranslator'
 import { evaluateManualRecipeCandidate } from '../../../../services/planner/replacementEngine'
 import { queryUnifiedRecipes } from '../../../../services/planner/recipeRepository'
+import { getLocalizedRecipeContent } from '../../../../data/planner/recipeTranslations'
 import { MealPhoto } from '../MealPhoto'
 import { PlannerRecipeSheet } from '../PlannerRecipeSheet'
 
@@ -21,6 +22,7 @@ export function RecipeExplorerTab() {
   const [maxTimeFilter, setMaxTimeFilter] = useState('')
   const [safeOnly, setSafeOnly] = useState(true)
   const [activeRecipe, setActiveRecipe] = useState(null)
+  const [visibleLimit, setVisibleLimit] = useState(48)
   const [addTargetSlot, setAddTargetSlot] = useState({ dayName: activeDay, slotId: 'lunch' })
   const [addedFeedback, setAddedFeedback] = useState('')
 
@@ -221,7 +223,7 @@ export function RecipeExplorerTab() {
 
         {/* Recipe Cards Grid */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.slice(0, 48).map((recipe) => {
+          {filtered.slice(0, visibleLimit).map((recipe) => {
             const evalCheck = plan
               ? evaluateManualRecipeCandidate({
                   recipe,
@@ -234,7 +236,8 @@ export function RecipeExplorerTab() {
                 })
               : { allowed: true, hardReasons: [] }
 
-            const translatedName = recipe.translations?.[i18n.language]?.name || recipe.name
+            const localized = getLocalizedRecipeContent(recipe, i18n.language)
+            const translatedName = localized.name
             const disp = recipe.nutrition?.perServingDisplay || {}
 
             return (
@@ -304,6 +307,18 @@ export function RecipeExplorerTab() {
             )
           })}
         </div>
+
+        {filtered.length > visibleLimit && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleLimit((v) => v + 48)}
+              className="nc-focus-ring inline-flex min-h-[42px] items-center rounded-full border border-forest-night/18 bg-paper px-5 py-2 text-xs font-medium text-forest-night hover:border-leaf cursor-pointer"
+            >
+              {t('diet:smartPlanner.replace.showMore')} ({filtered.length - visibleLimit})
+            </button>
+          </div>
+        )}
       </section>
 
       <PlannerRecipeSheet

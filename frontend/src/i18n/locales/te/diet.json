@@ -18,6 +18,7 @@
     "resetPlanner": "ప్లానర్ రీసెట్ చేయండి",
     "dietLabel": "ఆహార విధానం",
     "diets": {
+      "balanced": "సమతుల్యం (అన్ని ఆహారాలు)",
       "vegetarian": "శాకాహారం",
       "vegan": "వీగన్",
       "pescatarian": "చేప-శాకాహారం",
@@ -353,7 +354,25 @@
       "noneTopAllergens": "ప్రధాన అలెర్జీ కారకాలు కనుగొనబడలేదు",
       "unknownAllergenNote": "ధృవీకరించని పదార్థం ఉంది",
       "nutritionPanelTitle": "పరిమాణం ప్రకారం పోషకాల వివరాలు",
-      "seeNutrients": "పోషకాలు చూడండి"
+      "seeNutrients": "పోషకాలు చూడండి",
+      "countryRegions": "దేశాలు / ప్రాంతాలు",
+      "prepTime": "తయారీ",
+      "cookTime": "వంట సమయం",
+      "totalTime": "మొత్తం",
+      "dietaryCompatibility": "ఆహార అనుకూలత",
+      "photoCredit": "ఫోటో మూలం",
+      "fallbackPhotoNote": "తప్పుడు చిత్రాలను నివారించడానికి ప్రతీకాత్మక చిత్రం చూపబడింది.",
+      "provenanceLabel": "పోషక డేటా మూలం",
+      "provenance": {
+        "usda-derived": "USDA ఆధారితం",
+        "other-sourced": "రిఫరెన్స్ పట్టిక అంచనా",
+        "estimated": "అంచనా విలువలు",
+        "incomplete": "USDA ఆధారితం (పాక్షికం)",
+        "explain-usda-derived": "13 పోషకాలూ నేరుగా USDA FoodData Central పదార్థాల నుండి లెక్కించబడ్డాయి.",
+        "explain-other-sourced": "పేర్కొన్న ఆహార కూర్పు పట్టికల నుండి అంచనా వేసిన విలువలు.",
+        "explain-estimated": "అవగాహన కోసం అంచనా విలువలు మాత్రమే; వైద్య సలహా కాదు.",
+        "explain-incomplete": "ప్రధాన పోషకాలు USDA నుండి తీసుకోబడ్డాయి; లేనివి సున్నాకు బదులుగా 'అందుబాటులో లేదు' అని ఉంటాయి."
+      }
     },
     "recipesTab": {
       "eyebrow": "ఏకీకృత వంటకాల లైబ్రరీ · {{count}} వంటకాలు",

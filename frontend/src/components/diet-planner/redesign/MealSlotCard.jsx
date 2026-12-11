@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PLANNER_SAFETY_CONFIG } from '../../../data/planner/nutritionTargetConfig'
+import { getLocalizedRecipeContent } from '../../../data/planner/recipeTranslations'
 import { formatHealthNumber } from '../../../i18n/localeFormatting'
 import { scaleRecipeNutrition } from '../../../services/planner/ingredientNutrition'
 import { MealPhoto } from './MealPhoto'
@@ -30,7 +31,6 @@ export function MealSlotCard({
   onOpenSettings,
 }) {
   const { t, i18n } = useTranslation(['diet', 'common'])
-  const isNonEnglish = i18n.language !== 'en'
 
   // Explicit Honest Gap State when no eligible non-repeating recipe fits rules
   if (!slotEntry || slotEntry.status === 'gap' || !slotEntry.recipe) {
@@ -77,9 +77,9 @@ export function MealSlotCard({
     portionMultiplier < PLANNER_SAFETY_CONFIG.autoPortionMin ||
     portionMultiplier > PLANNER_SAFETY_CONFIG.autoPortionMax
 
-  const translatedRecipe = recipe.translations?.[i18n.language]
-  const displayName = translatedRecipe?.name || recipe.name
-  const needsEnglishNotice = isNonEnglish && !translatedRecipe?.name
+  const localized = getLocalizedRecipeContent(recipe, i18n.language)
+  const displayName = localized.name
+  const needsEnglishNotice = localized.isShowingEnglishFallback
 
   return (
     <article

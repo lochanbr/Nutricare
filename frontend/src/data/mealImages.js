@@ -3,7 +3,6 @@ import beanAvocadoBowlImg from '../assets/meals/bean-avocado-bowl.jpg'
 import choleImg from '../assets/meals/chole.jpg'
 import curdRiceImg from '../assets/meals/curd-rice.jpg'
 import dalRiceImg from '../assets/meals/dal-rice.jpg'
-import fishCurryImg from '../assets/meals/fish-curry.jpg'
 import grilledChickenSaladImg from '../assets/meals/grilled-chicken-salad.jpg'
 import grilledSalmonImg from '../assets/meals/grilled-salmon.jpg'
 import heroThaliImg from '../assets/hero-thali.jpg'
@@ -16,7 +15,6 @@ import lentilBowlImg from '../assets/meals/lentil-bowl.jpg'
 import masalaDosaImg from '../assets/meals/masala-dosa.jpg'
 import mediterraneanPastaImg from '../assets/meals/mediterranean-pasta.jpg'
 import oatmealBerriesImg from '../assets/meals/oatmeal-berries.jpg'
-import omeletteImg from '../assets/meals/omelette.jpg'
 import palakPaneerRotiImg from '../assets/meals/palak-paneer-roti.jpg'
 import pesarattuImg from '../assets/meals/pesarattu.jpg'
 import pohaImg from '../assets/meals/poha.jpg'
@@ -84,14 +82,6 @@ export const MEAL_IMAGES = {
   chole: {
     src: choleImg,
     credit: 'Wikimedia Commons (CC BY 2.0)',
-  },
-  omelette: {
-    src: omeletteImg,
-    credit: 'Wikimedia Commons (CC BY-SA 3.0)',
-  },
-  fish_curry: {
-    src: fishCurryImg,
-    credit: 'Wikimedia Commons (CC BY-SA 3.0)',
   },
   balanced_thali: {
     src: heroThaliImg,
